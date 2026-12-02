@@ -43,7 +43,7 @@ body.readonly .edit-toggle,body.readonly .editor{display:none}
 @media(max-width:390px){.paper{padding-left:9px;padding-right:9px}.paper p{font-size:12px}.paper h2{font-size:19px}.book,.book.closed{min-height:320px}}
 @media(prefers-reduced-motion:reduce){.book,.book.turning-next .flip-sheet,.book.turning-prev .flip-sheet{transition:none;animation-duration:.01ms}}
 
-.welcome-screen{position:absolute;inset:0;z-index:20;display:grid;place-items:center;padding:clamp(16px,4vw,38px);background:linear-gradient(145deg,#183b57,#102b43);border-radius:12px;transition:opacity .8s ease,visibility .8s ease}
+.welcome-screen{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:clamp(16px,4vw,38px);background:linear-gradient(145deg,#183b57,#102b43);border-radius:12px;transition:opacity .8s ease,visibility .8s ease}
 .welcome-screen.dismissed{opacity:0;visibility:hidden;pointer-events:none}
 .welcome-card{width:min(100%,620px);padding:clamp(25px,5vw,54px);text-align:center;border:1px solid #c6d3dc55;background:#173750;border-radius:8px;box-shadow:0 16px 40px #071a2b44;color:#f5f0e8}
 .welcome-flower{font:30px Georgia,serif;color:#b9cce0;margin-bottom:16px}.welcome-kicker{font:10px 'DM Sans',sans-serif;letter-spacing:.22em;color:#bdccda}.welcome-card h2{font:400 clamp(29px,5vw,46px)/1.2 'Playfair Display',serif;margin:15px 0 20px}.welcome-card p:not(.welcome-kicker){font:italic clamp(15px,2.2vw,20px)/1.8 'Playfair Display',serif;white-space:pre-wrap;max-width:500px;margin:0 auto 26px}
