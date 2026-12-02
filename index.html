@@ -2,110 +2,120 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#c5d3df">
-<title>Feliz cumpleaños, mi amor ♡</title>
+<meta name="theme-color" content="#aebfcb">
+<title>Un libro para ti ♡</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
-:root{--sky:#c5d3df;--sky-deep:#9eb3c4;--blue:#405b70;--blue-dark:#30495e;--paper:#f9f5eb;--paper-edge:#e9e0d1;--muted:#71879a;--gold:#b9a486}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--blue);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 50% 5%,#d7e1e8 0,#c5d3df 58%,#b5c7d4 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 18px 18px;overflow-x:hidden}
-.ambient{position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#506c82 .7px,transparent .7px);background-size:8px 8px;mask-image:linear-gradient(to bottom,black,transparent)}
-header{text-align:center;margin-bottom:26px;position:relative;z-index:1;max-width:850px}header .eyebrow{font:400 11px 'Playfair Display',serif;letter-spacing:.22em;text-transform:uppercase;color:#536e83}header h1{font:400 clamp(30px,4vw,50px)/1.15 'Playfair Display',serif;margin:16px 0 12px;color:#405b70}header .subtitle{font:italic 17px 'Playfair Display',serif;color:#607b91;margin:0}
-.book-wrap{width:min(100%,860px);position:relative;perspective:2200px;z-index:1}
-.book{width:100%;height:min(55vh,475px);min-height:370px;display:grid;grid-template-columns:1fr 1fr;position:relative;filter:drop-shadow(0 22px 22px #344f642b);transform-style:preserve-3d;border:5px solid #668196;border-radius:6px;background:#668196;gap:3px}
-.book:before{content:"";position:absolute;left:50%;top:0;height:100%;width:18px;transform:translateX(-50%);background:linear-gradient(90deg,#d8d0c3,#fffaf0 40%,#c9bfae 58%,#f7f1e5 82%,#b9ad9d);z-index:5;box-shadow:0 0 9px #4a60702a}
-.page{position:relative;min-width:0;background:var(--paper);padding:clamp(22px,4vw,54px) clamp(20px,4vw,55px);overflow:hidden;background-image:linear-gradient(90deg,#d7cdbb 0,transparent 4%,transparent 96%,#d7cdbb 100%),repeating-linear-gradient(0deg,transparent 0,transparent 29px,#a9a08e08 30px);box-shadow:inset 0 0 22px #77684b12}
-.page.left{border-radius:1px 0 0 1px;text-align:center}.page.right{border-radius:0 1px 1px 0;text-align:center}
-.page.left:after{content:"";position:absolute;right:0;top:0;bottom:0;width:22px;background:linear-gradient(90deg,transparent,#6b7f9017);pointer-events:none}
-.page.right:after{content:"";position:absolute;left:0;top:0;bottom:0;width:22px;background:linear-gradient(90deg,#6b7f9017,transparent);pointer-events:none}
-.page-inner{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;z-index:1}
-.page-number{position:absolute;bottom:10px;font:italic 11px 'Playfair Display',serif;color:#7f8f9b;left:50%;transform:translateX(-50%)}
-.kicker{font:400 10px 'Playfair Display',serif;letter-spacing:.16em;text-transform:uppercase;color:#708497;margin-bottom:22px}
-h2{font:400 clamp(22px,2.7vw,31px)/1.25 'Playfair Display',serif;margin:0 0 24px;color:#405b70}
-.page p{font:clamp(14px,1.55vw,18px)/1.8 'Playfair Display',serif;color:#566e82;white-space:pre-line;margin:0;max-width:390px}
-.page .signature{font:italic 16px 'Playfair Display',serif;color:#6d8294;margin-top:20px}
-.cover{background:linear-gradient(145deg,#fdf9ef,#f1eadc);text-align:center;border:1px solid #e2d7c5}
-.cover h2{font-size:clamp(30px,4vw,48px);margin:18px 0 14px}.cover p{font-style:italic;font-size:16px}.ornament{font:26px 'Playfair Display',serif;color:#9caaaf}.cover .kicker{color:#7e929f}
-.corner{position:absolute;z-index:8;bottom:0;width:78px;height:80px;cursor:pointer;opacity:0;transition:opacity .2s;touch-action:manipulation}
-.corner:hover,.corner:focus-visible{opacity:1;outline:none}
-.corner:after{content:"";position:absolute;bottom:0;width:0;height:0;border-style:solid;filter:drop-shadow(0 0 3px #344f6424)}
-.corner.next{right:0}.corner.next:after{right:0;border-width:0 0 48px 48px;border-color:transparent transparent #d9d0c1 transparent}
-.corner.prev{left:0}.corner.prev:after{left:0;border-width:48px 0 0 48px;border-color:transparent transparent transparent #d9d0c1}
-.book.turn-next .page.right{animation:turnNext .72s cubic-bezier(.2,.72,.25,1) both;transform-origin:left center;z-index:7}
-.book.turn-prev .page.left{animation:turnPrev .72s cubic-bezier(.2,.72,.25,1) both;transform-origin:right center;z-index:7}
-@keyframes turnNext{0%{transform:rotateY(0)}45%{box-shadow:-18px 10px 24px #344f6435}100%{transform:rotateY(-180deg);box-shadow:0 0 0 transparent}}
-@keyframes turnPrev{0%{transform:rotateY(0)}45%{box-shadow:18px 10px 24px #344f6435}100%{transform:rotateY(180deg)}}
-.progress{font:italic 12px 'Playfair Display',serif;color:#58748a;margin:24px 0 7px}.hint{font:italic 13px 'Playfair Display',serif;color:#70879a;margin:0;text-align:center}
-.signature-footer{margin-top:44px;font:italic 16px 'Playfair Display',serif;color:#607b91}
-.edit-toggle{position:fixed;right:20px;top:18px;z-index:20;border:1px solid #8299aa;background:#f7f4ec;color:#405b70;border-radius:24px;padding:10px 16px;font:500 12px 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 4px 14px #344f6418}
-.editor{display:none;position:relative;z-index:10;width:min(100%,860px);margin:24px auto 10px;background:#f8f5ed;border:1px solid #9aafbd;border-radius:12px;padding:22px;color:#405b70;box-shadow:0 12px 30px #344f641c}
-.editor.open{display:block}.editor h3{font:500 23px 'Playfair Display',serif;margin:0 0 5px}.editor .intro{font-size:12px;color:#728697;margin:0 0 18px;line-height:1.6}
-.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:11px;letter-spacing:.04em;color:#607b91}.field input,.field textarea{width:100%;border:1px solid #c6d0d5;border-radius:7px;background:#fffdf8;padding:10px 11px;color:#405b70;font:14px 'DM Sans',sans-serif;outline-color:#819caf}.field textarea{min-height:125px;resize:vertical;line-height:1.55}
-.editor-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.editor button,.editor .file-label{border:1px solid #9aafbd;border-radius:20px;padding:9px 14px;background:#e8eef1;color:#405b70;font:500 12px 'DM Sans',sans-serif;cursor:pointer}.editor button.primary{background:#536f84;color:#fff;border-color:#536f84}.editor button.danger{background:#f6ece8;color:#8c5e56;border-color:#d9bdb4}.editor-status{font-size:11px;color:#71879a;margin-top:12px}.editor input[type=file]{display:none}
-@media(max-width:650px){body{padding:22px 10px 16px;justify-content:flex-start}header{margin:40px 0 20px}header h1{font-size:32px}header .subtitle{font-size:15px}.book{height:min(54vh,440px);min-height:360px}.page{padding:25px 15px 35px}.page p{font-size:13px;line-height:1.7}.page h2{font-size:clamp(20px,5.7vw,27px);margin-bottom:17px}.book:before{width:12px}.corner{width:60px;height:64px}.corner:after{border-width:0 0 38px 38px}.corner.prev:after{border-width:38px 0 0 38px}.progress{margin-top:18px}.signature-footer{margin-top:32px}.edit-toggle{top:10px;right:10px;padding:8px 12px}.editor{padding:16px}.editor-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
-@media(max-width:380px){.book{min-height:340px}.page{padding:21px 12px 32px}.page p{font-size:12px}.kicker{font-size:9px}}
-@media(prefers-reduced-motion:reduce){.book.turn-next .page.right,.book.turn-prev .page.left{animation-duration:.01ms}}
-</style></head>
-<body><div class="ambient"></div>
-<button class="edit-toggle" id="editToggle" type="button">✎ Editar libro</button>
-<header><div class="eyebrow" id="eyebrow">UN PEQUEÑO LIBRO PARA UN AMOR INMENSO</div><h1 id="mainTitle">Feliz cumpleaños, mi amor.</h1><p class="subtitle" id="mainSubtitle">Hay personas que son poesía. Y después estás tú.</p></header>
-<main class="book-wrap"><div class="book" id="book" aria-label="Libro digital interactivo">
-<section class="page left"><div class="page-inner" id="leftContent"></div></section><section class="page right"><div class="page-inner" id="rightContent"></div></section>
-<div class="corner prev" id="prev" role="button" tabindex="0" aria-label="Página anterior"></div><div class="corner next" id="next" role="button" tabindex="0" aria-label="Página siguiente"></div></div></main>
-<div class="progress" id="progress">01 / 07</div><p class="hint">Haz clic en el filo de las páginas para seguir leyendo</p><div class="signature-footer" id="footerText">Escrito con amor. Solo para ti.</div>
+:root{--blue:#aebfcb;--blue2:#91a8b8;--ink:#405a6e;--paper:#f7efe4;--paper2:#fff9f0;--edge:#ddcdb9;--leaf:#526d4e}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 45%,#c0ced7 0,#aebfcb 60%,#9bafbd 100%);color:var(--ink);font-family:'DM Sans',sans-serif;padding:30px 18px 40px;display:flex;align-items:center;flex-direction:column;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:radial-gradient(#536e80 .65px,transparent .65px);background-size:7px 7px}
+.plant{position:fixed;right:max(3vw,12px);top:5vh;width:clamp(80px,15vw,190px);height:250px;opacity:.8;pointer-events:none;z-index:0;filter:drop-shadow(12px 14px 9px #283f352b)}
+.plant:before{content:"";position:absolute;width:3px;height:230px;background:linear-gradient(#536f4b,#314f3c);left:50%;top:12px;transform:rotate(19deg);border-radius:50%}
+.leaf{position:absolute;width:45%;height:18%;background:linear-gradient(130deg,#7c9b69,#385a43);border-radius:100% 0 100% 0;transform-origin:left center;box-shadow:inset 4px 3px 8px #c5d4a34a}
+.leaf:nth-child(1){top:5%;left:49%;transform:rotate(-48deg)}.leaf:nth-child(2){top:22%;left:49%;transform:rotate(18deg) scaleX(-1)}.leaf:nth-child(3){top:39%;left:49%;transform:rotate(-36deg)}.leaf:nth-child(4){top:56%;left:49%;transform:rotate(23deg) scaleX(-1)}.leaf:nth-child(5){top:72%;left:49%;transform:rotate(-28deg)}
+header{text-align:center;z-index:1;margin:10px 0 28px;max-width:850px}header .eyebrow{font:11px 'Playfair Display',serif;letter-spacing:.22em;color:#536d80;text-transform:uppercase}header h1{font:400 clamp(30px,4.4vw,51px)/1.15 'Playfair Display',serif;margin:14px 0 9px;color:#3e596e}header .subtitle{font:italic 17px 'Playfair Display',serif;margin:0;color:#5f788b}
+.book-stage{width:min(100%,980px);position:relative;z-index:1;perspective:2200px;padding:0 6px}
+.book{height:clamp(350px,55vw,540px);max-height:58vh;min-height:360px;width:100%;position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:8px;border-radius:8px;background:linear-gradient(135deg,#d6c9b7,#9d8e7c 4%,#e5d7c5 8%,#bcae9d 50%,#e6d9c8 94%,#938574);box-shadow:0 25px 35px #344a5b35,0 5px 0 #7d8e98,0 9px 0 #6f8493,0 24px 35px #263c4d38;transform:rotateX(1deg)}
+.book:before{content:"";position:absolute;z-index:4;top:5px;bottom:5px;left:50%;width:26px;transform:translateX(-50%);background:linear-gradient(90deg,#b7a68f 0,#eee3d3 20%,#9f8c76 48%,#fff5e8 75%,#c6b69f 100%);box-shadow:0 0 10px #56463236;pointer-events:none}
+.book:after{content:"";position:absolute;inset:8px;border-radius:3px;pointer-events:none;box-shadow:inset 0 0 0 1px #fff9ed,inset 0 0 24px #7a64421c}
+.page{position:relative;overflow:hidden;min-width:0;padding:clamp(26px,4vw,62px) clamp(20px,4.6vw,66px);background-color:var(--paper);background-image:radial-gradient(ellipse at 45% 40%,#fffaf2 0,#f7efe4 72%,#e9ddce 100%),repeating-linear-gradient(0deg,#77664b08 0 1px,transparent 1px 4px);box-shadow:inset 0 0 22px #7e65401c;display:flex;align-items:center;justify-content:center;text-align:center}
+.page.left{border-radius:3px 0 0 3px;background-image:linear-gradient(90deg,#d5c3aa4a,transparent 9%,transparent 94%,#88775d24),radial-gradient(ellipse at 40% 40%,#fffaf2,#f5ecdf 90%);box-shadow:inset -15px 0 22px #7b67421c,inset 0 0 18px #8c74511a}
+.page.right{border-radius:0 3px 3px 0;background-image:linear-gradient(90deg,#88775d24,transparent 7%,transparent 92%,#d5c3aa4a),radial-gradient(ellipse at 60% 40%,#fffaf2,#f5ecdf 90%);box-shadow:inset 15px 0 22px #7b67421c,inset 0 0 18px #8c74511a}
+.page-content{width:100%;max-width:390px;max-height:100%;overflow:auto;scrollbar-width:thin;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:2}
+.kicker{font:10px 'Playfair Display',serif;letter-spacing:.17em;text-transform:uppercase;color:#788a93;margin-bottom:20px}
+.page h2{font:400 clamp(22px,2.6vw,34px)/1.3 'Playfair Display',serif;color:#405a6e;margin:0 0 20px}
+.page p{font:clamp(14px,1.55vw,18px)/1.85 'Playfair Display',serif;color:#586f80;margin:0;white-space:pre-wrap;max-width:390px}
+.page .signature{font:italic 15px 'Playfair Display',serif;color:#738696;margin-top:19px}
+.page.cover{background:linear-gradient(145deg,#fff9ef,#f0e5d5);}.page.cover h2{font-size:clamp(28px,3.6vw,44px);font-style:italic}.page.cover .ornament{font:26px 'Playfair Display',serif;color:#a4a58e;margin-bottom:15px}
+.page-number{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font:11px 'Playfair Display',serif;color:#8b958f}
+.page [contenteditable=true]{outline:none;border-radius:3px;cursor:text}.page [contenteditable=true]:focus{outline:1px dashed #a7b5bb;outline-offset:5px;background:#ffffff35}
+.turn-zone{position:absolute;top:8px;bottom:8px;width:18%;z-index:7;cursor:pointer;opacity:0;transition:opacity .2s}.turn-zone:hover,.turn-zone:focus-visible{opacity:1;outline:none}.turn-zone.left{left:8px;background:linear-gradient(90deg,#8c9eaa25,transparent)}.turn-zone.right{right:8px;background:linear-gradient(270deg,#8c9eaa25,transparent)}
+.turn-zone:after{content:"";position:absolute;top:50%;font:30px 'Playfair Display',serif;color:#607b8e;transform:translateY(-50%)}.turn-zone.left:after{left:16px;content:"‹"}.turn-zone.right:after{right:16px;content:"›"}
+.book.flipping-next .page.right{animation:flipNext .68s ease-in-out both;transform-origin:left center;z-index:8}.book.flipping-prev .page.left{animation:flipPrev .68s ease-in-out both;transform-origin:right center;z-index:8}
+@keyframes flipNext{0%{transform:rotateY(0);filter:brightness(1)}45%{filter:brightness(.86);box-shadow:-22px 8px 24px #263d4d40}100%{transform:rotateY(-180deg);filter:brightness(1)}}
+@keyframes flipPrev{0%{transform:rotateY(0)}45%{box-shadow:22px 8px 24px #263d4d40}100%{transform:rotateY(180deg)}}
+.progress{font:italic 12px 'Playfair Display',serif;color:#536f83;margin:26px 0 8px;z-index:1}.hint{font:italic 13px 'Playfair Display',serif;color:#637d90;margin:0;text-align:center;z-index:1}.footer{font:italic 16px 'Playfair Display',serif;color:#5c778a;margin:36px 0 0;z-index:1}
+.editor{z-index:2;width:min(100%,980px);margin:30px auto 0;background:#f7f3ebed;border:1px solid #aab9c2;border-radius:14px;padding:18px 20px;box-shadow:0 12px 32px #334b5e25;backdrop-filter:blur(8px)}
+.editor-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.editor h3{font:500 23px 'Playfair Display',serif;margin:0;color:#405a6e}.editor .help{font-size:12px;color:#728493;margin:5px 0 14px;line-height:1.5}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#e9edf0;border:1px solid #c8d2d7;border-radius:9px;padding:8px;margin-bottom:12px}.toolbar button,.toolbar select,.toolbar input{height:32px;border:1px solid #c1ccd2;border-radius:6px;background:#fffdf8;color:#405a6e;padding:0 9px;font:12px 'DM Sans',sans-serif;cursor:pointer}.toolbar button{min-width:32px;font-weight:600}.toolbar button.active{background:#d4e0e7}.toolbar label{font-size:11px;color:#627b8d;margin-left:4px}.toolbar input[type=color]{width:34px;padding:3px}.toolbar select{max-width:125px}
+.page-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.page-tools button,.editor-top button{border:1px solid #aebdc6;border-radius:20px;padding:9px 14px;background:#e8eef1;color:#405a6e;font:500 12px 'DM Sans',sans-serif;cursor:pointer}.page-tools button.primary,.editor-top button.primary{background:#526f84;color:white;border-color:#526f84}.page-tools button.danger{background:#f5eae5;color:#895f56;border-color:#ddc3b9}.page-tools button:disabled{opacity:.4;cursor:not-allowed}
+.status{font-size:11px;color:#718596;margin-top:11px}.editor.hidden{display:none}
+body.readonly .edit-toggle,body.readonly .editor{display:none}
+.edit-toggle{position:fixed;top:16px;right:18px;z-index:10;border:1px solid #879eae;background:#f7f3eb;color:#405a6e;border-radius:22px;padding:10px 16px;font:500 12px 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 4px 15px #344f641a}
+@media(max-width:700px){body{padding:22px 8px 30px}.plant{right:-28px;top:7vh;opacity:.42;width:105px}header{margin:45px 0 22px}header h1{font-size:32px}.book{height:clamp(350px,62vh,510px);max-height:60vh;min-height:350px;padding:5px}.book:before{width:16px}.page{padding:25px 13px 34px}.page h2{font-size:clamp(19px,5.5vw,27px);margin-bottom:15px}.page p{font-size:clamp(12px,3.3vw,15px);line-height:1.7}.kicker{font-size:8px;letter-spacing:.12em;margin-bottom:14px}.turn-zone{width:13%}.turn-zone.left:after{left:5px}.turn-zone.right:after{right:5px}.editor{padding:14px 12px;margin-top:22px}.toolbar{gap:4px}.toolbar button,.toolbar select{height:30px;padding:0 7px}.edit-toggle{top:9px;right:9px;padding:8px 12px}}
+@media(max-width:380px){.book{min-height:330px}.page{padding-left:10px;padding-right:10px}.page p{font-size:12px}.page h2{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.book.flipping-next .page.right,.book.flipping-prev .page.left{animation-duration:.01ms}}
+</style>
+</head>
+<body>
+<div class="plant" aria-hidden="true"><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i></div>
+<button class="edit-toggle" id="toggleEditor">✎ Editar libro</button>
+<header><div class="eyebrow" id="eyebrow"></div><h1 id="mainTitle"></h1><p class="subtitle" id="subtitle"></p></header>
+<main class="book-stage"><div class="book" id="book">
+<section class="page left" id="leftPage"></section><section class="page right" id="rightPage"></section>
+<div class="turn-zone left" id="turnPrev" role="button" tabindex="0" aria-label="Volver una doble página"></div><div class="turn-zone right" id="turnNext" role="button" tabindex="0" aria-label="Avanzar una doble página"></div>
+</div></main>
+<div class="progress" id="progress"></div><p class="hint" id="hint">Pasa las páginas tocando los laterales del libro o deslizando con el dedo.</p><div class="footer" id="footer"></div>
 <section class="editor" id="editor">
-<h3>Personaliza tu libro ♡</h3><p class="intro">Edita el diseño y el contenido aquí mismo. Los cambios se guardan en este navegador y dispositivo. Puedes añadir, eliminar y reorganizar páginas; la numeración se actualiza automáticamente.</p>
-<div class="editor-grid">
-<div class="field"><label for="editEyebrow">Texto pequeño superior</label><input id="editEyebrow"></div>
-<div class="field"><label for="editMainTitle">Título principal</label><input id="editMainTitle"></div>
-<div class="field full"><label for="editSubtitle">Frase debajo del título</label><input id="editSubtitle"></div>
-<div class="field"><label for="editKicker">Encabezado de esta página</label><input id="editKicker"></div>
-<div class="field"><label for="editPageTitle">Título de la página</label><input id="editPageTitle"></div>
-<div class="field full"><label for="editText">Texto / poema</label><textarea id="editText"></textarea></div>
-<div class="field"><label for="editSignature">Firma (opcional)</label><input id="editSignature"></div>
-<div class="field"><label for="editFooter">Frase al pie del libro</label><input id="editFooter"></div>
+<div class="editor-top"><div><h3>Tu mesa de edición ♡</h3><p class="help">Haz clic directamente sobre cualquier texto del libro para editarlo. Selecciona una parte del texto y utiliza las herramientas de formato, como en Word.</p></div><button class="primary" id="finishEditing">Terminar edición</button></div>
+<div class="toolbar" id="toolbar">
+<button type="button" data-cmd="bold" title="Negrita"><b>B</b></button><button type="button" data-cmd="italic" title="Cursiva"><i>I</i></button><button type="button" data-cmd="underline" title="Subrayado"><u>U</u></button>
+<label for="fontFamily">Letra</label><select id="fontFamily"><option value="'Playfair Display',serif">Literaria</option><option value="Georgia,serif">Georgia</option><option value="Arial,sans-serif">Arial</option><option value="'DM Sans',sans-serif">DM Sans</option><option value="'Times New Roman',serif">Times</option></select>
+<label for="fontSize">Tamaño</label><select id="fontSize"><option value="12">12</option><option value="14">14</option><option value="16" selected>16</option><option value="18">18</option><option value="20">20</option><option value="24">24</option><option value="28">28</option><option value="32">32</option><option value="40">40</option></select>
+<label for="fontColor">Color</label><input id="fontColor" type="color" value="#405a6e" title="Color de letra">
+<label for="shadow">Sombra</label><select id="shadow"><option value="none">Ninguna</option><option value="0 1px 2px #405a6e55">Suave</option><option value="1px 2px 4px #405a6e66">Media</option><option value="2px 3px 6px #405a6e88">Marcada</option></select>
+<button type="button" data-cmd="justifyLeft" title="Alinear izquierda">≡←</button><button type="button" data-cmd="justifyCenter" title="Centrar">≡</button><button type="button" data-cmd="justifyRight" title="Alinear derecha">→≡</button><button type="button" data-cmd="removeFormat" title="Quitar formato">Tx</button>
 </div>
-<div class="editor-actions">
-<button class="primary" id="savePage">Guardar cambios</button><button id="addPage">＋ Añadir página</button><button class="danger" id="deletePage">Eliminar página actual</button><button id="prevEdit">Página anterior</button><button id="nextEdit">Página siguiente</button><button id="exportBook">Descargar copia</button><label class="file-label" for="importBook">Importar copia</label><input id="importBook" type="file" accept="application/json">
-</div><div class="editor-status" id="editorStatus">Tus cambios se guardan automáticamente en este navegador al pulsar «Guardar cambios».</div>
+<div class="page-tools">
+<button class="primary" id="addPage">＋ Añadir página</button><button id="duplicatePage">Duplicar página</button><button class="danger" id="deletePage">Eliminar página</button><button id="moveUp">↑ Mover página</button><button id="moveDown">↓ Mover página</button><button id="downloadBackup">Guardar copia</button><label class="file-label"><input type="file" id="uploadBackup" accept="application/json" hidden> Importar copia</label>
+</div><div class="status" id="status">Los cambios se guardan automáticamente en este navegador. Descarga una copia de seguridad con regularidad.</div>
 </section>
 <script>
-const defaultData={
- eyebrow:"UN PEQUEÑO LIBRO PARA UN AMOR INMENSO",
- mainTitle:"Feliz cumpleaños, mi amor.",
- subtitle:"Hay personas que son poesía. Y después estás tú.",
- footer:"Escrito con amor. Solo para ti.",
- pages:[
-  {type:"cover",kicker:"PARA EL AMOR DE MI VIDA",title:"Todo lo bonito me lleva a ti.",text:"Hoy celebro tu vida. Y la suerte de compartirla contigo.",ornament:"♡"},
-  {kicker:"II · MI LUGAR FAVORITO",title:"Mi lugar favorito",text:"No es un sitio en el mapa, ni una ciudad junto al mar. Mi lugar favorito es ese instante en que me abrazas y el mundo aprende a esperar."},
-  {kicker:"III · LO QUE ADMIRO DE TI",title:"Tu manera de ser",text:"Me gustan tus detalles, tu forma de mirar el mundo y esa manera tan tuya de convertir un día cualquiera en un recuerdo bonito."},
-  {kicker:"IV · UN POEMA",title:"Si pudiera elegir",text:"Si pudiera elegir un paisaje,\nsería el brillo de tus ojos.\nSi pudiera elegir un refugio,\nsería quedarme entre tus brazos.\n\nY si pudiera elegir otra vez,\nvolvería a encontrarte.",signature:"Con todo mi cariño ♡"}
- ]
-};
-let data;try{data=JSON.parse(localStorage.getItem('mydearpass-book-v2'))||defaultData}catch(e){data=defaultData}
-data.pages=data.pages&&data.pages.length?data.pages:defaultData.pages.map(p=>({...p}));
-let spread=0,busy=false,editIndex=0;
-const $=id=>document.getElementById(id),book=$('book');
-function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function pageMarkup(p,index){if(!p)return '';if(p.type==='cover')return '<div class="page-inner cover"><div class="ornament">'+esc(p.ornament||'♡')+'</div><div class="kicker">'+esc(p.kicker||'')+'</div><h2>'+esc(p.title||'')+'</h2><p>'+esc(p.text||'')+'</p><div class="ornament">✧</div><div class="page-number">'+String(index+1).padStart(2,'0')+'</div></div>';return '<div class="kicker">'+esc(p.kicker||'')+'</div><h2>'+esc(p.title||'')+'</h2><p>'+esc(p.text||'')+'</p>'+(p.signature?'<div class="signature">'+esc(p.signature)+'</div>':'')+'<div class="page-number">'+String(index+1).padStart(2,'0')+'</div>';}
-function render(){ $('eyebrow').textContent=data.eyebrow;$('mainTitle').textContent=data.mainTitle;$('mainSubtitle').textContent=data.subtitle;$('footerText').textContent=data.footer;
-$('leftContent').innerHTML=pageMarkup(data.pages[spread],spread);$('rightContent').innerHTML=pageMarkup(data.pages[spread+1],spread+1);
-$('prev').style.pointerEvents=spread===0?'none':'auto';$('prev').style.opacity=spread===0?'.12':'';$('next').style.pointerEvents=spread+2>=data.pages.length?'none':'auto';$('next').style.opacity=spread+2>=data.pages.length?'.12':'';
-const start=Math.min(spread+1,data.pages.length),end=Math.min(spread+2,data.pages.length);$('progress').textContent=String(start).padStart(2,'0')+'–'+String(end).padStart(2,'0')+' / '+String(data.pages.length).padStart(2,'0');}
-function persist(){localStorage.setItem('mydearpass-book-v2',JSON.stringify(data));}
-function turn(dir){if(busy)return;const next=spread+(dir==='next'?2:-2);if(next<0||next>=data.pages.length)return;busy=true;book.classList.remove('turn-next','turn-prev');void book.offsetWidth;book.classList.add(dir==='next'?'turn-next':'turn-prev');setTimeout(()=>{spread=next;book.classList.remove('turn-next','turn-prev');render();busy=false;},710);}
-$('next').addEventListener('click',()=>turn('next'));$('prev').addEventListener('click',()=>turn('prev'));
-['next','prev'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();turn(id);}}));
-let sx=0;book.addEventListener('touchstart',e=>{sx=e.changedTouches[0].screenX},{passive:true});book.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-sx;if(Math.abs(dx)>65)turn(dx<0?'next':'prev')},{passive:true});
-function currentIndex(){return Math.min(editIndex,data.pages.length-1)}
-function loadEditor(){const p=data.pages[currentIndex()]||{};$('editEyebrow').value=data.eyebrow;$('editMainTitle').value=data.mainTitle;$('editSubtitle').value=data.subtitle;$('editFooter').value=data.footer;$('editKicker').value=p.kicker||'';$('editPageTitle').value=p.title||'';$('editText').value=p.text||'';$('editSignature').value=p.signature||'';$('editorStatus').textContent='Editando la página '+(currentIndex()+1)+' de '+data.pages.length+'.'}
-function saveEditor(){const p=data.pages[currentIndex()];data.eyebrow=$('editEyebrow').value;data.mainTitle=$('editMainTitle').value;data.subtitle=$('editSubtitle').value;data.footer=$('editFooter').value;p.kicker=$('editKicker').value;p.title=$('editPageTitle').value;p.text=$('editText').value;p.signature=$('editSignature').value;if(p.type==='cover')p.text=$('editText').value;persist();spread=Math.floor(currentIndex()/2)*2;render();$('editorStatus').textContent='¡Cambios guardados en este navegador!';}
-$('editToggle').addEventListener('click',()=>{const open=$('editor').classList.toggle('open');$('editToggle').textContent=open?'✕ Cerrar editor':'✎ Editar libro';if(open){editIndex=spread;loadEditor();}});
-$('savePage').addEventListener('click',saveEditor);
-$('addPage').addEventListener('click',()=>{saveEditor();data.pages.push({kicker:'NUEVO CAPÍTULO',title:'Un nuevo recuerdo',text:'Escribe aquí tu texto…',signature:''});editIndex=data.pages.length-1;spread=Math.floor(editIndex/2)*2;persist();render();loadEditor();$('editorStatus').textContent='Nueva página añadida. ¡Personalízala!';});
-$('deletePage').addEventListener('click',()=>{if(data.pages.length<=1){$('editorStatus').textContent='El libro debe conservar al menos una página.';return;}if(!confirm('¿Eliminar esta página?'))return;data.pages.splice(currentIndex(),1);editIndex=Math.min(editIndex,data.pages.length-1);spread=Math.floor(editIndex/2)*2;persist();render();loadEditor();$('editorStatus').textContent='Página eliminada.';});
-$('prevEdit').addEventListener('click',()=>{saveEditor();editIndex=Math.max(0,currentIndex()-1);spread=Math.floor(editIndex/2)*2;render();loadEditor();});
-$('nextEdit').addEventListener('click',()=>{saveEditor();editIndex=Math.min(data.pages.length-1,currentIndex()+1);spread=Math.floor(editIndex/2)*2;render();loadEditor();});
-$('exportBook').addEventListener('click',()=>{saveEditor();const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mi-libro-mydearpass.json';a.click();URL.revokeObjectURL(a.href);});
-$('importBook').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const incoming=JSON.parse(await f.text());if(!Array.isArray(incoming.pages)||!incoming.pages.length)throw new Error();data={...defaultData,...incoming};spread=0;editIndex=0;persist();render();loadEditor();$('editorStatus').textContent='Copia importada correctamente.';}catch(err){$('editorStatus').textContent='No se pudo importar. Selecciona una copia JSON válida.';}e.target.value='';});
+const defaults={eyebrow:"UN PEQUEÑO LIBRO PARA UN AMOR INMENSO",title:"Feliz cumpleaños, mi amor.",subtitle:"Hay personas que son poesía. Y después estás tú.",footer:"Escrito con amor. Solo para ti.",pages:[
+{type:"cover",kicker:"PARA EL AMOR DE MI VIDA",title:"Todo lo bonito me lleva a ti.",text:"Hoy celebro tu vida. Y la suerte de compartirla contigo.",signature:"♡"},
+{kicker:"II · MI LUGAR FAVORITO",title:"Mi lugar favorito",text:"No es un sitio en el mapa, ni una ciudad junto al mar. Mi lugar favorito es ese instante en que me abrazas y el mundo aprende a esperar."},
+{kicker:"III · LO QUE ADMIRO DE TI",title:"Tu manera de ser",text:"Me gustan tus detalles, tu forma de mirar el mundo y esa manera tan tuya de convertir un día cualquiera en un recuerdo bonito."},
+{kicker:"IV · UN POEMA",title:"Si pudiera elegir",text:"Si pudiera elegir un paisaje,\nsería el brillo de tus ojos.\nSi pudiera elegir un refugio,\nsería quedarme entre tus brazos.\n\nY si pudiera elegir otra vez,\nvolvería a encontrarte.",signature:"Con todo mi cariño ♡"}]};
+let data;try{data=JSON.parse(localStorage.getItem('mydearpass-book-v3'))||defaults}catch(e){data=defaults}
+if(!Array.isArray(data.pages)||!data.pages.length)data=JSON.parse(JSON.stringify(defaults));
+let spread=0,editing=false,flipping=false,activePage=0;
+const el=id=>document.getElementById(id);
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function persist(){localStorage.setItem('mydearpass-book-v3',JSON.stringify(data));}
+function pageHtml(p,i,side){if(!p)return '<div class="page-content"></div>';const editable=editing?'contenteditable="true" spellcheck="true"':'';
+const field=(name,tag,cls,txt)=>'<'+tag+' class="'+cls+'" '+editable+' data-page="'+i+'" data-field="'+name+'">'+(txt||'')+'</'+tag+'>';
+const cover=p.type==='cover';
+return '<div class="page-content '+(cover?'cover-content':'')+'">'+(cover?'<div class="ornament">♡</div>':'')+field('kicker','div','kicker',safe(p.kicker||''))+field('title','h2','',safe(p.title||''))+field('text','p','',safe(p.text||''))+(p.signature!==undefined?field('signature','div','signature',safe(p.signature||'')):'')+'</div><div class="page-number">'+String(i+1).padStart(2,'0')+'</div>';}
+function render(){el('eyebrow').textContent=data.eyebrow;el('mainTitle').textContent=data.title;el('subtitle').textContent=data.subtitle;el('footer').textContent=data.footer;
+el('leftPage').className='page left'+(data.pages[spread]?.type==='cover'?' cover':'');el('rightPage').className='page right'+(data.pages[spread+1]?.type==='cover'?' cover':'');
+el('leftPage').innerHTML=pageHtml(data.pages[spread],spread,'left');el('rightPage').innerHTML=pageHtml(data.pages[spread+1],spread+1,'right');
+if(editing){el('mainTitle').setAttribute('contenteditable','true');el('subtitle').setAttribute('contenteditable','true');el('eyebrow').setAttribute('contenteditable','true');el('footer').setAttribute('contenteditable','true');}
+else ['mainTitle','subtitle','eyebrow','footer'].forEach(id=>el(id).removeAttribute('contenteditable'));
+el('progress').textContent=String(Math.min(spread+1,data.pages.length)).padStart(2,'0')+'–'+String(Math.min(spread+2,data.pages.length)).padStart(2,'0')+' / '+String(data.pages.length).padStart(2,'0');
+el('turnPrev').style.pointerEvents=spread===0?'none':'auto';el('turnPrev').style.opacity=spread===0?'.12':'';el('turnNext').style.pointerEvents=spread+2>=data.pages.length?'none':'auto';el('turnNext').style.opacity=spread+2>=data.pages.length?'.12':'';
+}
+function syncFromDom(target){if(!target)return;const id=target.id;if(id==='mainTitle')data.title=target.innerHTML;else if(id==='subtitle')data.subtitle=target.innerHTML;else if(id==='eyebrow')data.eyebrow=target.innerHTML;else if(id==='footer')data.footer=target.innerHTML;else if(target.dataset.page!==undefined){const p=data.pages[Number(target.dataset.page)];if(p)p[target.dataset.field]=target.innerHTML;}persist();}
+document.addEventListener('input',e=>{if(editing&&(e.target.isContentEditable))syncFromDom(e.target);});
+function turn(dir){if(flipping||!editing&&false)return;const n=spread+(dir==='next'?2:-2);if(n<0||n>=data.pages.length)return;if(editing){document.activeElement?.blur();}flipping=true;el('book').classList.remove('flipping-next','flipping-prev');void el('book').offsetWidth;el('book').classList.add(dir==='next'?'flipping-next':'flipping-prev');setTimeout(()=>{spread=n;render();el('book').classList.remove('flipping-next','flipping-prev');flipping=false;},680);}
+el('turnNext').onclick=()=>turn('next');el('turnPrev').onclick=()=>turn('prev');
+['turnNext','turnPrev'].forEach(id=>el(id).onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();turn(id==='turnNext'?'next':'prev')}});
+let touchX=0;el('book').addEventListener('touchstart',e=>touchX=e.changedTouches[0].screenX,{passive:true});el('book').addEventListener('touchend',e=>{let dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>55)turn(dx<0?'next':'prev')},{passive:true});
+function toggleEdit(on){editing=on;el('editor').classList.toggle('hidden',!on);el('toggleEditor').textContent=on?'✎ Editor abierto':'✎ Editar libro';el('hint').textContent=on?'Puedes escribir directamente sobre los textos. Usa la barra para darles formato.':'Pasa las páginas tocando los laterales del libro o deslizando con el dedo.';render();}
+el('toggleEditor').onclick=()=>toggleEdit(!editing);el('finishEditing').onclick=()=>{document.activeElement?.blur();toggleEdit(false);};
+el('toolbar').addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault();});
+el('toolbar').querySelectorAll('button[data-cmd]').forEach(b=>b.onclick=()=>{document.execCommand(b.dataset.cmd,false,null);persist();});
+function applyStyle(style){const sel=window.getSelection();if(!sel||!sel.rangeCount||sel.isCollapsed){el('status').textContent='Primero selecciona el texto del libro que quieres formatear.';return;}const range=sel.getRangeAt(0);const span=document.createElement('span');Object.assign(span.style,style);try{range.surroundContents(span);}catch(e){span.appendChild(range.extractContents());range.insertNode(span);}persist();}
+el('fontFamily').onchange=e=>applyStyle({fontFamily:e.target.value});
+el('fontSize').onchange=e=>applyStyle({fontSize:e.target.value+'px'});
+el('fontColor').oninput=e=>applyStyle({color:e.target.value});
+el('shadow').onchange=e=>applyStyle({textShadow:e.target.value});
+function saveActive(){document.activeElement?.blur();persist();}
+el('addPage').onclick=()=>{saveActive();data.pages.splice(spread+2,0,{kicker:'NUEVO CAPÍTULO',title:'Un nuevo recuerdo',text:'Escribe aquí tu texto…',signature:''});activePage=spread+2;spread=Math.floor(activePage/2)*2;persist();render();el('status').textContent='Página añadida. Haz clic sobre sus textos para editarlos.';};
+el('duplicatePage').onclick=()=>{saveActive();const idx=Math.min(spread+1,data.pages.length-1);data.pages.splice(idx+1,0,JSON.parse(JSON.stringify(data.pages[idx])));activePage=idx+1;spread=Math.floor(activePage/2)*2;persist();render();el('status').textContent='Página duplicada.';};
+el('deletePage').onclick=()=>{if(data.pages.length<=1){el('status').textContent='El libro debe tener al menos una página.';return;}const idx=Math.min(spread+1,data.pages.length-1);if(!confirm('¿Eliminar la página '+(idx+1)+'?'))return;data.pages.splice(idx,1);spread=Math.min(Math.floor(Math.max(0,idx-1)/2)*2,Math.max(0,data.pages.length-1));persist();render();el('status').textContent='Página eliminada. La numeración se ha actualizado.';};
+function movePage(dir){const idx=Math.min(spread+1,data.pages.length-1),to=idx+dir;if(to<0||to>=data.pages.length)return;[data.pages[idx],data.pages[to]]=[data.pages[to],data.pages[idx]];spread=Math.floor(to/2)*2;persist();render();el('status').textContent='Página reordenada.';}
+el('moveUp').onclick=()=>movePage(-1);el('moveDown').onclick=()=>movePage(1);
+el('downloadBackup').onclick=()=>{saveActive();const a=document.createElement('a');const u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='mydearpass-libro.json';a.click();URL.revokeObjectURL(u);};
+el('uploadBackup').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const v=JSON.parse(await f.text());if(!Array.isArray(v.pages)||!v.pages.length)throw 0;data={...defaults,...v};spread=0;persist();render();el('status').textContent='Copia restaurada correctamente.';}catch(err){el('status').textContent='No se pudo importar: el archivo no parece una copia válida.';}e.target.value='';};
 render();
 </script></body></html>
