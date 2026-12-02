@@ -626,4 +626,28 @@ body{width:100%;min-width:0;min-height:100vh;min-height:100svh;margin:0!importan
 }
 </style>
 
+
+<style id="balanced-book-closing-v6">
+/* Unifica el cierre: la cubierta gira y el libro reduce su tamaño sin saltos. */
+.book.closing{position:relative!important;left:50%!important;right:auto!important;width:100%!important;margin-left:0!important;transform:translateX(-50%)!important;transform-origin:center center!important;animation:closingBookFootprint 1.78s cubic-bezier(.4,.05,.2,1) both!important;overflow:visible!important;perspective:1800px!important}
+.book.closing .open-book{animation:none!important;transform:none!important;filter:none!important;overflow:hidden!important}
+.book.closing .paper{animation:none!important;transform:none!important;filter:none!important;backface-visibility:visible!important}
+.book.closing:before,.book.closing:after{content:none!important;display:none!important}
+.closing-cover-leaf{top:10px!important;bottom:10px!important;width:calc(50% - 12px)!important;z-index:30!important;overflow:hidden!important;backface-visibility:hidden!important;transform-style:preserve-3d!important}
+.closing-cover-leaf.front-leaf{left:auto!important;right:12px!important;transform-origin:left center!important;animation:closingFrontLeafV6 1.78s cubic-bezier(.4,.05,.2,1) both!important}
+.closing-cover-leaf.back-leaf{left:12px!important;right:auto!important;transform-origin:right center!important;animation:closingBackLeafV6 1.78s cubic-bezier(.4,.05,.2,1) both!important}
+@keyframes closingBookFootprint{0%,65%{width:100%!important;transform:translateX(-50%) scale(1)!important}100%{width:min(54vw,510px)!important;transform:translateX(-50%) scale(1)!important}}
+@keyframes closingFrontLeafV6{0%{transform:perspective(1800px) rotateY(-178deg) translateZ(1px);opacity:0}12%{opacity:1}48%{transform:perspective(1800px) rotateY(-92deg) translateZ(8px);box-shadow:-13px 5px 22px #071a2b40}82%{transform:perspective(1800px) rotateY(-12deg) translateZ(5px)}100%{transform:perspective(1800px) rotateY(0deg) translateZ(2px);opacity:1}}
+@keyframes closingBackLeafV6{0%{transform:perspective(1800px) rotateY(178deg) translateZ(1px);opacity:0}12%{opacity:1}48%{transform:perspective(1800px) rotateY(92deg) translateZ(8px);box-shadow:13px 5px 22px #071a2b40}82%{transform:perspective(1800px) rotateY(12deg) translateZ(5px)}100%{transform:perspective(1800px) rotateY(0deg) translateZ(2px);opacity:1}}
+@media(max-width:760px){
+ .book.closing{width:100%!important;animation:closingMobileFootprint 1.78s cubic-bezier(.4,.05,.2,1) both!important}
+ .closing-cover-leaf{top:0!important;bottom:0!important;left:0!important;right:0!important;width:100%!important;border-radius:5px!important}
+ .closing-cover-leaf.front-leaf{transform-origin:left center!important;animation:closingMobileFrontV6 1.78s cubic-bezier(.4,.05,.2,1) both!important}
+ .closing-cover-leaf.back-leaf{transform-origin:right center!important;animation:closingMobileBackV6 1.78s cubic-bezier(.4,.05,.2,1) both!important}
+}
+@keyframes closingMobileFootprint{0%,70%{width:100%!important;transform:translateX(-50%) scale(1)!important}100%{width:88vw!important;transform:translateX(-50%) scale(1)!important}}
+@keyframes closingMobileFrontV6{0%{transform:perspective(1400px) rotateY(-9deg) translateZ(2px);opacity:.82}45%{transform:perspective(1400px) rotateY(-5deg) translateZ(6px);opacity:1}100%{transform:perspective(1400px) rotateY(0deg) translateZ(3px);opacity:1}}
+@keyframes closingMobileBackV6{0%{transform:perspective(1400px) rotateY(9deg) translateZ(2px);opacity:.82}45%{transform:perspective(1400px) rotateY(5deg) translateZ(6px);opacity:1}100%{transform:perspective(1400px) rotateY(0deg) translateZ(3px);opacity:1}}
+@media(prefers-reduced-motion:reduce){.book.closing,.closing-cover-leaf{animation-duration:.01ms!important}}
+</style>
 </body></html>
