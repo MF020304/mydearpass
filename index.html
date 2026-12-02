@@ -245,7 +245,7 @@ function startCoverOpening(fromBack=false){const b=el('book');const duration=148
 function openBook(){isOpen=true;showBack=false;spread=0;renderBook();startCoverOpening(false)}
 function openBookFromBack(){el('welcomeScreen')?.classList.add('dismissed');isOpen=true;showBack=false;spread=isMobileBook()?Math.max(0,data.pages.length-1):Math.ceil(Math.max(0,data.pages.length-1)/2)*2;renderBook();startCoverOpening(true)}
 function closeBook(toBack=false){if(flipping||!isOpen)return;flipping=true;const b=el('book');const duration=850;const leaf=document.createElement('div');leaf.className='closing-cover-leaf simple-closing-cover '+(toBack?'back-leaf':'front-leaf');const copy=document.createElement('div');copy.className='closing-cover-copy';if(toBack){const label=document.createElement('div');label.className='closing-cover-label';label.textContent='CONTRAPORTADA';const body=document.createElement('div');body.className='closing-cover-back-text';body.textContent=data.cover.backText||'';const author=document.createElement('div');author.className='closing-cover-author';author.textContent=data.cover.backTitle||'';copy.append(label,body,author)}else{const mark=document.createElement('div');mark.className='closing-cover-mark';mark.textContent='✧';const title=document.createElement('div');title.className='closing-cover-title';title.textContent=data.cover.title||'';const subtitle=document.createElement('div');subtitle.className='closing-cover-subtitle';subtitle.textContent=data.cover.subtitle||'';const author=document.createElement('div');author.className='closing-cover-author';author.textContent=data.cover.author||'';copy.append(mark,title,subtitle,author)}leaf.append(copy);b.append(leaf);b.classList.add('closing','simple-closing',toBack?'closing-to-back':'closing-to-front');b.setAttribute('aria-label','Cerrando el libro');setTimeout(()=>{leaf.remove();isOpen=false;showBack=toBack;flipping=false;renderBook()},duration)}
-function turn(dir){if(flipping)return;const mobile=isMobileBook();const step=mobile?1:2;const duration=mobile?1200:1320;if(dir>0){const lastSpread=mobile?Math.max(0,data.pages.length-1):Math.ceil(Math.max(0,data.pages.length-1)/2)*2;if(spread>=lastSpread){closeBook(true);return}flipping=true;const b=el('book');b.classList.add('turning-next');setTimeout(()=>{spread=Math.min(spread+step,lastSpread);renderBook();flipping=false},duration)}else{if(spread===0){closeBook(false);return}flipping=true;const b=el('book');b.classList.add('turning-prev');setTimeout(()=>{spread=Math.max(0,spread-step);renderBook();flipping=false},duration)}}
+function turn(dir){if(flipping)return;const mobile=isMobileBook();const step=mobile?1:2;const duration=mobile?950:1050;if(dir>0){const lastSpread=mobile?Math.max(0,data.pages.length-1):Math.ceil(Math.max(0,data.pages.length-1)/2)*2;if(spread>=lastSpread){closeBook(true);return}flipping=true;const b=el('book');b.classList.add('turning-next');setTimeout(()=>{spread=Math.min(spread+step,lastSpread);renderBook();flipping=false},duration)}else{if(spread===0){closeBook(false);return}flipping=true;const b=el('book');b.classList.add('turning-prev');setTimeout(()=>{spread=Math.max(0,spread-step);renderBook();flipping=false},duration)}}
 function renderHeader(){el('eyebrow').textContent=data.eyebrow;el('mainTitle').textContent=data.title;el('subtitle').textContent=data.subtitle;const rawFooter=String(data.footer??'');const cleanFooter=rawFooter.split(String.fromCharCode(92)+'n').join(' ').split('/n').join(' ').split('&#x20;').join(' ').replace(/\s+/g,' ').trim()||'Escrito con amor. Solo para ti.';data.footer=cleanFooter;el('footer').textContent=cleanFooter}
 function renderList(){el('pageList').innerHTML=data.pages.map((p,i)=>'<button class="page-card '+(i===selected?'selected':'')+'" data-select="'+i+'"><span class="thumb">'+safe(p.title||'Sin título').slice(0,36)+'</span><span><span class="card-name">'+(i===0?'Primera página':'Página '+(i+1))+' · '+safe(p.title||'Sin título')+'</span><span class="card-meta">'+safe(p.kicker||'Sin sección')+'</span></span><span class="card-actions"><span>↕</span></span></button>').join('');el('pageList').querySelectorAll('[data-select]').forEach(b=>b.onclick=()=>selectPage(Number(b.dataset.select)))}
 function selectPage(i){selected=Math.max(0,Math.min(data.pages.length-1,i));const p=data.pages[selected];el('selectedHeading').textContent='Página '+(selected+1)+' de '+data.pages.length;el('pageKicker').value=p.kicker||'';el('pageTitle').value=p.title||'';el('pageText').value=p.text||'';el('pageSignature').value=p.signature||'';el('pageType').value=p.type||'poem';el('spotifyUrl').value=p.spotifyUrl||'';renderList()}
@@ -679,4 +679,49 @@ body{width:100%;min-width:0;min-height:100vh;min-height:100svh;margin:0!importan
 }
 @media(prefers-reduced-motion:reduce){.book.closing.simple-closing,.book.closing.simple-closing .open-book,.book.closing.simple-closing .simple-closing-cover,.book.closing.simple-closing .closing-cover-copy{animation-duration:.01ms!important}}
 </style>
+
+<style id="polished-book-motion-v8">
+/* Movimiento unificado: giros suaves, profundidad discreta y cierre centrado. */
+.book-stage{perspective:1900px}
+.book{transform-style:preserve-3d;will-change:transform}
+.open-book{transform-style:preserve-3d;backface-visibility:hidden}
+.paper{transition:box-shadow .35s ease,filter .35s ease}
+.paper-content{animation:pageContentSettle .42s ease both}
+@keyframes pageContentSettle{from{opacity:.82;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.book.turning-next .flip-sheet,.book.turning-prev .flip-sheet{
+ opacity:1;will-change:transform,box-shadow;
+ background:linear-gradient(90deg,#e4d8c7 0%,#f8f1e6 9%,#fffdf8 48%,#f6eee2 91%,#d8cbb9 100%);
+ box-shadow:0 8px 22px #263d4d25,inset 0 0 12px #8b796522;
+}
+.book.turning-next .flip-sheet{animation:polishedFlipForward 1.05s cubic-bezier(.4,.05,.2,1) both!important}
+.book.turning-prev .flip-sheet{animation:polishedFlipBackward 1.05s cubic-bezier(.4,.05,.2,1) both!important}
+@keyframes polishedFlipForward{0%{transform:rotateY(0);box-shadow:0 2px 5px #263d4d10}35%{box-shadow:-12px 5px 19px #263d4d22}70%{box-shadow:-18px 7px 24px #263d4d30}100%{transform:rotateY(-180deg);box-shadow:-2px 4px 10px #263d4d12}}
+@keyframes polishedFlipBackward{0%{transform:rotateY(0);box-shadow:0 2px 5px #263d4d10}35%{box-shadow:12px 5px 19px #263d4d22}70%{box-shadow:18px 7px 24px #263d4d30}100%{transform:rotateY(180deg);box-shadow:2px 4px 10px #263d4d12}}
+.closed-cover{transition:box-shadow .35s ease,filter .35s ease}
+@media(hover:hover) and (pointer:fine){
+ .book.closed:hover .closed-cover{box-shadow:inset 5px 0 9px #dce5e833,inset -7px 0 12px #071c2d77,0 2px 0 #0b2438,0 5px 0 #8297a1,0 8px 0 #17344b,0 22px 34px #071a2b88;filter:brightness(1.045)}
+ .reader-tool,.cover-turn,.edit-toggle,.panel-actions button,.editor-head button{transition:background .22s ease,transform .22s ease,box-shadow .22s ease}
+ .reader-tool:hover,.cover-turn:hover,.panel-actions button:hover,.editor-head button:hover{transform:translateY(-1px);box-shadow:0 5px 12px #071a2b20}
+}
+.book.closing.simple-closing{animation:smoothCenteredClose 850ms cubic-bezier(.4,.05,.2,1) both!important}
+@keyframes smoothCenteredClose{
+ 0%,62%{width:100%;margin-left:0;transform:scale(1);opacity:1}
+ 100%{width:min(54vw,510px);margin-left:calc((100% - min(54vw,510px))/2);transform:scale(1);opacity:1}
+}
+.book.closing.simple-closing .open-book{animation:smoothPagesOut 850ms ease both!important}
+.book.closing.simple-closing .simple-closing-cover{animation:smoothCoverIn 850ms cubic-bezier(.2,.7,.2,1) both!important}
+@keyframes smoothPagesOut{0%,20%{opacity:1;filter:brightness(1)}100%{opacity:0;filter:brightness(.96)}}
+@keyframes smoothCoverIn{0%,22%{opacity:0;transform:scale(.99)}100%{opacity:1;transform:scale(1)}}
+@media(max-width:760px){
+ .book.turning-next .flip-sheet,.book.turning-prev .flip-sheet{animation-duration:.95s!important}
+ .book.closing.simple-closing{width:100%!important;animation:smoothCenteredCloseMobile 850ms cubic-bezier(.4,.05,.2,1) both!important}
+ @keyframes smoothCenteredCloseMobile{0%,65%{width:100%;margin-left:0;transform:scale(1)}100%{width:88vw;margin-left:6vw;transform:scale(1)}}
+}
+@media(prefers-reduced-motion:reduce){
+ .paper-content{animation:none!important}
+ .book.turning-next .flip-sheet,.book.turning-prev .flip-sheet{animation-duration:.01ms!important}
+ .book.closing.simple-closing{animation-duration:.01ms!important}
+}
+</style>
+
 </body></html>
