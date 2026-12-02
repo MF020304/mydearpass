@@ -102,12 +102,12 @@ const left=spread-1,right=spread;book.innerHTML='<div class="open-book"><section
 if(editing){book.querySelectorAll('[data-page]').forEach(node=>node.contentEditable='true')}
 el('tapPrev').onclick=e=>{e.stopPropagation();turn(-1)};el('tapNext').onclick=e=>{e.stopPropagation();turn(1)};
 el('leftPage').onclick=e=>{if(!e.target.closest('[contenteditable=true]'))turn(-1)};el('rightPage').onclick=e=>{if(!e.target.closest('[contenteditable=true]'))turn(1)};
-el('progress').textContent=(spread+1)+'–'+Math.min(spread+2,data.pages.length)+' / '+data.pages.length;
+el('progress').textContent=(spread===0?1:spread)+'–'+Math.min(spread+1,data.pages.length)+' / '+data.pages.length;
 el('hint').textContent='Haz clic en cualquier zona lateral para pasar la página o desliza en el móvil.';
 }
 function openBook(){isOpen=true;spread=0;renderBook()}
 function closeBook(){isOpen=false;renderBook()}
-function turn(dir){if(flipping)return;if(dir>0){if(spread+2>=data.pages.length){return} }else if(spread===0){closeBook();return}else{spread=Math.max(0,spread-2);renderBook();return}
+function turn(dir){if(flipping)return;if(dir>0){if(spread+1>=data.pages.length){return} }else if(spread===0){closeBook();return}else{spread=Math.max(0,spread-2);renderBook();return}
 flipping=true;const b=el('book');b.classList.add('turning-next');setTimeout(()=>{spread+=2;renderBook();flipping=false},650)}
 function renderHeader(){el('eyebrow').textContent=data.eyebrow;el('mainTitle').textContent=data.title;el('subtitle').textContent=data.subtitle;el('footer').textContent=data.footer}
 function renderList(){el('pageList').innerHTML=data.pages.map((p,i)=>'<button class="page-card '+(i===selected?'selected':'')+'" data-select="'+i+'"><span class="thumb">'+safe(p.title||'Sin título').slice(0,36)+'</span><span><span class="card-name">'+(i===0?'Primera página':'Página '+(i+1))+' · '+safe(p.title||'Sin título')+'</span><span class="card-meta">'+safe(p.kicker||'Sin sección')+'</span></span><span class="card-actions"><span>↕</span></span></button>').join('');el('pageList').querySelectorAll('[data-select]').forEach(b=>b.onclick=()=>selectPage(Number(b.dataset.select)))}
