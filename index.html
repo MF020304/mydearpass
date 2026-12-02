@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eadfce">
+<title>Para Passita ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+:root{--ink:#47372f;--paper:#fffaf0;--paper2:#f7efdf;--wine:#895b59;--gold:#b9976c}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 50% 0,#fff8eb 0,#e9ddcf 55%,#d8c7b6 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 18px 18px;overflow-x:hidden}
+.ambient{position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#8c6c50 .65px,transparent .65px);background-size:7px 7px;mask-image:linear-gradient(to bottom,black,transparent)}
+header{text-align:center;margin-bottom:20px;position:relative;z-index:1}header .eyebrow{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:#8d7160}header h1{font:600 clamp(22px,3vw,30px) 'Playfair Display',serif;margin:7px 0 0}
+.book-wrap{width:min(100%,1000px);position:relative;perspective:2200px;z-index:1}
+.book{width:100%;height:min(66vh,610px);min-height:390px;display:grid;grid-template-columns:1fr 1fr;position:relative;filter:drop-shadow(0 25px 24px #604a382e);transform-style:preserve-3d}
+.book:before{content:"";position:absolute;left:50%;top:1.2%;height:97.6%;width:22px;transform:translateX(-50%);background:linear-gradient(90deg,#b9a58c,#f5ead8 34%,#d4c1a9 52%,#f8efdf 78%,#a88e76);z-index:5;border-radius:3px;box-shadow:0 0 8px #5e49352c}
+.page{position:relative;min-width:0;background:var(--paper);padding:clamp(22px,4vw,58px) clamp(22px,4.3vw,64px);overflow:hidden;background-image:linear-gradient(90deg,#d9c9b4 0,transparent 4%,transparent 96%,#d9c9b4 100%),repeating-linear-gradient(0deg,transparent 0,transparent 28px,#a78c6d08 29px);box-shadow:inset 0 0 22px #7d5e3b12}
+.page.left{border-radius:7px 0 0 7px;text-align:left}.page.right{border-radius:0 7px 7px 0;text-align:left}
+.page.left:after{content:"";position:absolute;right:0;top:0;bottom:0;width:24px;background:linear-gradient(90deg,transparent,#8b6b4a12);pointer-events:none}
+.page.right:after{content:"";position:absolute;left:0;top:0;bottom:0;width:24px;background:linear-gradient(90deg,#8b6b4a12,transparent);pointer-events:none}
+.page-inner{height:100%;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
+.page-number{position:absolute;bottom:18px;font:italic 12px 'Playfair Display',serif;color:#a18a73}.left .page-number{left:50%}.right .page-number{right:50%}
+.kicker{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--wine);margin-bottom:18px}
+h2{font:600 clamp(23px,3.4vw,39px)/1.2 'Playfair Display',serif;margin:0 0 18px;color:#563f36}
+.page p{font:clamp(13px,1.35vw,16px)/1.9 'Playfair Display',serif;color:#655248;white-space:pre-line;margin:0 0 13px}
+.page .signature{font:italic 19px 'Playfair Display',serif;color:var(--wine);margin-top:22px}
+.cover{background:linear-gradient(135deg,#6e4945,#9b7065 55%,#704c48);color:#fff8ee;text-align:center;border:7px solid #e8d7bd;outline:1px solid #a88461;outline-offset:-14px}
+.cover h2{font-size:clamp(35px,5vw,60px);color:#fff8ee;margin:20px 0 12px}.cover p{color:#f7e9db;font-size:16px}.cover .kicker{color:#e8cdb0}.ornament{font:32px 'Playfair Display',serif;color:#e9cda9}.cover .page-number{color:#e9cdb9}
+.corner{position:absolute;z-index:8;bottom:0;width:74px;height:78px;cursor:pointer;opacity:.0;transition:opacity .2s;touch-action:manipulation}
+.corner:hover,.corner:focus-visible{opacity:1;outline:none}
+.corner:after{content:"";position:absolute;bottom:0;width:0;height:0;border-style:solid;filter:drop-shadow(0 0 3px #4c352622)}
+.corner.next{right:0}.corner.next:after{right:0;border-width:0 0 48px 48px;border-color:transparent transparent #d8c5a9 transparent}
+.corner.prev{left:0}.corner.prev:after{left:0;border-width:48px 0 0 48px;border-color:transparent transparent transparent #d8c5a9}
+.book.turn-next .page.right{animation:turnNext .72s cubic-bezier(.2,.72,.25,1) both;transform-origin:left center;z-index:7}
+.book.turn-prev .page.left{animation:turnPrev .72s cubic-bezier(.2,.72,.25,1) both;transform-origin:right center;z-index:7}
+@keyframes turnNext{0%{transform:rotateY(0);box-shadow:0 0 0 transparent}45%{box-shadow:-18px 10px 24px #4b382a35}100%{transform:rotateY(-180deg);box-shadow:0 0 0 transparent}}
+@keyframes turnPrev{0%{transform:rotateY(0)}45%{box-shadow:18px 10px 24px #4b382a35}100%{transform:rotateY(180deg)}}
+.hint{font-size:11px;color:#866f5c;letter-spacing:.08em;margin:18px 0 0;text-align:center}.hint span{padding:0 9px}
+footer{margin-top:16px;font-size:10px;color:#9b826e;letter-spacing:.1em}
+@media(max-width:650px){body{padding:18px 10px 12px;justify-content:center}.book{height: min(66vh,580px);min-height:410px}.page{padding:28px 17px 38px}.page p{font-size:13px;line-height:1.72}.page h2{font-size:clamp(21px,6vw,30px)}.book:before{width:13px}.corner{width:58px;height:64px}.corner:after{border-width:0 0 38px 38px}.corner.prev:after{border-width:38px 0 0 38px}.hint{font-size:10px}.page-number{bottom:12px}}
+@media(max-width:380px){.book{min-height:390px}.page{padding:23px 13px 34px}.page p{font-size:12px}.kicker{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.book.turn-next .page.right,.book.turn-prev .page.left{animation-duration:.01ms}}
+</style></head>
+<body><div class="ambient"></div>
+<header><div class="eyebrow">un pequeño regalo hecho con amor</div><h1>Un libro para Passita ♡</h1></header>
+<main class="book-wrap"><div class="book" id="book" aria-label="Libro digital interactivo">
+<section class="page left" id="leftPage"><div class="page-inner" id="leftContent"></div></section>
+<section class="page right" id="rightPage"><div class="page-inner" id="rightContent"></div></section>
+<div class="corner prev" id="prev" role="button" tabindex="0" aria-label="Página anterior"></div><div class="corner next" id="next" role="button" tabindex="0" aria-label="Página siguiente"></div>
+</div></main>
+<div class="hint">HAZ CLIC EN LAS ESQUINAS PARA PASAR LAS PÁGINAS <span>✧</span> EN MÓVIL, TÓCALAS</div>
+<footer>HECHO CON CARIÑO, PÁGINA A PÁGINA</footer>
+<script>
+// ✎ EDITA AQUÍ: cambia títulos y textos. Cada objeto representa una página.
+const pages = [
+ {type:"cover", kicker:"para alguien muy especial", title:"Para Passita", subtitle:"Un pequeño universo de palabras, recuerdos y cariño.", ornament:"♡"},
+ {kicker:"antes de empezar", title:"Querida Passita…", text:"Hay personas que llegan a nuestra vida y, sin hacer demasiado ruido, terminan ocupando un lugar enorme.\n\nEste libro es una forma de guardar un poquito de todo lo bonito que quisiera decirte."},
+ {kicker:"capítulo I", title:"Lo que me encanta de ti", text:"Tu forma de ser, esos pequeños detalles que quizá ni notas y la manera en que haces especiales los momentos más sencillos.\n\nPodría llenar muchas páginas hablando de ello, y aun así sentiría que me faltan palabras."},
+ {kicker:"un poema", title:"Si pudiera…", text:"Si pudiera guardar un instante,\nguardaría una de esas sonrisas tuyas.\nSi pudiera pintar un recuerdo,\nle pondría los colores de tu alegría.\n\nY si pudiera regalarte algo,\nsería la certeza de lo especial que eres.", signature:"Con mucho cariño ♡"},
+ {kicker:"capítulo II", title:"Pequeñas cosas", text:"Este espacio es para esos recuerdos que solo nosotros entendemos: una conversación, una broma, una canción o un momento que merece quedarse aquí.\n\n[Escribe aquí vuestro recuerdo favorito.]"},
+ {kicker:"para ti", title:"Un deseo", text:"Ojalá la vida te sorprenda con motivos para sonreír, personas que te cuiden bonito y sueños que poco a poco se conviertan en realidad.\n\nQue nunca te falten razones para sentirte querida."},
+ {kicker:"hasta la próxima página", title:"Esto continúa…", text:"Todavía quedan muchas historias por escribir. Por ahora, quería regalarte estas palabras y recordarte que eres alguien muy especial.\n\nGracias por existir y por ser tú.", signature:"Con cariño, siempre ♡"}
+];
+let spread=0,busy=false;
+const left=document.getElementById('leftContent'),right=document.getElementById('rightContent'),book=document.getElementById('book');
+function escapeHTML(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function markup(p,n){if(!p)return '<div class="page-number"></div>';if(p.type==='cover')return '<div class="page-inner cover"><div class="ornament">'+escapeHTML(p.ornament)+'</div><div class="kicker">'+escapeHTML(p.kicker)+'</div><h2>'+escapeHTML(p.title)+'</h2><p>'+escapeHTML(p.subtitle)+'</p><div class="ornament">✧</div><div class="page-number">'+(n+1)+'</div></div>';return '<div class="kicker">'+escapeHTML(p.kicker)+'</div><h2>'+escapeHTML(p.title)+'</h2><p>'+escapeHTML(p.text)+'</p>'+(p.signature?'<div class="signature">'+escapeHTML(p.signature)+'</div>':'')+'<div class="page-number">'+(n+1)+'</div>';}
+function render(){const a=pages[spread],b=pages[spread+1];left.innerHTML=markup(a,spread);right.innerHTML=markup(b,spread+1);document.getElementById('prev').style.pointerEvents=spread===0?'none':'auto';document.getElementById('prev').style.opacity=spread===0?'.12':'';document.getElementById('next').style.pointerEvents=spread+2>=pages.length?'none':'auto';document.getElementById('next').style.opacity=spread+2>=pages.length?'.12':'';}
+function turn(dir){if(busy)return;const next=spread+(dir==='next'?2:-2);if(next<0||next>=pages.length)return;busy=true;book.classList.remove('turn-next','turn-prev');void book.offsetWidth;book.classList.add(dir==='next'?'turn-next':'turn-prev');setTimeout(()=>{spread=next;book.classList.remove('turn-next','turn-prev');render();busy=false;},710);}
+document.getElementById('next').addEventListener('click',()=>turn('next'));document.getElementById('prev').addEventListener('click',()=>turn('prev'));
+['next','prev'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();turn(id);}}));
+let sx=0;book.addEventListener('touchstart',e=>{sx=e.changedTouches[0].screenX},{passive:true});book.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-sx;if(Math.abs(dx)>65)turn(dx<0?'next':'prev')},{passive:true});
+render();
+</script></body></html>
