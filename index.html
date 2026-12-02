@@ -573,7 +573,7 @@ renderHeader();renderBook();renderList();selectPage(0);
 
 <style id="natural-cover-opening-v4">
 /* Apertura: la cubierta gira desde el lomo; las páginas quedan estables debajo. */
-.book.opening-from-front,.book.opening-from-back{perspective:1800px;transform-style:preserve-3d}
+.book.opening-from-front,.book.opening-from-back{perspective:1800px;transform-style:preserve-3d}\n.book.opening-from-front,.book.opening-from-back{animation:none!important;transform:none!important}
 .book.opening-from-front .open-book,.book.opening-from-back .open-book{animation:none!important;transform:none!important}
 .opening-cover-leaf{position:absolute;top:10px;bottom:10px;width:calc(50% - 12px);z-index:18;display:flex;align-items:center;justify-content:center;overflow:hidden;transform-style:preserve-3d;backface-visibility:visible;pointer-events:none;color:#f7f0e5;text-align:center;padding:clamp(22px,4vw,54px);background:linear-gradient(100deg,#102b43 0%,#173b57 9%,#244a67 24%,#1d405d 72%,#173650 100%);box-shadow:inset 5px 0 9px #dce5e833,inset -7px 0 12px #071c2d77,0 9px 22px #071a2b55}
 .opening-cover-leaf:before{content:"";position:absolute;inset:16px;border:1px solid #c7bda24d;border-radius:2px}
