@@ -243,7 +243,7 @@ el('hint').textContent='Haz clic en cualquier zona lateral para pasar la página
 function startFloralIntro(){const intro=el('floralIntro');if(!intro)return;const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;const delay=reduced?250:4300;setTimeout(()=>{intro.classList.add('done');document.body.classList.add('floral-revealed');setTimeout(()=>intro.remove(),1250)},delay)}
 function openBook(){isOpen=true;showBack=false;spread=0;renderBook();const b=el('book');b.classList.add('opening');setTimeout(()=>b.classList.remove('opening'),1000)}
 function openBookFromBack(){el('welcomeScreen')?.classList.add('dismissed');isOpen=true;showBack=false;spread=isMobileBook()?Math.max(0,data.pages.length-1):Math.ceil(Math.max(0,data.pages.length-1)/2)*2;renderBook();const b=el('book');b.classList.add('opening-from-back');setTimeout(()=>b.classList.remove('opening-from-back'),1000)}
-function closeBook(toBack=false){if(flipping||!isOpen)return;flipping=true;const b=el('book');b.classList.add('closing');b.setAttribute('aria-label','Cerrando el libro');setTimeout(()=>{isOpen=false;showBack=toBack;flipping=false;renderBook()},1200)}
+function closeBook(toBack=false){if(flipping||!isOpen)return;flipping=true;const b=el('book');const duration=isMobileBook()?1580:1580;b.classList.add('closing');b.setAttribute('aria-label','Cerrando el libro');setTimeout(()=>{isOpen=false;showBack=toBack;flipping=false;renderBook()},duration)}
 function turn(dir){if(flipping)return;const mobile=isMobileBook();const step=mobile?1:2;const duration=mobile?1200:1320;if(dir>0){const lastSpread=mobile?Math.max(0,data.pages.length-1):Math.ceil(Math.max(0,data.pages.length-1)/2)*2;if(spread>=lastSpread){closeBook(true);return}flipping=true;const b=el('book');b.classList.add('turning-next');setTimeout(()=>{spread=Math.min(spread+step,lastSpread);renderBook();flipping=false},duration)}else{if(spread===0){closeBook(false);return}flipping=true;const b=el('book');b.classList.add('turning-prev');setTimeout(()=>{spread=Math.max(0,spread-step);renderBook();flipping=false},duration)}}
 function renderHeader(){el('eyebrow').textContent=data.eyebrow;el('mainTitle').textContent=data.title;el('subtitle').textContent=data.subtitle;el('footer').textContent=data.footer}
 function renderList(){el('pageList').innerHTML=data.pages.map((p,i)=>'<button class="page-card '+(i===selected?'selected':'')+'" data-select="'+i+'"><span class="thumb">'+safe(p.title||'Sin título').slice(0,36)+'</span><span><span class="card-name">'+(i===0?'Primera página':'Página '+(i+1))+' · '+safe(p.title||'Sin título')+'</span><span class="card-meta">'+safe(p.kicker||'Sin sección')+'</span></span><span class="card-actions"><span>↕</span></span></button>').join('');el('pageList').querySelectorAll('[data-select]').forEach(b=>b.onclick=()=>selectPage(Number(b.dataset.select)))}
@@ -399,4 +399,93 @@ renderHeader();renderBook();renderList();selectPage(0);
  .book.turning-next .flip-sheet,.book.turning-prev .flip-sheet{animation-duration:.01ms!important}
 }
 </style>
+
+<style id="natural-hardcover-close-v2">
+/* Cierre físico: las hojas se asientan y la tapa gira desde el lomo. */
+.book.closing{
+  overflow:visible!important;
+  transform-style:preserve-3d!important;
+  animation:bookBodySettle 1.58s cubic-bezier(.42,0,.22,1) both!important;
+}
+.book.closing .open-book{
+  overflow:visible!important;
+  transform-style:preserve-3d!important;
+  animation:pageBlockSettle 1.58s cubic-bezier(.42,0,.22,1) both!important;
+}
+/* Cubierta frontal: media anchura en escritorio, como una tapa real abierta a la izquierda. */
+@media(min-width:761px){
+  .book.closing::after{
+    content:"";position:absolute;z-index:12;top:10px;bottom:10px;left:12px;right:auto;width:calc(50% - 12px);
+    border-radius:3px 0 0 3px;
+    background:linear-gradient(100deg,#102b43 0%,#173b57 12%,#244a67 34%,#1d405d 78%,#173650 100%);
+    box-shadow:inset 5px 0 9px #dce5e833,inset -9px 0 15px #071c2d66,4px 5px 13px #071a2b35;
+    transform-origin:right center;transform:rotateY(0deg) translateZ(3px);
+    backface-visibility:visible;will-change:transform,box-shadow;
+    animation:hardcoverSwingDesktop 1.58s cubic-bezier(.42,0,.22,1) both;
+    pointer-events:none;
+  }
+  .book.closing::before{
+    content:"";position:absolute;z-index:13;top:27px;bottom:27px;left:29px;right:auto;width:calc(50% - 46px);
+    border:1px solid #c7bda24d;border-radius:2px 0 0 2px;transform-origin:right center;
+    animation:coverOrnamentDesktop 1.58s cubic-bezier(.42,0,.22,1) both;pointer-events:none;
+  }
+}
+/* En móvil el lector muestra una sola página: la tapa ocupa todo el ancho y cierra desde el lomo izquierdo. */
+@media(max-width:760px){
+  .book.closing::after{
+    content:"";position:absolute;z-index:12;top:0;bottom:0;left:0;right:auto;width:100%;
+    border-radius:5px;
+    background:linear-gradient(100deg,#102b43 0%,#173b57 9%,#244a67 25%,#1d405d 70%,#173650 100%);
+    box-shadow:inset 6px 0 10px #dce5e833,inset -8px 0 14px #071c2d66,0 8px 22px #071a2b55;
+    transform-origin:left center;transform:rotateY(0deg) translateZ(3px);
+    backface-visibility:visible;will-change:transform,box-shadow;
+    animation:hardcoverSwingMobile 1.58s cubic-bezier(.42,0,.22,1) both;
+    pointer-events:none;
+  }
+  .book.closing::before{
+    content:"";position:absolute;z-index:13;top:20px;bottom:20px;left:18px;right:18px;
+    border:1px solid #c7bda24d;border-radius:2px;transform-origin:left center;
+    animation:coverOrnamentMobile 1.58s cubic-bezier(.42,0,.22,1) both;pointer-events:none;
+  }
+}
+@keyframes pageBlockSettle{
+  0%{transform:translateZ(0) scale(1);filter:brightness(1)}
+  22%{transform:translateZ(-2px) scale(.997);filter:brightness(.99)}
+  68%{transform:translateZ(-4px) scale(.992);filter:brightness(.96)}
+  100%{transform:translateZ(-5px) scale(.99);filter:brightness(.94)}
+}
+@keyframes bookBodySettle{
+  0%{transform:translateY(0) scale(1)}
+  55%{transform:translateY(2px) scale(.997)}
+  100%{transform:translateY(0) scale(1)}
+}
+@keyframes hardcoverSwingDesktop{
+  0%{transform:rotateY(0deg) translateZ(3px);box-shadow:inset 5px 0 9px #dce5e833,4px 5px 13px #071a2b12}
+  14%{transform:rotateY(-12deg) translateZ(5px);box-shadow:inset 5px 0 9px #dce5e833,8px 7px 18px #071a2b22}
+  52%{transform:rotateY(-112deg) translateZ(7px);box-shadow:inset 5px 0 9px #dce5e833,12px 8px 20px #071a2b38}
+  82%{transform:rotateY(-166deg) translateZ(5px);box-shadow:inset 5px 0 9px #dce5e833,5px 5px 13px #071a2b30}
+  100%{transform:rotateY(-180deg) translateZ(3px);box-shadow:inset 5px 0 9px #dce5e833,0 5px 12px #071a2b25}
+}
+@keyframes coverOrnamentDesktop{
+  0%{transform:rotateY(0deg);opacity:0}
+  16%{opacity:.35}
+  100%{transform:rotateY(-180deg);opacity:1}
+}
+@keyframes hardcoverSwingMobile{
+  0%{transform:rotateY(0deg) translateZ(3px);box-shadow:inset 6px 0 10px #dce5e833,0 8px 22px #071a2b18}
+  16%{transform:rotateY(-15deg) translateZ(5px);box-shadow:inset 6px 0 10px #dce5e833,8px 8px 20px #071a2b28}
+  56%{transform:rotateY(-118deg) translateZ(7px);box-shadow:inset 6px 0 10px #dce5e833,12px 9px 22px #071a2b40}
+  84%{transform:rotateY(-168deg) translateZ(5px);box-shadow:inset 6px 0 10px #dce5e833,5px 5px 14px #071a2b30}
+  100%{transform:rotateY(-180deg) translateZ(3px);box-shadow:inset 6px 0 10px #dce5e833,0 8px 20px #071a2b28}
+}
+@keyframes coverOrnamentMobile{
+  0%{transform:rotateY(0deg);opacity:0}
+  16%{opacity:.35}
+  100%{transform:rotateY(-180deg);opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+ .book.closing,.book.closing .open-book,.book.closing::after,.book.closing::before{animation-duration:.01ms!important}
+}
+</style>
+
 </body></html>
