@@ -281,4 +281,72 @@ el('uploadBackup').onchange=async e=>{const f=e.target.files[0];if(!f)return;try
 let touchX=0;document.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].screenX},{passive:true});document.addEventListener('touchend',e=>{if(!isOpen)return;const dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>60)turn(dx<0?1:-1)},{passive:true});
 renderHeader();renderBook();renderList();selectPage(0);
 </script>
-\n<style id="realistic-book-close-and-cover-index">\n/* Cubiertas también disponibles en el índice */\n.navigator-cover{background:linear-gradient(145deg,#e9e5dc,#fffdf8 55%,#e4e0d7);border-color:#b8aa92}.navigator-cover strong{color:#24435d}.navigator-cover .navigator-page-no{letter-spacing:.08em}\n/* Cierre con giro del bloque de páginas y aparición de la tapa rígida */\n.book.closing{animation:physicalBookClose 1.2s cubic-bezier(.65,0,.35,1) both;transform-style:preserve-3d;perspective:1600px}\n.book.closing .open-book{animation:physicalPagesGather 1.2s cubic-bezier(.65,0,.35,1) both;transform-origin:left center;transform-style:preserve-3d}\n.book.closing:after{content:"";position:absolute;z-index:12;inset:0;border-radius:4px 9px 9px 4px;background:linear-gradient(100deg,#102b43 0%,#173b57 8%,#244a67 18%,#1d405d 58%,#173650 100%);box-shadow:inset 5px 0 9px #dce5e833,inset -7px 0 12px #071c2d77,0 2px 0 #0b2438,0 8px 0 #17344b,0 18px 28px #071a2b66;transform-origin:left center;animation:physicalCoverShut 1.2s cubic-bezier(.65,0,.35,1) both;pointer-events:none}\n.book.closing:before{content:"";position:absolute;z-index:13;inset:22px;border:1px solid #c7bda24d;opacity:0;animation:physicalCoverDetail 1.2s ease both;pointer-events:none}\n@keyframes physicalPagesGather{0%{transform:rotateY(0) scaleX(1);filter:brightness(1)}35%{transform:rotateY(-8deg) scaleX(.96);filter:brightness(.96)}72%{transform:rotateY(-66deg) scaleX(.76);filter:brightness(.82)}100%{transform:rotateY(-88deg) scaleX(.08);filter:brightness(.72)}}\n@keyframes physicalCoverShut{0%,42%{opacity:0;transform:rotateY(-82deg) scaleX(.08)}76%{opacity:.88;transform:rotateY(-14deg) scaleX(.96)}100%{opacity:1;transform:rotateY(0) scaleX(1)}}\n@keyframes physicalCoverDetail{0%,72%{opacity:0}100%{opacity:1}}\n@keyframes physicalBookClose{0%{transform:translateY(0) scale(1)}55%{transform:translateY(4px) scale(.99)}100%{transform:translateY(0) scale(1)}}\n@media(prefers-reduced-motion:reduce){.book.closing,.book.closing .open-book,.book.closing:after,.book.closing:before{animation-duration:.01ms!important}}\n</style>\n</body></html>
+\n<style id="realistic-book-close-and-cover-index">\n/* Cubiertas también disponibles en el índice */\n.navigator-cover{background:linear-gradient(145deg,#e9e5dc,#fffdf8 55%,#e4e0d7);border-color:#b8aa92}.navigator-cover strong{color:#24435d}.navigator-cover .navigator-page-no{letter-spacing:.08em}\n/* Cierre con giro del bloque de páginas y aparición de la tapa rígida */\n.book.closing{animation:physicalBookClose 1.2s cubic-bezier(.65,0,.35,1) both;transform-style:preserve-3d;perspective:1600px}\n.book.closing .open-book{animation:physicalPagesGather 1.2s cubic-bezier(.65,0,.35,1) both;transform-origin:left center;transform-style:preserve-3d}\n.book.closing:after{content:"";position:absolute;z-index:12;inset:0;border-radius:4px 9px 9px 4px;background:linear-gradient(100deg,#102b43 0%,#173b57 8%,#244a67 18%,#1d405d 58%,#173650 100%);box-shadow:inset 5px 0 9px #dce5e833,inset -7px 0 12px #071c2d77,0 2px 0 #0b2438,0 8px 0 #17344b,0 18px 28px #071a2b66;transform-origin:left center;animation:physicalCoverShut 1.2s cubic-bezier(.65,0,.35,1) both;pointer-events:none}\n.book.closing:before{content:"";position:absolute;z-index:13;inset:22px;border:1px solid #c7bda24d;opacity:0;animation:physicalCoverDetail 1.2s ease both;pointer-events:none}\n@keyframes physicalPagesGather{0%{transform:rotateY(0) scaleX(1);filter:brightness(1)}35%{transform:rotateY(-8deg) scaleX(.96);filter:brightness(.96)}72%{transform:rotateY(-66deg) scaleX(.76);filter:brightness(.82)}100%{transform:rotateY(-88deg) scaleX(.08);filter:brightness(.72)}}\n@keyframes physicalCoverShut{0%,42%{opacity:0;transform:rotateY(-82deg) scaleX(.08)}76%{opacity:.88;transform:rotateY(-14deg) scaleX(.96)}100%{opacity:1;transform:rotateY(0) scaleX(1)}}\n@keyframes physicalCoverDetail{0%,72%{opacity:0}100%{opacity:1}}\n@keyframes physicalBookClose{0%{transform:translateY(0) scale(1)}55%{transform:translateY(4px) scale(.99)}100%{transform:translateY(0) scale(1)}}\n@media(prefers-reduced-motion:reduce){.book.closing,.book.closing .open-book,.book.closing:after,.book.closing:before{animation-duration:.01ms!important}}\n</style>\n
+<style id="desktop-3d-animation-fix">
+/* Desktop: give 3D page turns and cover rotation room to render */
+@media (min-width:761px){
+  .book-stage{
+    overflow:visible!important;
+    perspective:2400px!important;
+    perspective-origin:50% 46%!important;
+  }
+  .book{
+    overflow:visible!important;
+    transform-style:preserve-3d!important;
+    perspective:1800px!important;
+    perspective-origin:50% 50%!important;
+  }
+  .open-book{
+    overflow:visible!important;
+    transform-style:preserve-3d!important;
+    backface-visibility:visible!important;
+  }
+  .paper{
+    backface-visibility:hidden;
+    transform-style:preserve-3d;
+  }
+  .flip-sheet{
+    overflow:visible!important;
+    transform-style:preserve-3d!important;
+    backface-visibility:visible!important;
+    will-change:transform,opacity;
+  }
+  .book.turning-next .open-book,
+  .book.turning-prev .open-book{
+    overflow:visible!important;
+  }
+  .book.turning-next .flip-sheet,
+  .book.turning-prev .flip-sheet{
+    animation-duration:1.05s!important;
+    animation-fill-mode:both!important;
+    will-change:transform,box-shadow;
+  }
+  /* Do not rotate the entire book container: let the page block gather,
+     then let the rigid front cover swing shut over it. */
+  .book.closing{
+    overflow:visible!important;
+    transform-style:preserve-3d!important;
+    animation:desktopBookSettle 1.2s cubic-bezier(.65,0,.35,1) both!important;
+  }
+  .book.closing .open-book{
+    overflow:visible!important;
+    transform-style:preserve-3d!important;
+    backface-visibility:visible!important;
+    animation:physicalPagesGather 1.2s cubic-bezier(.65,0,.35,1) both!important;
+  }
+  .book.closing:after{
+    transform-style:preserve-3d!important;
+    backface-visibility:visible!important;
+    will-change:transform,opacity;
+  }
+  .book.closing:before{
+    pointer-events:none!important;
+  }
+}
+@keyframes desktopBookSettle{
+  0%{transform:translateY(0) scale(1)}
+  48%{transform:translateY(3px) scale(.995)}
+  100%{transform:translateY(0) scale(1)}
+}
+</style>
+</body></html>
