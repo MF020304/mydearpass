@@ -1,16 +1,19 @@
 # mydearpass ♡
 
-Libro digital interactivo para Passita.
+Libro digital romántico para Passita, con efecto de pasar páginas desde las esquinas y diseño adaptable a móviles.
 
-## Editar los textos
+## Editar desde la página
 
-Abre `index.html` y busca el bloque `const pages = [`. Cada objeto representa una página. Cambia `title`, `text`, `kicker` y `signature` para personalizarla. La portada usa `type: "cover"`. Puedes duplicar un objeto para añadir páginas.
+1. Abre el sitio y pulsa **Editar libro** (arriba a la derecha).
+2. Selecciona la página con **Página anterior / Página siguiente**.
+3. Cambia el encabezado, título, poema, firma y textos generales.
+4. Pulsa **Guardar cambios**.
+5. Usa **Añadir página** o **Eliminar página actual** para administrar el contenido. La numeración se actualiza automáticamente.
+6. **Descargar copia** exporta el contenido en JSON; **Importar copia** permite recuperarlo en otro navegador.
 
-## Publicar con GitHub Pages
+**Importante:** las ediciones hechas desde el editor se guardan en el almacenamiento local del navegador y dispositivo donde se realizan. No modifican automáticamente los archivos de GitHub ni se muestran a otras personas. Para publicar una versión nueva para todos, hay que actualizar el contenido del repositorio.
 
-1. En el repositorio, abre **Settings → Pages**.
-2. En **Build and deployment**, elige **Deploy from a branch**.
-3. Selecciona la rama **main** y la carpeta **/(root)**; pulsa **Save**.
-4. GitHub publicará el sitio en https://mf020304.github.io/mydearpass/
+## Publicación
 
-El libro permite pasar las páginas haciendo clic en las esquinas; en móvil también admite toque y deslizamiento.
+GitHub Pages sirve el sitio desde la rama `main`, carpeta `/(root)`.
+URL: https://mf020304.github.io/mydearpass/
