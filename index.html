@@ -614,4 +614,16 @@ renderHeader();renderBook();renderList();selectPage(0);
 @media(max-width:760px){.closing-cover-leaf{top:0;bottom:0;left:0!important;right:0!important;width:100%!important;border-radius:5px;padding:clamp(25px,8vw,42px)}.closing-cover-leaf.front-leaf{transform-origin:left center}.closing-cover-leaf.back-leaf{transform-origin:right center}}
 @media(prefers-reduced-motion:reduce){.closing-cover-leaf{animation-duration:.01ms!important}}
 </style>
+
+<style id="mobile-edge-background-fix">
+/* Mantiene el fondo azul también en el lienzo HTML y durante el rebote del viewport móvil. */
+html{min-height:100%;width:100%;background-color:#142f49!important;overflow-x:hidden}
+body{width:100%;min-width:0;min-height:100vh;min-height:100svh;margin:0!important;background-color:#142f49!important;background-image:radial-gradient(ellipse at 48% 40%,#49677f 0,#294a66 48%,#142f49 100%)!important;background-attachment:fixed!important;overflow-x:hidden!important}
+@media(max-width:760px){
+ html,body{background-color:#142f49!important;overscroll-behavior:none}
+ body{min-height:100svh;background-size:cover!important;background-position:center center!important}
+ .welcome-screen{inset:0!important;width:100vw!important;min-height:100svh!important;border-radius:0!important}
+}
+</style>
+
 </body></html>
