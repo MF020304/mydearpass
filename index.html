@@ -118,6 +118,32 @@ body.readonly .edit-toggle,body.readonly .editor{display:none}
  body.reader-fullscreen #book.closed .closed-cover{width:min(88vw,440px)!important;height:min(82dvh,680px)!important}
 }
 @media(max-width:760px){.open-book.single-page .paper.right{overflow-y:auto;overscroll-behavior:contain}.open-book.single-page .tap-area{touch-action:pan-y}}
+/* A more tactile, embossed opening dedication */
+.welcome-screen{border-radius:0!important;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#355875 0%,#203f5c 43%,#0b2238 100%)!important;perspective:1400px}
+.welcome-screen:before{content:"";position:absolute;inset:clamp(12px,3vw,34px);border:1px solid #d9e3e955;outline:1px solid #d9e3e91c;outline-offset:7px;pointer-events:none;box-shadow:inset 0 0 70px #071b2b55,0 0 55px #071b2b22}
+.welcome-screen:after{content:"✧   ❧   ✧";position:absolute;bottom:clamp(24px,5vh,52px);left:0;right:0;text-align:center;color:#d6c7a0a8;font:18px 'Playfair Display',serif;letter-spacing:.7em;pointer-events:none}
+.welcome-card{position:relative;isolation:isolate;width:min(100%,700px);min-height:min(72vh,680px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(38px,7vw,76px) clamp(25px,7vw,72px)!important;border:1px solid #d4c39a99!important;border-radius:3px!important;background:linear-gradient(135deg,#244965 0%,#193b57 48%,#102d46 100%)!important;box-shadow:0 3px 0 #091e30,0 7px 0 #c4b58a33,0 14px 0 #091e30aa,0 28px 55px #06182799,inset 0 1px 0 #ffffff28,inset 0 0 55px #071d2e66!important;transform:rotateX(1.2deg)}
+.welcome-card:before{content:"";position:absolute;inset:12px;border:1px solid #d5c49b66;pointer-events:none;box-shadow:inset 0 0 0 4px #102c4322}
+.welcome-card:after{content:"";position:absolute;inset:19px;background:repeating-linear-gradient(0deg,transparent 0 5px,#d9c9a018 6px,transparent 7px 11px);opacity:.22;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.welcome-flower{position:relative;z-index:1;width:64px;height:64px;display:grid;place-items:center;border:1px solid #d8c79a88;border-radius:50%;box-shadow:0 0 0 6px #d8c79a12,0 5px 15px #061b2b66,inset 0 1px 8px #ffffff22;font-size:30px;color:#e1d2aa!important}
+.welcome-kicker,.welcome-card h2,.welcome-card p,.welcome-open{position:relative;z-index:1}
+.welcome-kicker{color:#dfd0aa!important;text-shadow:0 1px 2px #071b2b}
+.welcome-card h2{color:#f5f0e6;text-shadow:0 2px 0 #0b2438,0 7px 18px #061a2b99;letter-spacing:.015em}
+.welcome-card p:not(.welcome-kicker){color:#e8e2d7;text-shadow:0 1px 3px #061a2b88}
+.welcome-open{border:1px solid #e0d0a5!important;background:linear-gradient(180deg,#e5d8b8,#c8b88f)!important;color:#18354d!important;box-shadow:0 3px 0 #8c7d5b,0 8px 18px #061a2b77!important;transition:transform .25s,box-shadow .25s!important}
+.welcome-open:hover{transform:translateY(-2px);box-shadow:0 5px 0 #8c7d5b,0 12px 22px #061a2b88!important}
+.welcome-screen.dismissed .welcome-card{transform:translateY(-18px) scale(.97);opacity:0;transition:opacity .65s ease,transform .8s cubic-bezier(.2,.75,.25,1)}
+/* Full-sheet mobile page turn: animate the complete sheet, never half a leaf */
+@media(max-width:760px){
+ .book.turning-next .flip-sheet,.book.turning-prev .flip-sheet{position:absolute!important;top:0!important;bottom:0!important;left:0!important;right:0!important;width:100%!important;height:100%!important;z-index:12!important;opacity:1!important;border-radius:4px!important;transform-origin:left center!important;backface-visibility:visible!important;background:linear-gradient(90deg,#d8cbb8 0%,#f7f0e5 5%,#fffdf8 38%,#f5eee3 82%,#d7c9b7 100%)!important;box-shadow:inset 1px 0 0 #fff,12px 8px 28px #142b3b44!important}
+ .book.turning-next .flip-sheet{animation:mobileFullPageNext .98s cubic-bezier(.42,0,.18,1) both!important}
+ .book.turning-prev .flip-sheet{transform-origin:right center!important;animation:mobileFullPagePrev .98s cubic-bezier(.42,0,.18,1) both!important}
+ @keyframes mobileFullPageNext{0%{transform:rotateY(0deg);filter:brightness(1);box-shadow:0 2px 5px #10283a22}42%{filter:brightness(.92);box-shadow:-18px 8px 30px #10283a55}100%{transform:rotateY(-180deg);filter:brightness(1);box-shadow:0 0 0 transparent}}
+ @keyframes mobileFullPagePrev{0%{transform:rotateY(0deg);filter:brightness(1)}42%{filter:brightness(.92);box-shadow:18px 8px 30px #10283a55}100%{transform:rotateY(180deg);filter:brightness(1);box-shadow:0 0 0 transparent}}
+ .book.turning-next .open-book.single-page .paper.right,.book.turning-prev .open-book.single-page .paper.right{overflow:hidden!important}
+ .welcome-card{min-height:min(76dvh,680px)!important;padding:36px 24px!important}
+}
+@media(prefers-reduced-motion:reduce){.welcome-screen:before,.welcome-card,.welcome-open{transition:none!important}.book.turning-next .flip-sheet,.book.turning-prev .flip-sheet{animation-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -187,7 +213,7 @@ el('hint').textContent='Haz clic en cualquier zona lateral para pasar la página
 function openBook(){el('welcomeScreen')?.classList.add('dismissed');isOpen=true;showBack=false;spread=0;renderBook();const b=el('book');b.classList.add('opening');setTimeout(()=>b.classList.remove('opening'),1000)}
 function openBookFromBack(){el('welcomeScreen')?.classList.add('dismissed');isOpen=true;showBack=false;spread=isMobileBook()?Math.max(0,data.pages.length-1):Math.ceil(Math.max(0,data.pages.length-1)/2)*2;renderBook();const b=el('book');b.classList.add('opening-from-back');setTimeout(()=>b.classList.remove('opening-from-back'),1000)}
 function closeBook(toBack=false){if(flipping||!isOpen)return;flipping=true;const b=el('book');b.classList.add('closing');b.setAttribute('aria-label','Cerrando el libro');setTimeout(()=>{isOpen=false;showBack=toBack;flipping=false;renderBook()},1050)}
-function turn(dir){if(flipping)return;const step=isMobileBook()?1:2;if(dir>0){const lastSpread=isMobileBook()?Math.max(0,data.pages.length-1):Math.ceil(Math.max(0,data.pages.length-1)/2)*2;if(spread>=lastSpread){closeBook(true);return}flipping=true;const b=el('book');b.classList.add('turning-next');setTimeout(()=>{spread=Math.min(spread+step,lastSpread);renderBook();flipping=false},720)}else{if(spread===0){closeBook(false);return}flipping=true;const b=el('book');b.classList.add('turning-prev');setTimeout(()=>{spread=Math.max(0,spread-step);renderBook();flipping=false},720)}}
+function turn(dir){if(flipping)return;const step=isMobileBook()?1:2;const duration=isMobileBook()?980:1050;if(dir>0){const lastSpread=isMobileBook()?Math.max(0,data.pages.length-1):Math.ceil(Math.max(0,data.pages.length-1)/2)*2;if(spread>=lastSpread){closeBook(true);return}flipping=true;const b=el('book');b.classList.add('turning-next');setTimeout(()=>{spread=Math.min(spread+step,lastSpread);renderBook();flipping=false},duration)}else{if(spread===0){closeBook(false);return}flipping=true;const b=el('book');b.classList.add('turning-prev');setTimeout(()=>{spread=Math.max(0,spread-step);renderBook();flipping=false},duration)}}
 function renderHeader(){el('eyebrow').textContent=data.eyebrow;el('mainTitle').textContent=data.title;el('subtitle').textContent=data.subtitle;el('footer').textContent=data.footer}
 function renderList(){el('pageList').innerHTML=data.pages.map((p,i)=>'<button class="page-card '+(i===selected?'selected':'')+'" data-select="'+i+'"><span class="thumb">'+safe(p.title||'Sin título').slice(0,36)+'</span><span><span class="card-name">'+(i===0?'Primera página':'Página '+(i+1))+' · '+safe(p.title||'Sin título')+'</span><span class="card-meta">'+safe(p.kicker||'Sin sección')+'</span></span><span class="card-actions"><span>↕</span></span></button>').join('');el('pageList').querySelectorAll('[data-select]').forEach(b=>b.onclick=()=>selectPage(Number(b.dataset.select)))}
 function selectPage(i){selected=Math.max(0,Math.min(data.pages.length-1,i));const p=data.pages[selected];el('selectedHeading').textContent='Página '+(selected+1)+' de '+data.pages.length;el('pageKicker').value=p.kicker||'';el('pageTitle').value=p.title||'';el('pageText').value=p.text||'';el('pageSignature').value=p.signature||'';el('pageType').value=p.type||'poem';el('spotifyUrl').value=p.spotifyUrl||'';renderList()}
