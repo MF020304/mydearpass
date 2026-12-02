@@ -750,4 +750,48 @@ body.reading-mode #readerModeToggle{position:fixed!important;top:14px!important;
 @keyframes finaleGlow{0%{opacity:0}25%{opacity:1}82%{opacity:1}100%{opacity:0}}
 @media(max-width:760px){body.reading-mode .book-stage{position:fixed!important;inset:0!important;width:100vw!important;height:100svh!important;margin:0!important;display:grid!important;place-items:center!important;padding:0!important;background:#142f49!important;z-index:200!important}body.reading-mode .book{width:100vw!important;height:100svh!important;max-height:none!important;min-height:0!important}body.reading-mode .book.closed{width:min(86vw,480px)!important;height:min(88svh,720px)!important}body.reading-mode #readerModeToggle{top:9px!important;right:9px!important;font-size:11px!important}}
 @media(prefers-reduced-motion:reduce){.reading-ribbon,.paper,.reader-tool,.edit-toggle,.closed-cover,.finale-petal,.floral-finale{animation:none!important;transition:none!important}}
-</style></body></html>
+</style>
+<style id="portrait-cover-closing-v9">
+/* En escritorio, la cubierta nace sobre una sola mitad del libro y termina como tapa vertical completa. */
+@media(min-width:761px){
+ .book.closing.simple-closing{overflow:visible!important}
+ .book.closing.simple-closing .simple-closing-cover{
+  left:auto!important;right:12px!important;top:10px!important;bottom:10px!important;
+  width:calc(50% - 12px)!important;height:auto!important;
+  border-radius:0 5px 5px 0!important;
+  transform-origin:right center!important;
+  animation:portraitCoverCloseFront 850ms cubic-bezier(.2,.7,.2,1) both!important;
+ }
+ .book.closing.simple-closing.closing-to-back .simple-closing-cover{
+  animation-duration:1650ms!important;
+ }
+ .book.closing.simple-closing.closing-to-back .open-book{animation-duration:1650ms!important}
+ .book.closing.simple-closing.closing-to-back{animation-duration:1650ms!important}
+ @keyframes portraitCoverCloseFront{
+  0%,20%{width:calc(50% - 12px)!important;opacity:0;transform:scaleX(.985)}
+  38%{opacity:1}
+  100%{width:calc(100% - 24px)!important;opacity:1;transform:scaleX(1)}
+ }
+ .book.closing.simple-closing.closing-to-back .simple-closing-cover{
+  left:12px!important;right:auto!important;border-radius:5px 0 0 5px!important;
+  transform-origin:left center!important;
+  animation-name:portraitCoverCloseBack!important;
+ }
+ @keyframes portraitCoverCloseBack{
+  0%,20%{width:calc(50% - 12px)!important;opacity:0;transform:scaleX(.985)}
+  38%{opacity:1}
+  100%{width:calc(100% - 24px)!important;opacity:1;transform:scaleX(1)}
+ }
+ .book.closing.simple-closing .closing-cover-copy{max-width:380px}
+}
+@media(max-width:760px){
+ .book.closing.simple-closing .simple-closing-cover{
+  left:0!important;right:0!important;width:auto!important;inset:0!important;
+  border-radius:5px!important;animation-duration:850ms!important;
+ }
+ .book.closing.simple-closing.closing-to-back,
+ .book.closing.simple-closing.closing-to-back .open-book,
+ .book.closing.simple-closing.closing-to-back .simple-closing-cover{animation-duration:1650ms!important}
+}
+</style>
+</body></html>
