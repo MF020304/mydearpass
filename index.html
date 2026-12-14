@@ -1079,4 +1079,44 @@ body.reading-mode #readerModeToggle{position:fixed!important;top:14px!important;
 .paper-content.no-title.no-kicker{gap:0!important}
 .paper-content.no-title.no-kicker p{padding:0!important}
 @media(max-width:760px){.paper-content.no-title{gap:12px!important;padding:8px 0 12px!important}.paper-content.no-title p{font-size:inherit!important;line-height:inherit!important;max-width:100%!important}.paper-content.no-title .signature{margin-top:14px!important}}
-</style><style id="restore-editor-below-book-v1">.inline-editor-dock{display:none!important}body.book-editing .inline-editor-dock{display:none!important}#editor{scroll-margin-top:24px}body.book-editing .edit-toggle{background:#e8eef1}</style></body></html>
+</style><style id="restore-editor-below-book-v1">.inline-editor-dock{display:none!important}body.book-editing .inline-editor-dock{display:none!important}#editor{scroll-margin-top:24px}body.book-editing .edit-toggle{background:#e8eef1}</style>
+<style id="restore-opening-message-details-v2">
+/* Recupera el encabezado y los pequeños mensajes que enmarcan el libro. */
+body:not(.reading-mode) > header{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ position:relative!important;z-index:15!important;
+ width:min(92vw,800px)!important;max-width:800px!important;
+ margin:8px auto 25px!important;text-align:center!important;
+}
+body:not(.reading-mode) > header .eyebrow{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ color:#d2dee6!important;font:11px 'Playfair Display',serif!important;
+ letter-spacing:.2em!important;text-transform:uppercase!important;
+}
+body:not(.reading-mode) > header h1{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ color:#f0f3f4!important;font:400 clamp(29px,4vw,47px)/1.15 'Playfair Display',serif!important;
+ margin:12px 0 7px!important;
+}
+body:not(.reading-mode) > header .subtitle{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ color:#d5e0e7!important;font:italic 16px 'Playfair Display',serif!important;
+ margin:0!important;
+}
+body:not(.reading-mode) #progress,
+body:not(.reading-mode) #hint,
+body:not(.reading-mode) #footer{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ position:relative!important;z-index:12!important;
+}
+body:not(.reading-mode) #progress{margin:22px 0 7px!important}
+body:not(.reading-mode) #hint{margin:0!important;color:#d0dce4!important}
+body:not(.reading-mode) #footer{margin:30px 0 0!important;color:#d4e0e7!important;font:italic 16px 'Playfair Display',serif!important;text-align:center!important}
+@media(max-width:760px){
+ body:not(.reading-mode) > header{margin:45px auto 20px!important;padding:0 12px!important}
+ body:not(.reading-mode) > header h1{font-size:31px!important}
+ body:not(.reading-mode) #footer{margin-top:24px!important}
+}
+</style>
+
+</body></html>
