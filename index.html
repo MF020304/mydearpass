@@ -879,37 +879,12 @@ body.reading-mode #readerModeToggle{position:fixed!important;top:14px!important;
 .paper-content.no-kicker:not(.no-title) h2{margin-top:0}
 @media(max-width:760px){.paper-content.no-title .signature{margin-top:13px}}
 </style><style id="editor-live-auto-layout-v2">.paper-content.no-title h2{display:none!important}.paper-content.no-kicker .kicker{display:none!important}.paper-content.no-title{justify-content:center}</style><style id="empty-title-elegant-spacing-v3">
-/* Ritmo tipográfico más aireado cuando se omite el título. */
-.paper-content.no-title{
-  justify-content:center!important;
-  gap:clamp(15px,2.2vh,24px)!important;
-  padding:clamp(10px,2.2vh,22px) 0!important;
-}
-.paper-content.no-title p{
-  max-width:390px!important;
-  margin:0 auto!important;
-  font-size:clamp(14px,1.5vw,17px)!important;
-  line-height:1.88!important;
-  letter-spacing:.012em;
-  text-wrap:pretty;
-}
-.paper-content.no-title .kicker{
-  margin:0 0 3px!important;
-  letter-spacing:.2em;
-}
-.paper-content.no-title .signature{
-  margin:clamp(17px,2.5vh,26px) 0 0!important;
-  line-height:1.6!important;
-}
-.paper-content.no-title.no-kicker{
-  gap:0!important;
-}
-.paper-content.no-title.no-kicker p{
-  padding:clamp(8px,1.5vh,16px) 0!important;
-}
-@media(max-width:760px){
-  .paper-content.no-title{gap:14px!important;padding:12px 0 18px!important}
-  .paper-content.no-title p{font-size:clamp(13px,3.7vw,15px)!important;line-height:1.78!important;max-width:100%!important}
-  .paper-content.no-title .signature{margin-top:16px!important}
-}
+/* Autoajuste de distribución: conserva intactos el tamaño y la tipografía originales. */
+.paper-content.no-title{justify-content:center!important;gap:clamp(12px,1.8vh,20px)!important;padding:clamp(8px,1.5vh,16px) 0!important}
+.paper-content.no-title p{max-width:100%!important;margin:0 auto!important;font-size:inherit!important;line-height:inherit!important;letter-spacing:normal!important;text-wrap:pretty}
+.paper-content.no-title .kicker{margin:0 0 2px!important;letter-spacing:.18em}
+.paper-content.no-title .signature{margin:18px 0 0!important;line-height:inherit!important}
+.paper-content.no-title.no-kicker{gap:0!important}
+.paper-content.no-title.no-kicker p{padding:0!important}
+@media(max-width:760px){.paper-content.no-title{gap:12px!important;padding:8px 0 12px!important}.paper-content.no-title p{font-size:inherit!important;line-height:inherit!important;max-width:100%!important}.paper-content.no-title .signature{margin-top:14px!important}}
 </style></body></html>
