@@ -490,7 +490,30 @@ el('fontFamily').onchange=e=>applyStyle({fontFamily:e.target.value});el('fontSiz
 el('downloadBackup').onclick=()=>{saveSelected();saveCover();const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='mydearpass-libro.json';a.click();URL.revokeObjectURL(u)};
 el('uploadBackup').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const v=JSON.parse(await f.text());if(!Array.isArray(v.pages)||!v.pages.length)throw Error();data={...defaults,...v,cover:{...defaults.cover,...v.cover},welcome:{...defaults.welcome,...v.welcome}};selected=0;persist();renderHeader();renderBook();selectPage(0);el('status').textContent='Copia importada correctamente.'}catch(err){el('status').textContent='No se pudo importar el archivo.'}e.target.value=''};
 let touchX=0;document.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].screenX},{passive:true});document.addEventListener('touchend',e=>{if(!isOpen)return;const dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>60)turn(dx<0?1:-1)},{passive:true});
+document.body.classList.remove('reader-fullscreen','reading-mode');
 renderHeader();renderBook();renderList();selectPage(0);
+function restoreMainHeading(){
+ const h=document.querySelector('body > header');
+ if(!h)return;
+ h.hidden=false;
+ h.removeAttribute('aria-hidden');
+ h.style.setProperty('display','block','important');
+ h.style.setProperty('visibility','visible','important');
+ h.style.setProperty('opacity','1','important');
+ h.style.setProperty('position','relative','important');
+ h.style.setProperty('flex','0 0 auto','important');
+ h.style.setProperty('order','0','important');
+ h.style.setProperty('width','min(92vw,800px)','important');
+ h.style.setProperty('height','auto','important');
+ h.style.setProperty('max-height','none','important');
+ h.style.setProperty('overflow','visible','important');
+ h.style.setProperty('margin','8px auto 25px','important');
+ h.style.setProperty('z-index','50','important');
+ renderHeader();
+}
+restoreMainHeading();
+window.addEventListener('pageshow',()=>{if(!document.body.classList.contains('reading-mode')&&!document.body.classList.contains('reader-fullscreen'))restoreMainHeading()});
+
 </script>
 
 <style id="realistic-book-close-and-cover-index">
@@ -1200,6 +1223,44 @@ body:not(.reader-fullscreen):not(.reading-mode)>header .subtitle{
  body:not(.reader-fullscreen):not(.reading-mode)>header{margin:18px auto 20px!important;padding:0 14px!important}
  body:not(.reader-fullscreen):not(.reading-mode)>header #mainTitle{font-size:clamp(27px,8vw,34px)!important}
  body:not(.reader-fullscreen):not(.reading-mode)>header .subtitle{font-size:15px!important;line-height:1.5!important}
+}
+</style>
+
+<style id="main-heading-reliability-v3">
+/* Encabezado principal: siempre presente en la vista normal y con jerarquía clara. */
+body:not(.reading-mode):not(.reader-fullscreen)>header,
+body:not(.reading-mode):not(.reader-fullscreen)>header[hidden]{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ position:relative!important;inset:auto!important;float:none!important;
+ flex:0 0 auto!important;order:0!important;align-self:center!important;
+ width:min(92vw,800px)!important;height:auto!important;min-height:0!important;
+ max-height:none!important;overflow:visible!important;clip:auto!important;
+ clip-path:none!important;transform:none!important;filter:none!important;
+ margin:8px auto 25px!important;padding:8px 14px 0!important;
+ z-index:50!important;text-align:center!important;pointer-events:auto!important;
+}
+body:not(.reading-mode):not(.reader-fullscreen)>header #eyebrow{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ margin:0 0 8px!important;color:#d2dee6!important;
+ font:500 10px/1.6 'DM Sans',sans-serif!important;letter-spacing:.22em!important;
+}
+body:not(.reading-mode):not(.reader-fullscreen)>header #mainTitle{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ margin:0 auto 9px!important;padding:0!important;
+ color:#f4f1eb!important;font:400 clamp(30px,4.5vw,49px)/1.16 'Playfair Display',serif!important;
+ letter-spacing:-.025em!important;text-wrap:balance!important;
+ text-shadow:0 2px 18px #081d2d55!important;
+}
+body:not(.reading-mode):not(.reader-fullscreen)>header .subtitle{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ margin:0 auto!important;max-width:650px!important;color:#dbe4e9!important;
+ font:italic clamp(14px,1.8vw,17px)/1.65 'Playfair Display',serif!important;
+}
+@media(max-width:760px){
+ body:not(.reading-mode):not(.reader-fullscreen)>header{width:min(94vw,620px)!important;margin:17px auto 20px!important;padding:6px 12px 0!important}
+ body:not(.reading-mode):not(.reader-fullscreen)>header #mainTitle{font-size:clamp(28px,8vw,36px)!important;line-height:1.17!important}
+ body:not(.reading-mode):not(.reader-fullscreen)>header .eyebrow{font-size:9px!important;letter-spacing:.17em!important}
+ body:not(.reading-mode):not(.reader-fullscreen)>header .subtitle{font-size:15px!important;line-height:1.55!important}
 }
 </style>
 </body></html>
