@@ -204,13 +204,13 @@ body.floral-revealed header,body.floral-revealed .book-stage{animation:bookRevea
     <label for="shadow">Sombra</label><select id="shadow"><option value="none">Ninguna</option><option value="0 1px 2px #405a6e55">Suave</option><option value="1px 2px 4px #405a6e66">Media</option><option value="2px 3px 6px #405a6e88">Marcada</option></select>
     <button type="button" data-cmd="justifyLeft" title="Izquierda">≡←</button><button type="button" data-cmd="justifyCenter" title="Centrar">≡</button><button type="button" data-cmd="justifyRight" title="Derecha">→≡</button><button type="button" data-cmd="removeFormat" title="Quitar formato">Tx</button>
    </div>
-   <div class="field-grid"><div><label class="field-label" for="pageType">Tipo de página</label><select id="pageType"><option value="poem">Poema / texto</option><option value="spotify">Playlist de Spotify</option></select><label class="field-label" for="spotifyUrl">Enlace de Spotify (para página playlist)</label><input type="url" id="spotifyUrl" placeholder="Pega aquí el enlace de Spotify"></div></div>
+   <div class="field-grid"><div><label class="field-label" for="pageType">Tipo de página</label><select id="pageType"><option value="poem">Poema / texto</option><option value="spotify">Playlist de Spotify</option></select></div><div id="spotifyField"><label class="field-label" for="spotifyUrl">Enlace de Spotify</label><input type="url" id="spotifyUrl" placeholder="Pega aquí el enlace de Spotify"></div></div>
    <label class="field-label" for="pageKicker">Sección / etiqueta pequeña</label><input type="text" id="pageKicker" placeholder="Ej. UN RECUERDO">
    <label class="field-label" for="pageTitle">Título de la página</label><input type="text" id="pageTitle" placeholder="Título">
    <label class="field-label" for="pageText">Texto / poema</label><textarea id="pageText" placeholder="Escribe aquí tu poema o dedicatoria..."></textarea>
    <label class="field-label" for="pageSignature">Firma (opcional)</label><input type="text" id="pageSignature" placeholder="Con cariño...">
    <div class="panel-actions"><button class="primary" id="savePage">Guardar cambios</button><button id="moveUp">↑ Subir</button><button id="moveDown">↓ Bajar</button><button class="danger" id="deletePage">Eliminar esta página</button><button id="showPage">Ver en el libro</button></div>
-</div>
+
    <details class="cover-edit"><summary><span>✧</span><span><strong>Portada y contraportada</strong><small>Edita la cubierta inicial y el mensaje final.</small></span><span class="details-chevron">⌄</span></summary><div class="cover-edit-body"><label class="field-label" for="coverTitleInput">Título de portada</label><input type="text" id="coverTitleInput"><label class="field-label" for="coverSubtitleInput">Subtítulo</label><input type="text" id="coverSubtitleInput"><label class="field-label" for="coverAuthorInput">Texto inferior / autor</label><input type="text" id="coverAuthorInput"><label class="field-label" for="backTitleInput">Contraportada · frase pequeña</label><input type="text" id="backTitleInput"><label class="field-label" for="backTextInput">Mensaje de contraportada</label><textarea id="backTextInput" placeholder="Escribe aquí el mensaje final..."></textarea><div class="panel-actions"><button id="saveCover">Guardar portada y contraportada</button><button id="closeBookPreview">Ver libro cerrado</button></div></div></details>
    <div class="status" id="status">Tus cambios se guardan automáticamente en este navegador.</div>
   </div>
@@ -274,7 +274,7 @@ function move(dir){const to=selected+dir;if(to<0||to>=data.pages.length)return;s
 el('moveUp').onclick=()=>move(-1);el('moveDown').onclick=()=>move(1);
 el('savePage').onclick=saveSelected;
 el('pageSearch').addEventListener('input',renderList);
-function refreshSpotifyField(){const wrap=el('spotifyUrl').parentElement.parentElement;wrap.hidden=el('pageType').value!=='spotify'}
+function refreshSpotifyField(){el('spotifyField').hidden=el('pageType').value!=='spotify'}
 el('pageType').addEventListener('change',()=>{refreshSpotifyField();const p=data.pages[selected];if(p){p.type=el('pageType').value;persist();renderList();renderBook();el('status').textContent='Tipo de página guardado automáticamente.'}});
 function autoSavePageField(e){const map={pageType:'type',spotifyUrl:'spotifyUrl',pageKicker:'kicker',pageTitle:'title',pageText:'text',pageSignature:'signature'};const field=map[e.target.id];if(!field)return;const p=data.pages[selected];if(!p)return;p[field]=e.target.value;persist();el('autosaveIndicator').innerHTML='<i></i> Guardado';el('status').textContent='Cambios guardados automáticamente.';if(field==='title'||field==='kicker')renderList();if(field==='type')refreshSpotifyField()}
 ['spotifyUrl','pageKicker','pageTitle','pageText','pageSignature'].forEach(id=>el(id).addEventListener('input',autoSavePageField));
@@ -829,7 +829,7 @@ body.reading-mode #readerModeToggle{position:fixed!important;top:14px!important;
 .editor-eyebrow{display:block;font:9px 'DM Sans',sans-serif;letter-spacing:.16em;color:#82929a;margin-bottom:4px}
 .autosave-indicator{display:flex;align-items:center;gap:6px;color:#688273;font:10px 'DM Sans',sans-serif;white-space:nowrap}
 .autosave-indicator i{width:7px;height:7px;border-radius:50%;background:#6b9a7b;box-shadow:0 0 0 3px #6b9a7b1c}
-.field-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field-grid>div{min-width:0}.field-grid [hidden]{display:none!important}
 .field-label{font-weight:600;margin-top:13px}
 .edit-panel input[type=text],.edit-panel input[type=url],.edit-panel textarea,.edit-panel select{min-height:40px;border:1px solid #d1d9d8;border-radius:9px;background:#fffefa;transition:border-color .18s,box-shadow .18s}
 .edit-panel input[type=text],.edit-panel input[type=url],.edit-panel select{padding:9px 11px}
@@ -863,7 +863,7 @@ body.reading-mode #readerModeToggle{position:fixed!important;top:14px!important;
  .page-card{grid-template-columns:39px minmax(0,1fr);gap:6px;padding:6px}
  .page-card .card-actions{display:none}
  .thumb{height:52px}
- .edit-panel{padding:12px}
+ .edit-panel{padding:12px}.field-grid{grid-template-columns:1fr}
  .autosave-indicator{font-size:9px}
  .toolbar{gap:5px}
  .toolbar label{margin-left:2px}
