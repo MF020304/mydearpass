@@ -1173,4 +1173,33 @@ body.reader-fullscreen #book .paper-number{position:fixed!important;bottom:max(1
 }
 @media(prefers-reduced-motion:reduce){.book-stage:fullscreen #book,.book-stage.mobile-fullscreen #book{transition:none!important}}
 </style>
+
+<style id="restore-page-heading-v2">
+/* Mantener el título principal y subtítulo visibles en la vista normal. */
+body:not(.reader-fullscreen):not(.reading-mode)>header{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ position:relative!important;z-index:20!important;width:min(100%,800px)!important;
+ height:auto!important;max-height:none!important;overflow:visible!important;
+ margin:8px auto 25px!important;padding:0 12px!important;text-align:center!important;
+}
+body:not(.reader-fullscreen):not(.reading-mode)>header .eyebrow{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ color:#d2dee6!important;
+}
+body:not(.reader-fullscreen):not(.reading-mode)>header #mainTitle{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ color:#f0f3f4!important;font-family:'Playfair Display',serif!important;
+ font-weight:400!important;line-height:1.15!important;
+}
+body:not(.reader-fullscreen):not(.reading-mode)>header .subtitle{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ color:#d5e0e7!important;font-family:'Playfair Display',serif!important;
+ font-style:italic!important;
+}
+@media(max-width:760px){
+ body:not(.reader-fullscreen):not(.reading-mode)>header{margin:18px auto 20px!important;padding:0 14px!important}
+ body:not(.reader-fullscreen):not(.reading-mode)>header #mainTitle{font-size:clamp(27px,8vw,34px)!important}
+ body:not(.reader-fullscreen):not(.reading-mode)>header .subtitle{font-size:15px!important;line-height:1.5!important}
+}
+</style>
 </body></html>
