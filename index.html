@@ -310,6 +310,17 @@ body.reading-mode #readerModeToggle{display:none!important}
   <aside class="page-library"><div class="library-heading"><div><h4 class="panel-title">Páginas del libro</h4><p class="editor-note" id="pageCount">Organiza y encuentra tu contenido.</p></div><span class="library-icon">▤</span></div><label class="sr-only" for="pageSearch">Buscar páginas</label><input type="search" id="pageSearch" class="page-search" placeholder="Buscar por título o sección…"><div class="page-list" id="pageList"></div><div class="panel-actions"><button class="primary" id="addPage">＋ Nueva página</button><button id="addSpotifyPage">♫ Añadir playlist Spotify</button><button id="duplicatePage">Duplicar</button></div><div class="status" id="listStatus">Selecciona una página para editarla, moverla o eliminarla.</div></aside>
   <div class="edit-panel">
    <div class="edit-panel-heading"><div><span class="editor-eyebrow">ESTÁS EDITANDO</span><h4 class="panel-title" id="selectedHeading">Contenido de la página</h4></div><span class="autosave-indicator" id="autosaveIndicator"><i></i> Guardado automático</span></div>
+   <section class="editor-section heading-editor-section" aria-labelledby="headingEditorTitle">
+    <div class="section-heading"><div><span class="editor-eyebrow">ENCABEZADO DEL LIBRO</span><h4 class="panel-title" id="headingEditorTitle">Título que aparece encima del libro</h4><p class="editor-note">Edita aquí el texto que se muestra sobre la portada y las páginas.</p></div></div>
+    <label class="field-label" for="headerEyebrowInput">Frase pequeña superior</label><input type="text" id="headerEyebrowInput" placeholder="UN PEQUEÑO LIBRO PARA UN AMOR INMENSO">
+    <label class="field-label" for="headerTitleInput">Título principal</label><input type="text" id="headerTitleInput" placeholder="Feliz cumpleaños, mi amor.">
+    <label class="field-label" for="headerSubtitleInput">Subtítulo</label><textarea id="headerSubtitleInput" rows="2" placeholder="Hay personas que son poesía. Y después estás tú."></textarea>
+   </section>
+   <section class="editor-section page-heading-editor-section" aria-labelledby="pageFieldsTitle">
+    <div class="section-heading"><div><span class="editor-eyebrow">PÁGINA SELECCIONADA</span><h4 class="panel-title" id="pageFieldsTitle">Sección y título de esta página</h4><p class="editor-note">Estos campos forman parte de la página, no del encabezado general.</p></div></div>
+    <label class="field-label" for="pageKicker">Sección / etiqueta pequeña</label><input type="text" id="pageKicker" placeholder="Ej. UN RECUERDO">
+    <label class="field-label" for="pageTitle">Título de la página</label><input type="text" id="pageTitle" placeholder="Escribe el título de esta página">
+   </section>
    <div class="toolbar" id="toolbar">
     <button type="button" data-cmd="bold" title="Negrita"><b>B</b></button><button type="button" data-cmd="italic" title="Cursiva"><i>I</i></button><button type="button" data-cmd="underline" title="Subrayado"><u>U</u></button>
     <label for="fontFamily">Letra</label><select id="fontFamily"><option value="'Playfair Display',serif">Literaria</option><option value="Georgia,serif">Georgia</option><option value="Arial,sans-serif">Arial</option><option value="'DM Sans',sans-serif">DM Sans</option><option value="'Times New Roman',serif">Times</option></select>
@@ -319,8 +330,6 @@ body.reading-mode #readerModeToggle{display:none!important}
     <label for="textAlignment">Alineación</label><select id="textAlignment" title="Alineación del texto"><option value="justifyCenter" selected>Centrado</option><option value="justifyLeft">Izquierda</option><option value="justifyRight">Derecha</option><option value="justifyFull">Justificado</option></select><button type="button" data-cmd="removeFormat" title="Quitar formato">Tx</button>
    </div>
    <div class="field-grid"><div><label class="field-label" for="pageType">Tipo de página</label><select id="pageType"><option value="poem">Poema / texto</option><option value="spotify">Playlist de Spotify</option></select></div><div id="spotifyField"><label class="field-label" for="spotifyUrl">Enlace de Spotify</label><input type="url" id="spotifyUrl" placeholder="Pega aquí el enlace de Spotify"></div></div>
-   <label class="field-label" for="pageKicker">Sección / etiqueta pequeña</label><input type="text" id="pageKicker" placeholder="Ej. UN RECUERDO">
-   <label class="field-label" for="pageTitle">Título de la página</label><input type="text" id="pageTitle" placeholder="Título">
    <label class="field-label" for="pageTextEditor">Texto / poema</label><div id="pageTextEditor" class="word-editor" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" data-placeholder="Escribe aquí tu poema o dedicatoria..."></div><textarea id="pageText" hidden aria-hidden="true"></textarea>
    <label class="field-label" for="pageSignature">Firma (opcional)</label><input type="text" id="pageSignature" placeholder="Con cariño...">
    <div class="panel-actions"><button class="primary" id="savePage">Guardar cambios</button><button id="moveUp">↑ Subir</button><button id="moveDown">↓ Bajar</button><button class="danger" id="deletePage">Eliminar esta página</button><button id="showPage">Ver en el libro</button></div>
@@ -377,7 +386,7 @@ function toggleEdit(on){
     editor.classList.remove('hidden');
     button.textContent='✎ Editor abierto';
     try{
-      selectPage(selected);renderList();renderHeader();
+      selectPage(selected);renderList();renderHeader();loadHeaderEditorFields();
       isOpen=true;showBack=false;spread=spreadForPage(selected);renderBook();
     }catch(err){console.warn('No se pudo preparar el editor:',err)}
     window.scrollTo({top:0,behavior:'smooth'});
@@ -415,6 +424,9 @@ el('savePage').onclick=saveSelected;
 el('pageSearch').addEventListener('input',renderList);
 function refreshSpotifyField(){el('spotifyField').hidden=el('pageType').value!=='spotify'}
 el('pageType').addEventListener('change',()=>{refreshSpotifyField();const p=data.pages[selected];if(p){p.type=el('pageType').value;persist();renderList();renderBook();el('status').textContent='Tipo de página guardado automáticamente.'}});
+function loadHeaderEditorFields(){el('headerEyebrowInput').value=data.eyebrow??defaults.eyebrow;el('headerTitleInput').value=data.title??defaults.title;el('headerSubtitleInput').value=data.subtitle??defaults.subtitle}
+function autoSaveHeaderField(e){const map={headerEyebrowInput:'eyebrow',headerTitleInput:'title',headerSubtitleInput:'subtitle'};const key=map[e.target.id];if(!key)return;data[key]=e.target.value;persist();renderHeader();el('status').textContent='Encabezado actualizado y guardado automáticamente.';el('autosaveIndicator').innerHTML='<i></i> Guardado'}
+['headerEyebrowInput','headerTitleInput','headerSubtitleInput'].forEach(id=>el(id).addEventListener('input',autoSaveHeaderField));
 function autoSavePageField(e){const map={pageType:'type',spotifyUrl:'spotifyUrl',pageKicker:'kicker',pageTitle:'title',pageSignature:'signature'};const field=map[e.target.id];if(!field)return;const p=data.pages[selected];if(!p)return;p[field]=e.target.value;persist();el('autosaveIndicator').innerHTML='<i></i> Guardado';el('status').textContent='Cambios guardados automáticamente.';if(field==='title'||field==='kicker')renderList();if(field==='type')refreshSpotifyField();if(document.body.classList.contains('editor-workspace')){isOpen=true;showBack=false;spread=spreadForPage(selected);renderBook()}}
 ['spotifyUrl','pageKicker','pageTitle','pageSignature'].forEach(id=>el(id).addEventListener('input',autoSavePageField));
 el('pageTextEditor').addEventListener('input',()=>{const p=data.pages[selected];if(!p)return;p.text=cleanHTML(el('pageTextEditor').innerHTML);el('pageText').value=el('pageTextEditor').innerText;persist();el('autosaveIndicator').innerHTML='<i></i> Guardado';el('status').textContent='Texto guardado automáticamente.';if(document.body.classList.contains('editor-workspace')){isOpen=true;showBack=false;spread=spreadForPage(selected);renderBook()}});
@@ -1340,5 +1352,23 @@ body.editor-workspace #editor .help:after{content:" La vista previa del libro es
  body.editor-workspace main>.book-stage .paper p{font-size:clamp(10px,2.9vw,13px)!important;line-height:1.5!important}
  body.editor-workspace #editor{margin:0 auto!important}
 }
+</style>
+
+<style id="editor-title-fields-clarity-v1">
+body.editor-workspace #editor .editor-layout{align-items:start!important}
+body.editor-workspace #editor .edit-panel{min-width:0!important}
+body.editor-workspace #editor .editor-section{display:block!important;margin:0 0 17px!important;padding:16px!important;border:1px solid #d7e0e2!important;border-radius:13px!important;background:#f7f8f6!important}
+body.editor-workspace #editor .section-heading{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;margin-bottom:8px!important}
+body.editor-workspace #editor .editor-section .panel-title{margin:3px 0 4px!important}
+body.editor-workspace #editor .editor-section .editor-note{margin:0!important;line-height:1.45!important}
+body.editor-workspace #editor .editor-section .field-label{display:block!important;margin:12px 0 6px!important;color:#435968!important;font-size:13px!important;font-weight:700!important}
+body.editor-workspace #editor .editor-section input,body.editor-workspace #editor .editor-section textarea{display:block!important;width:100%!important;min-height:43px!important;padding:11px 12px!important;border:1px solid #cbd6d9!important;border-radius:9px!important;background:#fff!important;color:#263b48!important;font:inherit!important;box-sizing:border-box!important}
+body.editor-workspace #editor .editor-section textarea{min-height:66px!important;resize:vertical!important}
+body.editor-workspace #editor .page-heading-editor-section{background:#f2f6f7!important;border-color:#c9d8df!important}
+body.editor-workspace #editor .toolbar{margin-top:4px!important}
+body.editor-workspace #editor .word-editor{min-height:260px!important;padding:20px!important;background:#fffefa!important;border:1px solid #cbd6d9!important;border-radius:10px!important;color:#283c49!important;line-height:1.7!important}
+body.editor-workspace #editor .word-editor:empty:before{content:attr(data-placeholder);color:#9aa8ad}
+body.editor-workspace #editor .field-grid{margin:14px 0!important}
+@media(max-width:760px){body.editor-workspace #editor .editor-section{padding:13px!important}body.editor-workspace #editor .word-editor{min-height:220px!important}}
 </style>
 </body></html>
