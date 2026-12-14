@@ -252,7 +252,7 @@ body.book-editing .book .tap-area{pointer-events:none!important}
 </style></head>
 <body>
 
-<button class="edit-toggle" id="toggleEditor">✎ Editar libro</button>
+<button type="button" class="edit-toggle" id="toggleEditor" onclick="toggleEdit(!editing)">✎ Editar libro</button>
 <header><div class="eyebrow" id="eyebrow"></div><h1 id="mainTitle"></h1><p class="subtitle" id="subtitle"></p></header>
 <main class="book-stage">
 <section class="inline-editor-dock hidden" id="inlineEditorDock" aria-label="Herramientas de edición">
@@ -294,7 +294,7 @@ body.book-editing .book .tap-area{pointer-events:none!important}
  <div class="editor-head"><div><h3>Tu mesa de edición ♡</h3><p class="help">Organiza las páginas en la columna izquierda. Selecciona una para ver su contenido y editarlo aquí; también puedes editar directamente sobre el libro.</p></div><button class="primary" id="finishEditing">Terminar edición</button></div>
  <div class="editor-layout">
   <aside class="page-library"><div class="library-heading"><div><h4 class="panel-title">Páginas del libro</h4><p class="editor-note" id="pageCount">Organiza y encuentra tu contenido.</p></div><span class="library-icon">▤</span></div><label class="sr-only" for="pageSearch">Buscar páginas</label><input type="search" id="pageSearch" class="page-search" placeholder="Buscar por título o sección…"><div class="page-list" id="pageList"></div><div class="panel-actions"><button class="primary" id="addPage">＋ Nueva página</button><button id="addSpotifyPage">♫ Añadir playlist Spotify</button><button id="duplicatePage">Duplicar</button></div><div class="status" id="listStatus">Selecciona una página para editarla, moverla o eliminarla.</div></aside>
-  <div class="edit-panel">
+  <div class="edit-panel"><div id="editPanelToolbarAnchor"></div>
    <div class="edit-panel-heading"><div><span class="editor-eyebrow">ESTÁS EDITANDO</span><h4 class="panel-title" id="selectedHeading">Contenido de la página</h4></div><span class="autosave-indicator" id="autosaveIndicator"><i></i> Guardado automático</span></div>
    <div class="toolbar" id="toolbar">
     <button type="button" data-cmd="bold" title="Negrita"><b>B</b></button><button type="button" data-cmd="italic" title="Cursiva"><i>I</i></button><button type="button" data-cmd="underline" title="Subrayado"><u>U</u></button>
@@ -354,7 +354,42 @@ function renderList(){const q=(el('pageSearch')?.value||'').trim().toLocaleLower
 function selectPage(i){selected=Math.max(0,Math.min(data.pages.length-1,i));const p=data.pages[selected];el('selectedHeading').textContent='Página '+(selected+1)+' de '+data.pages.length;el('pageKicker').value=p.kicker||'';el('pageTitle').value=p.title||'';el('pageText').value=p.text||'';el('pageSignature').value=p.signature||'';el('pageType').value=p.type||'poem';el('spotifyUrl').value=p.spotifyUrl||'';refreshSpotifyField();renderList();if(editing){isOpen=true;showBack=false;spread=spreadForPage(selected);renderBook();refreshInlinePageSelect()}}
 function saveSelected(){const p=data.pages[selected];if(!p)return;if(editing){syncEditedDom()}else{p.kicker=el('pageKicker').value;p.title=el('pageTitle').value;p.text=el('pageText').value;p.signature=el('pageSignature').value;p.type=el('pageType').value;p.spotifyUrl=el('spotifyUrl').value;persist()}renderList();renderBook();el('status').textContent='Página '+(selected+1)+' guardada.'}
 function refreshInlinePageSelect(){const q=el('inlinePageSelect');if(!q)return;q.innerHTML=data.pages.map((p,i)=>'<option value="'+i+'">Página '+(i+1)+' · '+safe(p.title||p.kicker||(p.type==='spotify'?'Playlist':'Sin título'))+'</option>').join('');q.value=String(selected)}
-function toggleEdit(on){try{if(on){if(!readBookSnapshot(SAVE_STATE_KEY))writeBookSnapshot(SAVE_STATE_KEY,cloneBook(data));editing=true;document.body.classList.add('book-editing');el('editor').classList.add('hidden');el('inlineEditorDock').classList.remove('hidden');el('toggleEditor').textContent='✎ Editor abierto';el('inlineCoverPanel').classList.add('hidden');el('inlineToolbarSlot').appendChild(el('toolbar'));isOpen=true;showBack=false;spread=spreadForPage(selected);renderBook();selectPage(selected);refreshInlinePageSelect();setSaveMessage('Editando · borrador protegido');}else{syncEditedDom();editing=false;document.body.classList.remove('book-editing');el('inlineEditorDock').classList.add('hidden');el('toggleEditor').textContent='✎ Editar libro';el('inlineCoverPanel').classList.add('hidden');document.querySelector('.edit-panel .toolbar')?.remove();document.querySelector('.edit-panel')?.appendChild(el('toolbar'));renderBook();setSaveMessage('Borrador protegido');}renderHeader()}catch(err){console.error('Error al cambiar el modo de edición:',err);editing=false;document.body.classList.remove('book-editing');el('inlineEditorDock').classList.add('hidden');el('toggleEditor').textContent='✎ Editar libro';el('status').textContent='No se pudo abrir el editor. Recarga la página e inténtalo de nuevo.'}}
+function toggleEdit(on){
+  try{
+    if(on){
+      if(!readBookSnapshot(SAVE_STATE_KEY))writeBookSnapshot(SAVE_STATE_KEY,cloneBook(data));
+      editing=true;
+      document.body.classList.add('book-editing');
+      el('editor').classList.remove('hidden');
+      el('inlineEditorDock').classList.add('hidden');
+      el('toggleEditor').textContent='✎ Cerrar editor';
+      document.querySelector('.edit-panel .toolbar')?.remove();
+      el('editPanelToolbarAnchor')?.appendChild(el('toolbar'));
+      isOpen=true;showBack=false;spread=spreadForPage(selected);
+      renderBook();selectPage(selected);renderList();
+      setSaveMessage('Editando · los cambios se guardan automáticamente');
+      setTimeout(()=>el('editor').scrollIntoView({behavior:'smooth',block:'start'}),80);
+    }else{
+      syncEditedDom();
+      saveCover();
+      editing=false;
+      document.body.classList.remove('book-editing');
+      el('editor').classList.add('hidden');
+      el('inlineEditorDock').classList.add('hidden');
+      el('toggleEditor').textContent='✎ Editar libro';
+      renderBook();
+      setSaveMessage('Cambios guardados automáticamente');
+    }
+    renderHeader();
+  }catch(err){
+    console.error('Error al cambiar el modo de edición:',err);
+    editing=false;
+    document.body.classList.remove('book-editing');
+    el('editor').classList.add('hidden');
+    el('toggleEditor').textContent='✎ Editar libro';
+    el('status').textContent='No se pudo abrir el editor. Recarga la página e inténtalo de nuevo.';
+  }
+}
 document.addEventListener('keydown',e=>{if(e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;const key=e.key;if(key!=='ArrowLeft'&&key!=='ArrowRight')return;const target=e.target;if(target&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)))return;if(editing||!el('pageNavigator').classList.contains('hidden'))return;e.preventDefault();if(flipping)return;if(!isOpen){if(showBack&&key==='ArrowLeft')openBookFromBack();else if(!showBack&&key==='ArrowRight')openBook();return}turn(key==='ArrowRight'?1:-1)});
 startFloralIntro();
 function renderNavigator(){const grid=el('navigatorGrid');grid.innerHTML='<button type="button" class="navigator-card navigator-cover" data-special="front"><span class="navigator-page-no">00</span><small class="navigator-section">PORTADA</small></button>'+data.pages.map((p,i)=>'<button type="button" class="navigator-card" data-jump="'+i+'"><span class="navigator-page-no">'+String(i+1).padStart(2,'0')+'</span><small class="navigator-section">'+safe(p.type==='spotify'?'PLAYLIST':(p.kicker||'SIN SECCIÓN'))+'</small></button>').join('')+'<button type="button" class="navigator-card navigator-cover" data-special="back"><span class="navigator-page-no">FIN</span><small class="navigator-section">CONTRAPORTADA</small></button>';grid.querySelectorAll('[data-special]').forEach(btn=>btn.onclick=()=>{isOpen=false;showBack=btn.dataset.special==='back';el('welcomeScreen')?.classList.add('dismissed');el('pageNavigator').classList.add('hidden');el('pageNavigator').setAttribute('aria-hidden','true');renderBook()});grid.querySelectorAll('[data-jump]').forEach(btn=>btn.onclick=()=>{const i=Number(btn.dataset.jump);spread=spreadForPage(i);isOpen=true;showBack=false;el('welcomeScreen')?.classList.add('dismissed');el('pageNavigator').classList.add('hidden');el('pageNavigator').setAttribute('aria-hidden','true');renderBook();el('hint').textContent='Página '+(i+1)+' seleccionada.'})}
@@ -1042,4 +1077,4 @@ body.reading-mode #readerModeToggle{position:fixed!important;top:14px!important;
 .paper-content.no-title.no-kicker{gap:0!important}
 .paper-content.no-title.no-kicker p{padding:0!important}
 @media(max-width:760px){.paper-content.no-title{gap:12px!important;padding:8px 0 12px!important}.paper-content.no-title p{font-size:inherit!important;line-height:inherit!important;max-width:100%!important}.paper-content.no-title .signature{margin-top:14px!important}}
-</style></body></html>
+</style><style id="restore-editor-below-book-v1">.inline-editor-dock{display:none!important}body.book-editing .inline-editor-dock{display:none!important}#editor{scroll-margin-top:24px}body.book-editing .edit-toggle{background:#e8eef1}</style></body></html>
