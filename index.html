@@ -249,6 +249,20 @@ body.book-editing #book{position:relative;z-index:3}
 body.book-editing .inline-editor-dock{display:block}
 body.book-editing .book [contenteditable=true]{pointer-events:auto;user-select:text;-webkit-user-select:text}
 body.book-editing .book .tap-area{pointer-events:none!important}
+</style><style id="mobile-reading-mode-exit-v1">
+#exitReadingMode{display:none}
+body.reading-mode #exitReadingMode{
+ display:block!important;position:fixed!important;top:max(12px,env(safe-area-inset-top))!important;
+ right:max(12px,env(safe-area-inset-right))!important;z-index:99999!important;
+ padding:11px 15px!important;border:1px solid #b9cbd8!important;border-radius:24px!important;
+ background:#173650!important;color:#f7f3eb!important;font:600 12px 'DM Sans',sans-serif!important;
+ line-height:1.2!important;box-shadow:0 5px 20px #061a2b66!important;
+ -webkit-tap-highlight-color:transparent;touch-action:manipulation
+}
+body.reading-mode #readerModeToggle{display:none!important}
+@media(max-width:760px){
+ body.reading-mode #exitReadingMode{top:max(14px,env(safe-area-inset-top))!important;right:max(14px,env(safe-area-inset-right))!important;font-size:13px!important;padding:12px 16px!important}
+}
 </style></head>
 <body>
 
@@ -289,7 +303,7 @@ body.book-editing .book .tap-area{pointer-events:none!important}
   </div>
 </div>
 </main>
-<div class="reader-tools"><button type="button" id="openPageNavigator" class="reader-tool">▦ Ir a una página</button><button type="button" id="resumeBookmark" class="reader-tool" disabled>↪ Retomar lectura</button><button type="button" id="readerModeToggle" class="reader-tool">◫ Modo lectura</button></div><div class="book-nav" id="progress">Portada</div><div class="page-navigator hidden" id="pageNavigator" aria-hidden="true"><div class="navigator-panel"><div class="navigator-head"><div><span class="navigator-kicker">ÍNDICE VISUAL</span><h3>Explorar el libro</h3><p>Elige una página para verla en el libro.</p></div><button type="button" id="closePageNavigator" class="navigator-close">×</button></div><div class="navigator-grid" id="navigatorGrid"></div></div></div><p class="hint" id="hint">Haz clic en la portada para abrir el libro.</p><div class="footer" id="footer"></div>
+<button type="button" id="exitReadingMode" aria-label="Salir del modo lectura">✕ Salir de lectura</button><div class="reader-tools"><button type="button" id="openPageNavigator" class="reader-tool">▦ Ir a una página</button><button type="button" id="resumeBookmark" class="reader-tool" disabled>↪ Retomar lectura</button><button type="button" id="readerModeToggle" class="reader-tool">◫ Modo lectura</button></div><div class="book-nav" id="progress">Portada</div><div class="page-navigator hidden" id="pageNavigator" aria-hidden="true"><div class="navigator-panel"><div class="navigator-head"><div><span class="navigator-kicker">ÍNDICE VISUAL</span><h3>Explorar el libro</h3><p>Elige una página para verla en el libro.</p></div><button type="button" id="closePageNavigator" class="navigator-close">×</button></div><div class="navigator-grid" id="navigatorGrid"></div></div></div><p class="hint" id="hint">Haz clic en la portada para abrir el libro.</p><div class="footer" id="footer"></div>
 <section class="editor hidden" id="editor">
  <div class="editor-head"><div><h3>Tu mesa de edición ♡</h3><p class="help">Organiza las páginas en la columna izquierda. Selecciona una para ver su contenido y editarlo aquí; también puedes editar directamente sobre el libro.</p></div><button class="primary" id="finishEditing">Terminar edición</button></div>
  <div class="editor-layout">
@@ -381,8 +395,10 @@ startFloralIntro();
 function renderNavigator(){const grid=el('navigatorGrid');grid.innerHTML='<button type="button" class="navigator-card navigator-cover" data-special="front"><span class="navigator-page-no">00</span><small class="navigator-section">PORTADA</small></button>'+data.pages.map((p,i)=>'<button type="button" class="navigator-card" data-jump="'+i+'"><span class="navigator-page-no">'+String(i+1).padStart(2,'0')+'</span><small class="navigator-section">'+safe(p.type==='spotify'?'PLAYLIST':(p.kicker||'SIN SECCIÓN'))+'</small></button>').join('')+'<button type="button" class="navigator-card navigator-cover" data-special="back"><span class="navigator-page-no">FIN</span><small class="navigator-section">CONTRAPORTADA</small></button>';grid.querySelectorAll('[data-special]').forEach(btn=>btn.onclick=()=>{isOpen=false;showBack=btn.dataset.special==='back';el('welcomeScreen')?.classList.add('dismissed');el('pageNavigator').classList.add('hidden');el('pageNavigator').setAttribute('aria-hidden','true');renderBook()});grid.querySelectorAll('[data-jump]').forEach(btn=>btn.onclick=()=>{const i=Number(btn.dataset.jump);spread=spreadForPage(i);isOpen=true;showBack=false;el('welcomeScreen')?.classList.add('dismissed');el('pageNavigator').classList.add('hidden');el('pageNavigator').setAttribute('aria-hidden','true');renderBook();el('hint').textContent='Página '+(i+1)+' seleccionada.'})}
 updateBookmarkControl();
 el('resumeBookmark').onclick=()=>{if(savedBookmark===null)return;isOpen=true;showBack=false;spread=Math.max(0,Math.min(savedBookmark,isMobileBook()?data.pages.length-1:Math.ceil(Math.max(0,data.pages.length-1)/2)*2));renderBook();el('hint').textContent='Has retomado tu lectura donde la dejaste.';document.querySelector('.book-stage').scrollIntoView({behavior:'smooth',block:'center'})};
-el('readerModeToggle').onclick=()=>{const active=document.body.classList.toggle('reading-mode');el('readerModeToggle').textContent=active?'✕ Salir del modo lectura':'◫ Modo lectura'};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('reading-mode')){document.body.classList.remove('reading-mode');el('readerModeToggle').textContent='◫ Modo lectura'}});
+function exitReadingMode(){document.body.classList.remove('reading-mode');el('readerModeToggle').textContent='◫ Modo lectura';el('exitReadingMode').blur()}
+el('readerModeToggle').onclick=()=>{const active=document.body.classList.toggle('reading-mode');el('readerModeToggle').textContent=active?'◫ Modo lectura':'◫ Modo lectura'};
+el('exitReadingMode').onclick=exitReadingMode;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('reading-mode'))exitReadingMode()});
 el('openPageNavigator').onclick=()=>{renderNavigator();el('pageNavigator').classList.remove('hidden');el('pageNavigator').setAttribute('aria-hidden','false')};
 el('closePageNavigator').onclick=()=>{el('pageNavigator').classList.add('hidden');el('pageNavigator').setAttribute('aria-hidden','true')};
 el('pageNavigator').addEventListener('click',e=>{if(e.target===el('pageNavigator'))el('closePageNavigator').click()});
