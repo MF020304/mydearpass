@@ -228,7 +228,13 @@ body.book-editing .book .tap-area{pointer-events:none;opacity:.12}
 #inlineSaveState.unsaved i{background:#c18b45}
 @media(max-width:760px){.inline-editor-top{align-items:flex-start}.inline-save-actions{width:100%;margin-left:0}.inline-save-actions button{flex:1}.inline-save-actions .inline-save-primary{flex:1.5}}
 </style>
-</head>
+<style id="initial-front-cover-visibility-fix">
+/* Keep the front cover visible once the floral intro has finished */
+#book.closed{display:block!important;visibility:visible!important;opacity:1!important}
+#book.closed>.closed-cover{display:flex!important;visibility:visible!important;opacity:1!important;z-index:2}
+body.floral-revealed #book.closed{animation:frontCoverSettles 1.15s cubic-bezier(.2,.7,.2,1) both}
+@keyframes frontCoverSettles{0%{opacity:0;transform:translateY(14px) scale(.985)}100%{opacity:1;transform:translateY(0) scale(1)}}
+</style></head>
 <body>
 
 <button class="edit-toggle" id="toggleEditor">✎ Editar libro</button>
@@ -322,7 +328,7 @@ el('leftPage').onclick=e=>{if(!e.target.closest('[contenteditable=true]'))turn(-
 el('progress').textContent=mobile?('Página '+Math.min(spread+1,data.pages.length)+' / '+data.pages.length):(spread===0?'1–1':spread+'–'+Math.min(spread+1,data.pages.length))+' / '+data.pages.length;
 el('hint').textContent='Haz clic en cualquier zona lateral para pasar la página o desliza en el móvil.';
 }
-function startFloralIntro(){const intro=el('floralIntro');if(!intro)return;const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;const delay=reduced?250:4300;setTimeout(()=>{intro.classList.add('done');document.body.classList.add('floral-revealed');setTimeout(()=>intro.remove(),1250)},delay)}
+function startFloralIntro(){const intro=el('floralIntro');if(!intro)return;const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;const delay=reduced?250:4300;setTimeout(()=>{intro.classList.add('done');document.body.classList.add('floral-revealed');if(!editing&&!isOpen){showBack=false;renderBook()}setTimeout(()=>intro.remove(),1250)},delay)}
 function startCoverOpening(fromBack=false){const b=el('book');const duration=1480;b.classList.remove('opening','opening-from-back','opening-from-front');b.classList.add(fromBack?'opening-from-back':'opening-from-front');const leaf=document.createElement('div');leaf.className='opening-cover-leaf '+(fromBack?'back-leaf':'front-leaf');const copy=document.createElement('div');copy.className='opening-cover-copy';if(fromBack){const label=document.createElement('div');label.className='opening-cover-label';label.textContent='CONTRAPORTADA';const body=document.createElement('div');body.className='opening-cover-back-text';body.textContent=data.cover.backText||'';const author=document.createElement('div');author.className='opening-cover-author';author.textContent=data.cover.backTitle||'';copy.append(label,body,author)}else{const mark=document.createElement('div');mark.className='opening-cover-mark';mark.textContent='✧';const title=document.createElement('div');title.className='opening-cover-title';title.textContent=data.cover.title||'';const subtitle=document.createElement('div');subtitle.className='opening-cover-subtitle';subtitle.textContent=data.cover.subtitle||'';const author=document.createElement('div');author.className='opening-cover-author';author.textContent=data.cover.author||'';copy.append(mark,title,subtitle,author)}leaf.append(copy);b.append(leaf);setTimeout(()=>{leaf.remove();b.classList.remove('opening-from-front','opening-from-back')},duration+80)}
 function openBook(){isOpen=true;showBack=false;spread=0;renderBook();startCoverOpening(false)}
 function openBookFromBack(){el('welcomeScreen')?.classList.add('dismissed');isOpen=true;showBack=false;spread=isMobileBook()?Math.max(0,data.pages.length-1):Math.ceil(Math.max(0,data.pages.length-1)/2)*2;renderBook();startCoverOpening(true)}
