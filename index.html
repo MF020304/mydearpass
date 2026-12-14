@@ -315,6 +315,7 @@ body.reading-mode #readerModeToggle{display:none!important}
     <label class="field-label" for="headerEyebrowInput">Frase pequeña superior</label><input type="text" id="headerEyebrowInput" placeholder="UN PEQUEÑO LIBRO PARA UN AMOR INMENSO">
     <label class="field-label" for="headerTitleInput">Título principal</label><input type="text" id="headerTitleInput" placeholder="Feliz cumpleaños, mi amor.">
     <label class="field-label" for="headerSubtitleInput">Subtítulo</label><textarea id="headerSubtitleInput" rows="2" placeholder="Hay personas que son poesía. Y después estás tú."></textarea>
+    <label class="field-label" for="presentationFooterInput">Mensajito debajo del libro</label><input type="text" id="presentationFooterInput" placeholder="Escrito con amor. Solo para ti.">
    </section>
    <section class="editor-section page-heading-editor-section" aria-labelledby="pageFieldsTitle">
     <div class="section-heading"><div><span class="editor-eyebrow">PÁGINA SELECCIONADA</span><h4 class="panel-title" id="pageFieldsTitle">Sección y título de esta página</h4><p class="editor-note">Estos campos forman parte de la página, no del encabezado general.</p></div></div>
@@ -424,8 +425,8 @@ el('savePage').onclick=saveSelected;
 el('pageSearch').addEventListener('input',renderList);
 function refreshSpotifyField(){el('spotifyField').hidden=el('pageType').value!=='spotify'}
 el('pageType').addEventListener('change',()=>{refreshSpotifyField();const p=data.pages[selected];if(p){p.type=el('pageType').value;persist();renderList();renderBook();el('status').textContent='Tipo de página guardado automáticamente.'}});
-function loadHeaderEditorFields(){el('headerEyebrowInput').value=data.eyebrow??defaults.eyebrow;el('headerTitleInput').value=data.title??defaults.title;el('headerSubtitleInput').value=data.subtitle??defaults.subtitle}
-function autoSaveHeaderField(e){const map={headerEyebrowInput:'eyebrow',headerTitleInput:'title',headerSubtitleInput:'subtitle'};const key=map[e.target.id];if(!key)return;data[key]=e.target.value;persist();renderHeader();el('status').textContent='Encabezado actualizado y guardado automáticamente.';el('autosaveIndicator').innerHTML='<i></i> Guardado'}
+function loadHeaderEditorFields(){el('headerEyebrowInput').value=data.eyebrow??defaults.eyebrow;el('headerTitleInput').value=data.title??defaults.title;el('headerSubtitleInput').value=data.subtitle??defaults.subtitle;el('presentationFooterInput').value=data.footer??defaults.footer}
+function autoSaveHeaderField(e){const map={headerEyebrowInput:'eyebrow',headerTitleInput:'title',headerSubtitleInput:'subtitle',presentationFooterInput:'footer'};const key=map[e.target.id];if(!key)return;data[key]=e.target.value;persist();renderHeader();el('status').textContent='Encabezado actualizado y guardado automáticamente.';el('autosaveIndicator').innerHTML='<i></i> Guardado'}
 ['headerEyebrowInput','headerTitleInput','headerSubtitleInput'].forEach(id=>el(id).addEventListener('input',autoSaveHeaderField));
 function autoSavePageField(e){const map={pageType:'type',spotifyUrl:'spotifyUrl',pageKicker:'kicker',pageTitle:'title',pageSignature:'signature'};const field=map[e.target.id];if(!field)return;const p=data.pages[selected];if(!p)return;p[field]=e.target.value;persist();el('autosaveIndicator').innerHTML='<i></i> Guardado';el('status').textContent='Cambios guardados automáticamente.';if(field==='title'||field==='kicker')renderList();if(field==='type')refreshSpotifyField();if(document.body.classList.contains('editor-workspace')){isOpen=true;showBack=false;spread=spreadForPage(selected);renderBook()}}
 ['spotifyUrl','pageKicker','pageTitle','pageSignature'].forEach(id=>el(id).addEventListener('input',autoSavePageField));
@@ -1450,6 +1451,48 @@ body.reading-mode:not(.editor-workspace):not(.reader-fullscreen)>#footer{display
  body:not(.editor-workspace):not(.reader-fullscreen)>header .subtitle{font-size:15px!important;line-height:1.5!important}
  body:not(.editor-workspace):not(.reader-fullscreen)>main.book-stage{width:96vw!important;margin:0 auto!important}
  body:not(.editor-workspace):not(.reader-fullscreen)>#footer{margin:20px auto 26px!important;font-size:15px!important}
+}
+</style>
+<style id="book-presentation-layout-v4">
+/* Presentación pública independiente del editor */
+body:not(.editor-workspace):not(.reader-fullscreen){
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
+ min-height:100vh!important;overflow-x:hidden!important;overflow-y:auto!important;gap:0!important
+}
+body:not(.editor-workspace):not(.reader-fullscreen)>header{
+ order:0!important;display:block!important;position:relative!important;inset:auto!important;float:none!important;
+ flex:0 0 auto!important;align-self:center!important;width:min(92vw,850px)!important;height:auto!important;
+ max-height:none!important;overflow:visible!important;visibility:visible!important;opacity:1!important;
+ margin:18px auto 22px!important;padding:8px 14px 0!important;text-align:center!important;z-index:5!important
+}
+body:not(.editor-workspace):not(.reader-fullscreen)>header .eyebrow{display:block!important;margin:0 auto 8px!important}
+body:not(.editor-workspace):not(.reader-fullscreen)>header #mainTitle{display:block!important;margin:0 auto 8px!important;line-height:1.14!important}
+body:not(.editor-workspace):not(.reader-fullscreen)>header .subtitle{display:block!important;margin:0 auto!important;line-height:1.55!important}
+body:not(.editor-workspace):not(.reader-fullscreen)>main.book-stage{
+ order:1!important;display:block!important;position:relative!important;inset:auto!important;float:none!important;
+ flex:0 0 auto!important;align-self:center!important;width:min(96vw,1180px)!important;max-width:1180px!important;
+ height:auto!important;min-height:0!important;overflow:visible!important;margin:0 auto!important;padding:0!important;z-index:2!important
+}
+body:not(.editor-workspace):not(.reader-fullscreen)>#progress,
+body:not(.editor-workspace):not(.reader-fullscreen)>.book-nav{order:2!important;position:relative!important;inset:auto!important;display:block!important;visibility:visible!important;opacity:1!important;margin:12px auto 6px!important;text-align:center!important}
+body:not(.editor-workspace):not(.reader-fullscreen)>#hint{
+ order:3!important;display:block!important;position:relative!important;inset:auto!important;visibility:visible!important;
+ opacity:1!important;width:min(92vw,800px)!important;margin:3px auto 0!important;text-align:center!important
+}
+body:not(.editor-workspace):not(.reader-fullscreen)>#footer{
+ order:4!important;display:block!important;position:relative!important;inset:auto!important;float:none!important;
+ flex:0 0 auto!important;align-self:center!important;width:min(92vw,800px)!important;height:auto!important;
+ max-height:none!important;overflow:visible!important;visibility:visible!important;opacity:1!important;
+ margin:24px auto 34px!important;padding:0 14px!important;text-align:center!important;
+ color:#dce6ed!important;font:italic 16px/1.65 'Playfair Display',serif!important;letter-spacing:.01em!important;z-index:5!important
+}
+body:not(.editor-workspace):not(.reader-fullscreen) .edit-toggle{position:fixed!important;z-index:120!important}
+@media(max-width:760px){
+ body:not(.editor-workspace):not(.reader-fullscreen)>header{width:94vw!important;margin:15px auto 16px!important;padding:0 10px!important}
+ body:not(.editor-workspace):not(.reader-fullscreen)>header #mainTitle{font-size:clamp(28px,8vw,36px)!important}
+ body:not(.editor-workspace):not(.reader-fullscreen)>header .subtitle{font-size:15px!important}
+ body:not(.editor-workspace):not(.reader-fullscreen)>main.book-stage{width:96vw!important;margin:0 auto!important}
+ body:not(.editor-workspace):not(.reader-fullscreen)>#footer{width:94vw!important;margin:19px auto 28px!important;font-size:15px!important}
 }
 </style>
 </body></html>
