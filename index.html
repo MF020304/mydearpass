@@ -321,7 +321,7 @@ body.reading-mode #readerModeToggle{display:none!important}
    <div class="field-grid"><div><label class="field-label" for="pageType">Tipo de página</label><select id="pageType"><option value="poem">Poema / texto</option><option value="spotify">Playlist de Spotify</option></select></div><div id="spotifyField"><label class="field-label" for="spotifyUrl">Enlace de Spotify</label><input type="url" id="spotifyUrl" placeholder="Pega aquí el enlace de Spotify"></div></div>
    <label class="field-label" for="pageKicker">Sección / etiqueta pequeña</label><input type="text" id="pageKicker" placeholder="Ej. UN RECUERDO">
    <label class="field-label" for="pageTitle">Título de la página</label><input type="text" id="pageTitle" placeholder="Título">
-   <label class="field-label" for="pageText">Texto / poema</label><textarea id="pageText" placeholder="Escribe aquí tu poema o dedicatoria..."></textarea>
+   <label class="field-label" for="pageTextEditor">Texto / poema</label><div id="pageTextEditor" class="word-editor" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" data-placeholder="Escribe aquí tu poema o dedicatoria..."></div><textarea id="pageText" hidden aria-hidden="true"></textarea>
    <label class="field-label" for="pageSignature">Firma (opcional)</label><input type="text" id="pageSignature" placeholder="Con cariño...">
    <div class="panel-actions"><button class="primary" id="savePage">Guardar cambios</button><button id="moveUp">↑ Subir</button><button id="moveDown">↓ Bajar</button><button class="danger" id="deletePage">Eliminar esta página</button><button id="showPage">Ver en el libro</button></div>
 
@@ -365,27 +365,24 @@ function closeBook(toBack=false){if(flipping||!isOpen)return;flipping=true;const
 function turn(dir){if(flipping)return;const mobile=isMobileBook();const step=mobile?1:2;const duration=mobile?950:1050;if(dir>0){const lastSpread=mobile?Math.max(0,data.pages.length-1):Math.ceil(Math.max(0,data.pages.length-1)/2)*2;if(spread>=lastSpread){closeBook(true);return}flipping=true;const b=el('book');b.classList.add('turning-next');setTimeout(()=>{spread=Math.min(spread+step,lastSpread);saveReadingBookmark();renderBook();flipping=false},duration)}else{if(spread===0){closeBook(false);return}flipping=true;const b=el('book');b.classList.add('turning-prev');setTimeout(()=>{spread=Math.max(0,spread-step);saveReadingBookmark();renderBook();flipping=false},duration)}}
 function renderHeader(){el('eyebrow').textContent=String(data.eyebrow||defaults.eyebrow);el('mainTitle').textContent=String(data.title||defaults.title);el('subtitle').textContent=String(data.subtitle||defaults.subtitle);const rawFooter=String(data.footer??'');const cleanFooter=rawFooter.split(String.fromCharCode(92)+'n').join(' ').split('/n').join(' ').split('&#x20;').join(' ').replace(/\s+/g,' ').trim()||'Escrito con amor. Solo para ti.';data.footer=cleanFooter;el('footer').textContent=cleanFooter}
 function renderList(){const q=(el('pageSearch')?.value||'').trim().toLocaleLowerCase();const matches=data.pages.map((p,i)=>({p,i})).filter(({p,i})=>!q||[p.title,p.kicker,p.type==='spotify'?'spotify playlist':'poema página '+(i+1)].join(' ').toLocaleLowerCase().includes(q));el('pageCount').textContent=data.pages.length+' '+(data.pages.length===1?'página':'páginas')+' · '+(q?matches.length+' resultado(s)':'selecciona para editar');el('pageList').innerHTML=matches.length?matches.map(({p,i})=>'<button class="page-card '+(i===selected?'selected':'')+'" data-select="'+i+'"><span class="thumb '+(p.type==='spotify'?'thumb-spotify':'')+'">'+(p.type==='spotify'?'♫':safe(p.title||'Sin título').slice(0,36))+'</span><span><span class="card-name">'+(i===0?'Primera página':'Página '+(i+1))+' · '+safe(p.title||'Sin título')+'</span><span class="card-meta">'+safe(p.kicker||(p.type==='spotify'?'PLAYLIST':'Sin sección'))+'</span></span><span class="card-actions"><span>›</span></span></button>').join(''):'<div class="empty-pages">No hay páginas que coincidan con la búsqueda.</div>';el('pageList').querySelectorAll('[data-select]').forEach(b=>b.onclick=()=>selectPage(Number(b.dataset.select)))}
-function selectPage(i){selected=Math.max(0,Math.min(data.pages.length-1,i));const p=data.pages[selected];el('selectedHeading').textContent='Página '+(selected+1)+' de '+data.pages.length;el('pageKicker').value=p.kicker||'';el('pageTitle').value=p.title||'';el('pageText').value=p.text||'';el('pageSignature').value=p.signature||'';el('pageType').value=p.type||'poem';el('spotifyUrl').value=p.spotifyUrl||'';refreshSpotifyField();renderList();if(editing){isOpen=true;showBack=false;spread=spreadForPage(selected);renderBook();refreshInlinePageSelect()}}
-function saveSelected(){const p=data.pages[selected];if(!p)return;if(editing){syncEditedDom()}else{p.kicker=el('pageKicker').value;p.title=el('pageTitle').value;p.text=el('pageText').value;p.signature=el('pageSignature').value;p.type=el('pageType').value;p.spotifyUrl=el('spotifyUrl').value;persist()}renderList();renderBook();el('status').textContent='Página '+(selected+1)+' guardada.'}
+function selectPage(i){selected=Math.max(0,Math.min(data.pages.length-1,i));const p=data.pages[selected];el('selectedHeading').textContent='Página '+(selected+1)+' de '+data.pages.length;el('pageKicker').value=p.kicker||'';el('pageTitle').value=p.title||'';el('pageText').value=p.text||'';el('pageTextEditor').innerHTML=cleanHTML(p.text||'');el('pageSignature').value=p.signature||'';el('pageType').value=p.type||'poem';el('spotifyUrl').value=p.spotifyUrl||'';refreshSpotifyField();renderList();if(editing)refreshInlinePageSelect()}
+function saveSelected(){const p=data.pages[selected];if(!p)return;p.kicker=el('pageKicker').value;p.title=el('pageTitle').value;p.text=el('pageTextEditor').innerHTML||el('pageText').value;p.signature=el('pageSignature').value;p.type=el('pageType').value;p.spotifyUrl=el('spotifyUrl').value;el('pageText').value=el('pageTextEditor').innerText||'';persist();renderList();if(!document.body.classList.contains('editor-workspace'))renderBook();el('status').textContent='Página '+(selected+1)+' guardada.'}
 function refreshInlinePageSelect(){const q=el('inlinePageSelect');if(!q)return;q.innerHTML=data.pages.map((p,i)=>'<option value="'+i+'">Página '+(i+1)+' · '+safe(p.title||p.kicker||(p.type==='spotify'?'Playlist':'Sin título'))+'</option>').join('');q.value=String(selected)}
 function toggleEdit(on){
   editing=!!on;
-  const editor=el('editor');
-  const button=el('toggleEditor');
-  const dock=el('inlineEditorDock');
+  const editor=el('editor'),button=el('toggleEditor'),dock=el('inlineEditorDock');
+  dock.classList.add('hidden');
   if(on){
-    document.body.classList.add('book-editing');
+    document.body.classList.add('book-editing','editor-workspace');
     editor.classList.remove('hidden');
-    dock.classList.add('hidden');
-    button.textContent='✎ Cerrar editor';
-    isOpen=true;showBack=false;
-    try{spread=spreadForPage(selected);renderBook();selectPage(selected);renderList()}catch(err){console.warn('Se abrió el editor; no se pudo actualizar la vista previa:',err)}
-    editor.scrollIntoView({behavior:'smooth',block:'start'});
+    button.textContent='✎ Editor abierto';
+    try{selectPage(selected);renderList();renderHeader()}catch(err){console.warn('No se pudo preparar el editor:',err)}
+    window.scrollTo({top:0,behavior:'smooth'});
+    setTimeout(()=>el('pageTextEditor')?.focus({preventScroll:true}),180);
   }else{
-    try{syncEditedDom();saveCover()}catch(err){console.warn('No se pudieron sincronizar todos los campos al cerrar:',err)}
-    document.body.classList.remove('book-editing');
+    try{syncEditedDom();saveCover()}catch(err){console.warn('No se pudieron sincronizar todos los campos:',err)}
+    document.body.classList.remove('book-editing','editor-workspace');
     editor.classList.add('hidden');
-    dock.classList.add('hidden');
     button.textContent='✎ Editar libro';
     try{renderBook();renderHeader()}catch(err){console.warn('No se pudo actualizar la vista final:',err)}
   }
@@ -416,20 +413,21 @@ el('savePage').onclick=saveSelected;
 el('pageSearch').addEventListener('input',renderList);
 function refreshSpotifyField(){el('spotifyField').hidden=el('pageType').value!=='spotify'}
 el('pageType').addEventListener('change',()=>{refreshSpotifyField();const p=data.pages[selected];if(p){p.type=el('pageType').value;persist();renderList();renderBook();el('status').textContent='Tipo de página guardado automáticamente.'}});
-function autoSavePageField(e){const map={pageType:'type',spotifyUrl:'spotifyUrl',pageKicker:'kicker',pageTitle:'title',pageText:'text',pageSignature:'signature'};const field=map[e.target.id];if(!field)return;const p=data.pages[selected];if(!p)return;p[field]=e.target.value;persist();el('autosaveIndicator').innerHTML='<i></i> Guardado';el('status').textContent='Cambios guardados automáticamente.';if(field==='title'||field==='kicker')renderList();if(field==='type')refreshSpotifyField();if(['title','kicker','text','signature'].includes(field))renderBook()}
-['spotifyUrl','pageKicker','pageTitle','pageText','pageSignature'].forEach(id=>el(id).addEventListener('input',autoSavePageField));
+function autoSavePageField(e){const map={pageType:'type',spotifyUrl:'spotifyUrl',pageKicker:'kicker',pageTitle:'title',pageSignature:'signature'};const field=map[e.target.id];if(!field)return;const p=data.pages[selected];if(!p)return;p[field]=e.target.value;persist();el('autosaveIndicator').innerHTML='<i></i> Guardado';el('status').textContent='Cambios guardados automáticamente.';if(field==='title'||field==='kicker')renderList();if(field==='type')refreshSpotifyField()}
+['spotifyUrl','pageKicker','pageTitle','pageSignature'].forEach(id=>el(id).addEventListener('input',autoSavePageField));
+el('pageTextEditor').addEventListener('input',()=>{const p=data.pages[selected];if(!p)return;p.text=cleanHTML(el('pageTextEditor').innerHTML);el('pageText').value=el('pageTextEditor').innerText;persist();el('autosaveIndicator').innerHTML='<i></i> Guardado';el('status').textContent='Texto guardado automáticamente.'});
 function autoSaveCoverField(e){const map={coverTitleInput:'title',coverSubtitleInput:'subtitle',coverAuthorInput:'author',backTitleInput:'backTitle',backTextInput:'backText'};const key=map[e.target.id];if(!key)return;data.cover[key]=e.target.value;persist();el('status').textContent='Portada guardada automáticamente.';el('autosaveIndicator').innerHTML='<i></i> Guardado'}
 ['coverTitleInput','coverSubtitleInput','coverAuthorInput','backTitleInput','backTextInput'].forEach(id=>el(id).addEventListener('input',autoSaveCoverField));
 
-el('showPage').onclick=()=>{saveSelected();isOpen=true;spread=spreadForPage(selected);renderBook();document.querySelector('.book-stage').scrollIntoView({behavior:'smooth',block:'center'})};
+el('showPage').onclick=()=>{saveSelected();toggleEdit(false);isOpen=true;showBack=false;spread=spreadForPage(selected);renderBook();document.querySelector('.book-stage').scrollIntoView({behavior:'smooth',block:'center'})};
 function saveCover(){data.cover={...data.cover,title:el('coverTitleInput').value,subtitle:el('coverSubtitleInput').value,author:el('coverAuthorInput').value,backTitle:el('backTitleInput').value,backText:el('backTextInput').value};persist();renderBook();el('status').textContent='Portada y contraportada guardadas.'}
 ['coverTitleInput','coverSubtitleInput','coverAuthorInput','backTitleInput','backTextInput'].forEach((id,i)=>el(id).value=[data.cover.title,data.cover.subtitle,data.cover.author,data.cover.backTitle||'',data.cover.backText||''][i]);
 el('saveCover').onclick=saveCover;el('closeBookPreview').onclick=()=>{saveSelected();saveCover();closeBook()};
-let selectionRange=null;document.addEventListener('selectionchange',()=>{const s=window.getSelection();if(editing&&s&&s.rangeCount){const n=s.anchorNode?.parentElement||s.anchorNode;if(n&&n.closest?.('[contenteditable=true]'))selectionRange=s.getRangeAt(0).cloneRange()}});
+let selectionRange=null;document.addEventListener('selectionchange',()=>{const s=window.getSelection();if(editing&&s&&s.rangeCount){const n=s.anchorNode?.parentElement||s.anchorNode;if(n&&(n.closest?.('[contenteditable=true]')||n.closest?.('#pageTextEditor')))selectionRange=s.getRangeAt(0).cloneRange()}});
 document.addEventListener('input',e=>{if(!editing||!e.target.isContentEditable)return;const n=e.target;if(n.dataset.page!==undefined){const p=data.pages[Number(n.dataset.page)];if(p){p[n.dataset.field]=n.innerHTML;const page=n.closest('.paper-content');if(page){const title=page.querySelector('[data-field="title"]');const kicker=page.querySelector('[data-field="kicker"]');page.classList.toggle('no-title',!title||!title.innerText.trim());page.classList.toggle('has-title',!!title&&!!title.innerText.trim());page.classList.toggle('no-kicker',!kicker||!kicker.innerText.trim());page.classList.toggle('has-kicker',!!kicker&&!!kicker.innerText.trim())}}}else if(n.id==='coverTitle')data.cover.title=n.innerHTML;persist();el('inlineSaveState').innerHTML='<i></i> Guardado';refreshInlinePageSelect()});
 el('toolbar').addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
 function restoreSelection(){if(selectionRange){const s=window.getSelection();s.removeAllRanges();s.addRange(selectionRange)}}
-function syncEditedDom(){const nodes=document.querySelectorAll('[data-page][contenteditable=true]');nodes.forEach(n=>{const p=data.pages[Number(n.dataset.page)];if(p)p[n.dataset.field]=n.innerHTML});const p=data.pages[selected];if(p){el('pageKicker').value=p.kicker||'';el('pageTitle').value=p.title||'';el('pageText').value=p.text||'';el('pageSignature').value=p.signature||'';el('pageType').value=p.type||'poem';el('spotifyUrl').value=p.spotifyUrl||'';refreshSpotifyField()}persist()}
+function syncEditedDom(){const nodes=document.querySelectorAll('[data-page][contenteditable=true]');nodes.forEach(n=>{const p=data.pages[Number(n.dataset.page)];if(p)p[n.dataset.field]=n.innerHTML});const p=data.pages[selected];if(p){p.text=cleanHTML(el('pageTextEditor').innerHTML);el('pageKicker').value=p.kicker||'';el('pageTitle').value=p.title||'';el('pageText').value=el('pageTextEditor').innerText||'';el('pageSignature').value=p.signature||'';el('pageType').value=p.type||'poem';el('spotifyUrl').value=p.spotifyUrl||'';refreshSpotifyField()}persist()}
 el('toolbar').querySelectorAll('[data-cmd]').forEach(b=>b.onclick=()=>{restoreSelection();document.execCommand(b.dataset.cmd,false,null);syncEditedDom()});
 el('textAlignment').onchange=e=>{restoreSelection();document.execCommand(e.target.value,false,null);syncEditedDom();const sel=window.getSelection();if(sel&&sel.rangeCount)selectionRange=sel.getRangeAt(0).cloneRange()};
 el('inlineSave').onclick=saveConfirmedVersion;el('inlineUndoSave').onclick=undoConfirmedVersion;el('inlineRedoSave').onclick=redoConfirmedVersion;updateSaveButtons();
@@ -1261,6 +1259,41 @@ body:not(.reading-mode):not(.reader-fullscreen)>header .subtitle{
  body:not(.reading-mode):not(.reader-fullscreen)>header #mainTitle{font-size:clamp(28px,8vw,36px)!important;line-height:1.17!important}
  body:not(.reading-mode):not(.reader-fullscreen)>header .eyebrow{font-size:9px!important;letter-spacing:.17em!important}
  body:not(.reading-mode):not(.reader-fullscreen)>header .subtitle{font-size:15px!important;line-height:1.55!important}
+}
+</style>
+
+<style id="separate-word-editor-workspace-v1">
+/* El editor funciona como un espacio independiente; el libro queda fuera de esta vista. */
+body.editor-workspace{display:block!important;min-height:100vh!important;padding:26px clamp(12px,3vw,38px) 60px!important;background:radial-gradient(ellipse at 50% 0%,#49677f 0,#294a66 48%,#142f49 100%)!important}
+body.editor-workspace>header,body.editor-workspace>.book-stage,body.editor-workspace>.reader-tools,
+body.editor-workspace>.book-nav,body.editor-workspace>#progress,body.editor-workspace>.hint,
+body.editor-workspace>#hint,body.editor-workspace>.footer,body.editor-workspace>#footer,
+body.editor-workspace>.page-navigator,body.editor-workspace>#pageNavigator,
+body.editor-workspace>#exitReadingMode{display:none!important}
+body.editor-workspace>.edit-toggle{position:fixed!important;top:18px!important;right:22px!important;z-index:100!important}
+body.editor-workspace #editor{display:block!important;visibility:visible!important;width:min(1320px,100%)!important;max-width:1320px!important;margin:26px auto 0!important;padding:clamp(16px,2.4vw,30px)!important;background:#f8f7f2!important;border:1px solid #dce3e2!important;border-radius:20px!important;box-shadow:0 25px 70px #071a2b44!important}
+body.editor-workspace #editor .editor-head{align-items:center}
+body.editor-workspace #editor .editor-head .help{max-width:740px}
+body.editor-workspace #editor .editor-layout{grid-template-columns:minmax(245px,310px) minmax(0,1fr);gap:18px}
+body.editor-workspace #editor .page-library{position:sticky;top:18px;max-height:calc(100vh - 50px);overflow:auto}
+body.editor-workspace #editor .page-list{max-height:55vh}
+.word-editor{width:100%;min-height:330px;height:54vh;max-height:68vh;overflow:auto;resize:vertical;padding:20px 22px;border:1px solid #cbd5d7;border-radius:11px;background:#fffefa;color:#40586a;font:16px/1.8 'Playfair Display',serif;white-space:pre-wrap;overflow-wrap:anywhere;outline:none}
+.word-editor:empty:before{content:attr(data-placeholder);color:#a1adb2;pointer-events:none}
+.word-editor:focus{border-color:#829eae;box-shadow:0 0 0 3px #8faab51f}
+.word-editor p{margin:0 0 .65em}
+body.editor-workspace .toolbar{position:sticky;top:8px;z-index:12;box-shadow:0 3px 12px #31485a0c}
+body.editor-workspace .toolbar button{min-width:36px}
+body.editor-workspace .editor-head{position:relative}
+body.editor-workspace .editor-head h3{font-size:clamp(25px,3vw,32px)}
+@media(max-width:760px){
+ body.editor-workspace{padding:10px 8px 34px!important}
+ body.editor-workspace>.edit-toggle{top:10px!important;right:10px!important}
+ body.editor-workspace #editor{margin:58px auto 0!important;padding:12px!important;border-radius:15px!important}
+ body.editor-workspace #editor .editor-layout{grid-template-columns:minmax(0,1fr)!important}
+ body.editor-workspace #editor .page-library{position:static;max-height:none}
+ body.editor-workspace #editor .page-list{max-height:280px}
+ .word-editor{height:48vh;min-height:290px;padding:15px;font-size:15px}
+ body.editor-workspace .toolbar{position:static}
 }
 </style>
 </body></html>
