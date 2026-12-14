@@ -1495,4 +1495,66 @@ body:not(.editor-workspace):not(.reader-fullscreen) .edit-toggle{position:fixed!
  body:not(.editor-workspace):not(.reader-fullscreen)>#footer{width:94vw!important;margin:19px auto 28px!important;font-size:15px!important}
 }
 </style>
+<style id="stable-public-presentation-grid-v5">
+/* Composición de la presentación pública mediante áreas explícitas del layout. */
+body:not(.editor-workspace):not(.reader-fullscreen){
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+ grid-template-areas:"page-heading" "book-stage" "reader-tools" "page-progress" "page-hint" "page-dedication"!important;
+ grid-auto-rows:max-content!important;justify-items:center!important;align-content:start!important;
+ align-items:start!important;gap:0!important;width:100%!important;min-height:100vh!important;
+ margin:0!important;padding:0 0 30px!important;overflow-x:hidden!important;overflow-y:auto!important
+}
+body:not(.editor-workspace):not(.reader-fullscreen)>header{
+ grid-area:page-heading!important;display:block!important;position:relative!important;inset:auto!important;
+ float:none!important;justify-self:center!important;align-self:start!important;order:0!important;
+ width:min(92vw,850px)!important;max-width:850px!important;height:auto!important;max-height:none!important;
+ overflow:visible!important;visibility:visible!important;opacity:1!important;
+ margin:20px auto 22px!important;padding:0 14px!important;text-align:center!important;z-index:20!important
+}
+body:not(.editor-workspace):not(.reader-fullscreen)>header .eyebrow,
+body:not(.editor-workspace):not(.reader-fullscreen)>header #mainTitle,
+body:not(.editor-workspace):not(.reader-fullscreen)>header .subtitle{display:block!important;visibility:visible!important;opacity:1!important}
+body:not(.editor-workspace):not(.reader-fullscreen)>header .eyebrow{margin:0 auto 8px!important;color:#d4e1e9!important}
+body:not(.editor-workspace):not(.reader-fullscreen)>header #mainTitle{margin:0 auto 8px!important;color:#f7f2e9!important;font-family:'Playfair Display',serif!important;font-size:clamp(30px,4.5vw,49px)!important;line-height:1.14!important}
+body:not(.editor-workspace):not(.reader-fullscreen)>header .subtitle{margin:0 auto!important;color:#e0e8ed!important;font:italic clamp(14px,1.8vw,17px)/1.55 'Playfair Display',serif!important}
+body:not(.editor-workspace):not(.reader-fullscreen)>main.book-stage{
+ grid-area:book-stage!important;display:block!important;position:relative!important;inset:auto!important;
+ float:none!important;justify-self:center!important;align-self:start!important;order:1!important;
+ width:min(96vw,1180px)!important;max-width:1180px!important;height:auto!important;min-height:0!important;
+ margin:0 auto!important;padding:0!important;overflow:visible!important;visibility:visible!important;opacity:1!important;z-index:2!important
+}
+body:not(.editor-workspace):not(.reader-fullscreen)>.reader-tools{
+ grid-area:reader-tools!important;display:flex!important;position:relative!important;inset:auto!important;
+ justify-self:center!important;align-self:start!important;order:2!important;flex-wrap:wrap!important;
+ width:min(96vw,800px)!important;margin:14px auto 5px!important;z-index:10!important
+}
+body:not(.editor-workspace):not(.reader-fullscreen)>#progress{
+ grid-area:page-progress!important;display:block!important;position:relative!important;inset:auto!important;
+ justify-self:center!important;align-self:start!important;order:3!important;margin:5px auto!important;text-align:center!important
+}
+body:not(.editor-workspace):not(.reader-fullscreen)>#hint{
+ grid-area:page-hint!important;display:block!important;position:relative!important;inset:auto!important;
+ justify-self:center!important;align-self:start!important;order:4!important;width:min(92vw,800px)!important;
+ margin:3px auto 0!important;text-align:center!important;visibility:visible!important;opacity:1!important
+}
+body:not(.editor-workspace):not(.reader-fullscreen)>#footer{
+ grid-area:page-dedication!important;display:block!important;position:relative!important;inset:auto!important;
+ float:none!important;justify-self:center!important;align-self:start!important;order:5!important;
+ width:min(92vw,800px)!important;height:auto!important;max-height:none!important;overflow:visible!important;
+ visibility:visible!important;opacity:1!important;margin:22px auto 30px!important;padding:0 14px!important;
+ text-align:center!important;color:#e0e8ed!important;font:italic 16px/1.65 'Playfair Display',serif!important;z-index:20!important
+}
+body:not(.editor-workspace):not(.reader-fullscreen)>.edit-toggle{position:fixed!important;top:14px!important;right:14px!important;z-index:500!important}
+body:not(.editor-workspace):not(.reader-fullscreen) #pageNavigator{position:fixed!important;z-index:900!important}
+body:not(.editor-workspace):not(.reader-fullscreen) #exitReadingMode{position:fixed!important;z-index:950!important}
+@media(max-width:760px){
+ body:not(.editor-workspace):not(.reader-fullscreen){padding:0 0 24px!important}
+ body:not(.editor-workspace):not(.reader-fullscreen)>header{width:94vw!important;margin:18px auto 15px!important;padding:0 9px!important}
+ body:not(.editor-workspace):not(.reader-fullscreen)>header #mainTitle{font-size:clamp(27px,8vw,35px)!important;line-height:1.17!important}
+ body:not(.editor-workspace):not(.reader-fullscreen)>header .subtitle{font-size:15px!important}
+ body:not(.editor-workspace):not(.reader-fullscreen)>main.book-stage{width:96vw!important;margin:0 auto!important}
+ body:not(.editor-workspace):not(.reader-fullscreen)>.reader-tools{gap:7px!important;margin:12px auto 4px!important}
+ body:not(.editor-workspace):not(.reader-fullscreen)>#footer{width:94vw!important;margin:19px auto 26px!important;font-size:15px!important}
+}
+</style>
 </body></html>
