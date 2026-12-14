@@ -193,9 +193,9 @@ body.floral-revealed header,body.floral-revealed .book-stage{animation:bookRevea
 <section class="editor hidden" id="editor">
  <div class="editor-head"><div><h3>Tu mesa de edición ♡</h3><p class="help">Organiza las páginas en la columna izquierda. Selecciona una para ver su contenido y editarlo aquí; también puedes editar directamente sobre el libro.</p></div><button class="primary" id="finishEditing">Terminar edición</button></div>
  <div class="editor-layout">
-  <aside class="page-library"><h4 class="panel-title">Páginas del libro</h4><div class="page-list" id="pageList"></div><div class="panel-actions"><button class="primary" id="addPage">＋ Nueva página</button><button id="addSpotifyPage">♫ Añadir playlist Spotify</button><button id="duplicatePage">Duplicar</button></div><div class="status" id="listStatus">Selecciona una página para editarla, moverla o eliminarla.</div></aside>
+  <aside class="page-library"><div class="library-heading"><div><h4 class="panel-title">Páginas del libro</h4><p class="editor-note" id="pageCount">Organiza y encuentra tu contenido.</p></div><span class="library-icon">▤</span></div><label class="sr-only" for="pageSearch">Buscar páginas</label><input type="search" id="pageSearch" class="page-search" placeholder="Buscar por título o sección…"><div class="page-list" id="pageList"></div><div class="panel-actions"><button class="primary" id="addPage">＋ Nueva página</button><button id="addSpotifyPage">♫ Añadir playlist Spotify</button><button id="duplicatePage">Duplicar</button></div><div class="status" id="listStatus">Selecciona una página para editarla, moverla o eliminarla.</div></aside>
   <div class="edit-panel">
-   <h4 class="panel-title" id="selectedHeading">Contenido de la página</h4>
+   <div class="edit-panel-heading"><div><span class="editor-eyebrow">ESTÁS EDITANDO</span><h4 class="panel-title" id="selectedHeading">Contenido de la página</h4></div><span class="autosave-indicator" id="autosaveIndicator"><i></i> Guardado automático</span></div>
    <div class="toolbar" id="toolbar">
     <button type="button" data-cmd="bold" title="Negrita"><b>B</b></button><button type="button" data-cmd="italic" title="Cursiva"><i>I</i></button><button type="button" data-cmd="underline" title="Subrayado"><u>U</u></button>
     <label for="fontFamily">Letra</label><select id="fontFamily"><option value="'Playfair Display',serif">Literaria</option><option value="Georgia,serif">Georgia</option><option value="Arial,sans-serif">Arial</option><option value="'DM Sans',sans-serif">DM Sans</option><option value="'Times New Roman',serif">Times</option></select>
@@ -204,15 +204,15 @@ body.floral-revealed header,body.floral-revealed .book-stage{animation:bookRevea
     <label for="shadow">Sombra</label><select id="shadow"><option value="none">Ninguna</option><option value="0 1px 2px #405a6e55">Suave</option><option value="1px 2px 4px #405a6e66">Media</option><option value="2px 3px 6px #405a6e88">Marcada</option></select>
     <button type="button" data-cmd="justifyLeft" title="Izquierda">≡←</button><button type="button" data-cmd="justifyCenter" title="Centrar">≡</button><button type="button" data-cmd="justifyRight" title="Derecha">→≡</button><button type="button" data-cmd="removeFormat" title="Quitar formato">Tx</button>
    </div>
-   <label class="field-label" for="pageType">Tipo de página</label><select id="pageType"><option value="poem">Poema / texto</option><option value="spotify">Playlist de Spotify</option></select><label class="field-label" for="spotifyUrl">Enlace de Spotify (para página playlist)</label><input type="url" id="spotifyUrl" placeholder="https://open.spotify.com/playlist/...">
+   <div class="field-grid"><div><label class="field-label" for="pageType">Tipo de página</label><select id="pageType"><option value="poem">Poema / texto</option><option value="spotify">Playlist de Spotify</option></select><label class="field-label" for="spotifyUrl">Enlace de Spotify (para página playlist)</label><input type="url" id="spotifyUrl" placeholder="Pega aquí el enlace de Spotify"></div></div>
    <label class="field-label" for="pageKicker">Sección / etiqueta pequeña</label><input type="text" id="pageKicker" placeholder="Ej. UN RECUERDO">
    <label class="field-label" for="pageTitle">Título de la página</label><input type="text" id="pageTitle" placeholder="Título">
    <label class="field-label" for="pageText">Texto / poema</label><textarea id="pageText" placeholder="Escribe aquí tu poema o dedicatoria..."></textarea>
    <label class="field-label" for="pageSignature">Firma (opcional)</label><input type="text" id="pageSignature" placeholder="Con cariño...">
    <div class="panel-actions"><button class="primary" id="savePage">Guardar cambios</button><button id="moveUp">↑ Subir</button><button id="moveDown">↓ Bajar</button><button class="danger" id="deletePage">Eliminar esta página</button><button id="showPage">Ver en el libro</button></div>
 </div>
-   <div class="cover-edit"><h4 class="panel-title">Portada y contraportada</h4><label class="field-label" for="coverTitleInput">Título de portada</label><input type="text" id="coverTitleInput"><label class="field-label" for="coverSubtitleInput">Subtítulo</label><input type="text" id="coverSubtitleInput"><label class="field-label" for="coverAuthorInput">Texto inferior / autor</label><input type="text" id="coverAuthorInput"><label class="field-label" for="backTitleInput">Contraportada · frase pequeña</label><input type="text" id="backTitleInput"><label class="field-label" for="backTextInput">Mensaje de contraportada</label><textarea id="backTextInput" placeholder="Escribe aquí el mensaje final..."></textarea><div class="panel-actions"><button id="saveCover">Guardar portada y contraportada</button><button id="closeBookPreview">Ver libro cerrado</button></div></div>
-   <div class="status" id="status">Los cambios se guardan automáticamente en este navegador. Descarga una copia de seguridad para conservarlos.</div>
+   <details class="cover-edit"><summary><span>✧</span><span><strong>Portada y contraportada</strong><small>Edita la cubierta inicial y el mensaje final.</small></span><span class="details-chevron">⌄</span></summary><div class="cover-edit-body"><label class="field-label" for="coverTitleInput">Título de portada</label><input type="text" id="coverTitleInput"><label class="field-label" for="coverSubtitleInput">Subtítulo</label><input type="text" id="coverSubtitleInput"><label class="field-label" for="coverAuthorInput">Texto inferior / autor</label><input type="text" id="coverAuthorInput"><label class="field-label" for="backTitleInput">Contraportada · frase pequeña</label><input type="text" id="backTitleInput"><label class="field-label" for="backTextInput">Mensaje de contraportada</label><textarea id="backTextInput" placeholder="Escribe aquí el mensaje final..."></textarea><div class="panel-actions"><button id="saveCover">Guardar portada y contraportada</button><button id="closeBookPreview">Ver libro cerrado</button></div></div></details>
+   <div class="status" id="status">Tus cambios se guardan automáticamente en este navegador.</div>
   </div>
  </div>
  <div class="panel-actions"><button id="downloadBackup">Descargar copia de seguridad</button><label class="panel-actions" style="margin:0;align-items:center"> <input type="file" id="uploadBackup" accept="application/json" style="max-width:190px"> Importar copia</label></div>
@@ -250,8 +250,8 @@ function openBookFromBack(){el('welcomeScreen')?.classList.add('dismissed');isOp
 function closeBook(toBack=false){if(flipping||!isOpen)return;flipping=true;const b=el('book');const duration=toBack?1650:850;const leaf=document.createElement('div');leaf.className='closing-cover-leaf simple-closing-cover '+(toBack?'back-leaf':'front-leaf');const copy=document.createElement('div');copy.className='closing-cover-copy';if(toBack){const label=document.createElement('div');label.className='closing-cover-label';label.textContent='CONTRAPORTADA';const body=document.createElement('div');body.className='closing-cover-back-text';body.textContent=data.cover.backText||'';const author=document.createElement('div');author.className='closing-cover-author';author.textContent=data.cover.backTitle||'';copy.append(label,body,author)}else{const mark=document.createElement('div');mark.className='closing-cover-mark';mark.textContent='✧';const title=document.createElement('div');title.className='closing-cover-title';title.textContent=data.cover.title||'';const subtitle=document.createElement('div');subtitle.className='closing-cover-subtitle';subtitle.textContent=data.cover.subtitle||'';const author=document.createElement('div');author.className='closing-cover-author';author.textContent=data.cover.author||'';copy.append(mark,title,subtitle,author)}leaf.append(copy);b.append(leaf);if(toBack){const finale=document.createElement('div');finale.className='floral-finale';for(let i=0;i<13;i++){const petal=document.createElement('span');petal.className='finale-petal';petal.textContent='✿';petal.style.setProperty('--i',String(i));finale.append(petal)}b.append(finale)}b.classList.add('closing','simple-closing',toBack?'closing-to-back':'closing-to-front');b.setAttribute('aria-label','Cerrando el libro');setTimeout(()=>{leaf.remove();isOpen=false;showBack=toBack;flipping=false;renderBook()},duration)}
 function turn(dir){if(flipping)return;const mobile=isMobileBook();const step=mobile?1:2;const duration=mobile?950:1050;if(dir>0){const lastSpread=mobile?Math.max(0,data.pages.length-1):Math.ceil(Math.max(0,data.pages.length-1)/2)*2;if(spread>=lastSpread){closeBook(true);return}flipping=true;const b=el('book');b.classList.add('turning-next');setTimeout(()=>{spread=Math.min(spread+step,lastSpread);saveReadingBookmark();renderBook();flipping=false},duration)}else{if(spread===0){closeBook(false);return}flipping=true;const b=el('book');b.classList.add('turning-prev');setTimeout(()=>{spread=Math.max(0,spread-step);saveReadingBookmark();renderBook();flipping=false},duration)}}
 function renderHeader(){el('eyebrow').textContent=data.eyebrow;el('mainTitle').textContent=data.title;el('subtitle').textContent=data.subtitle;const rawFooter=String(data.footer??'');const cleanFooter=rawFooter.split(String.fromCharCode(92)+'n').join(' ').split('/n').join(' ').split('&#x20;').join(' ').replace(/\s+/g,' ').trim()||'Escrito con amor. Solo para ti.';data.footer=cleanFooter;el('footer').textContent=cleanFooter}
-function renderList(){el('pageList').innerHTML=data.pages.map((p,i)=>'<button class="page-card '+(i===selected?'selected':'')+'" data-select="'+i+'"><span class="thumb">'+safe(p.title||'Sin título').slice(0,36)+'</span><span><span class="card-name">'+(i===0?'Primera página':'Página '+(i+1))+' · '+safe(p.title||'Sin título')+'</span><span class="card-meta">'+safe(p.kicker||'Sin sección')+'</span></span><span class="card-actions"><span>↕</span></span></button>').join('');el('pageList').querySelectorAll('[data-select]').forEach(b=>b.onclick=()=>selectPage(Number(b.dataset.select)))}
-function selectPage(i){selected=Math.max(0,Math.min(data.pages.length-1,i));const p=data.pages[selected];el('selectedHeading').textContent='Página '+(selected+1)+' de '+data.pages.length;el('pageKicker').value=p.kicker||'';el('pageTitle').value=p.title||'';el('pageText').value=p.text||'';el('pageSignature').value=p.signature||'';el('pageType').value=p.type||'poem';el('spotifyUrl').value=p.spotifyUrl||'';renderList()}
+function renderList(){const q=(el('pageSearch')?.value||'').trim().toLocaleLowerCase();const matches=data.pages.map((p,i)=>({p,i})).filter(({p,i})=>!q||[p.title,p.kicker,p.type==='spotify'?'spotify playlist':'poema página '+(i+1)].join(' ').toLocaleLowerCase().includes(q));el('pageCount').textContent=data.pages.length+' '+(data.pages.length===1?'página':'páginas')+' · '+(q?matches.length+' resultado(s)':'selecciona para editar');el('pageList').innerHTML=matches.length?matches.map(({p,i})=>'<button class="page-card '+(i===selected?'selected':'')+'" data-select="'+i+'"><span class="thumb '+(p.type==='spotify'?'thumb-spotify':'')+'">'+(p.type==='spotify'?'♫':safe(p.title||'Sin título').slice(0,36))+'</span><span><span class="card-name">'+(i===0?'Primera página':'Página '+(i+1))+' · '+safe(p.title||'Sin título')+'</span><span class="card-meta">'+safe(p.kicker||(p.type==='spotify'?'PLAYLIST':'Sin sección'))+'</span></span><span class="card-actions"><span>›</span></span></button>').join(''):'<div class="empty-pages">No hay páginas que coincidan con la búsqueda.</div>';el('pageList').querySelectorAll('[data-select]').forEach(b=>b.onclick=()=>selectPage(Number(b.dataset.select)))}
+function selectPage(i){selected=Math.max(0,Math.min(data.pages.length-1,i));const p=data.pages[selected];el('selectedHeading').textContent='Página '+(selected+1)+' de '+data.pages.length;el('pageKicker').value=p.kicker||'';el('pageTitle').value=p.title||'';el('pageText').value=p.text||'';el('pageSignature').value=p.signature||'';el('pageType').value=p.type||'poem';el('spotifyUrl').value=p.spotifyUrl||'';refreshSpotifyField();renderList()}
 function saveSelected(){const p=data.pages[selected];if(!p)return;p.kicker=el('pageKicker').value;p.title=el('pageTitle').value;p.text=el('pageText').value;p.signature=el('pageSignature').value;p.type=el('pageType').value;p.spotifyUrl=el('spotifyUrl').value;persist();renderList();renderBook();el('status').textContent='Página '+(selected+1)+' guardada.'}
 function toggleEdit(on){editing=on;el('editor').classList.toggle('hidden',!on);el('toggleEditor').textContent=on?'✎ Editor abierto':'✎ Editar libro';if(on){selectPage(selected)}renderBook();renderHeader()}
 document.addEventListener('keydown',e=>{if(e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;const key=e.key;if(key!=='ArrowLeft'&&key!=='ArrowRight')return;const target=e.target;if(target&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)))return;if(editing||!el('pageNavigator').classList.contains('hidden'))return;e.preventDefault();if(flipping)return;if(!isOpen){if(showBack&&key==='ArrowLeft')openBookFromBack();else if(!showBack&&key==='ArrowRight')openBook();return}turn(key==='ArrowRight'?1:-1)});
@@ -273,6 +273,14 @@ el('deletePage').onclick=()=>{if(data.pages.length<=1){el('status').textContent=
 function move(dir){const to=selected+dir;if(to<0||to>=data.pages.length)return;saveSelected();[data.pages[selected],data.pages[to]]=[data.pages[to],data.pages[selected]];selectPage(to);persist();renderBook()}
 el('moveUp').onclick=()=>move(-1);el('moveDown').onclick=()=>move(1);
 el('savePage').onclick=saveSelected;
+el('pageSearch').addEventListener('input',renderList);
+function refreshSpotifyField(){const wrap=el('spotifyUrl').parentElement.parentElement;wrap.hidden=el('pageType').value!=='spotify'}
+el('pageType').addEventListener('change',()=>{refreshSpotifyField();const p=data.pages[selected];if(p){p.type=el('pageType').value;persist();renderList();renderBook();el('status').textContent='Tipo de página guardado automáticamente.'}});
+function autoSavePageField(e){const map={pageType:'type',spotifyUrl:'spotifyUrl',pageKicker:'kicker',pageTitle:'title',pageText:'text',pageSignature:'signature'};const field=map[e.target.id];if(!field)return;const p=data.pages[selected];if(!p)return;p[field]=e.target.value;persist();el('autosaveIndicator').innerHTML='<i></i> Guardado';el('status').textContent='Cambios guardados automáticamente.';if(field==='title'||field==='kicker')renderList();if(field==='type')refreshSpotifyField()}
+['spotifyUrl','pageKicker','pageTitle','pageText','pageSignature'].forEach(id=>el(id).addEventListener('input',autoSavePageField));
+function autoSaveCoverField(e){const map={coverTitleInput:'title',coverSubtitleInput:'subtitle',coverAuthorInput:'author',backTitleInput:'backTitle',backTextInput:'backText'};const key=map[e.target.id];if(!key)return;data.cover[key]=e.target.value;persist();el('status').textContent='Portada guardada automáticamente.';el('autosaveIndicator').innerHTML='<i></i> Guardado'}
+['coverTitleInput','coverSubtitleInput','coverAuthorInput','backTitleInput','backTextInput'].forEach(id=>el(id).addEventListener('input',autoSaveCoverField));
+
 el('showPage').onclick=()=>{saveSelected();isOpen=true;spread=spreadForPage(selected);renderBook();document.querySelector('.book-stage').scrollIntoView({behavior:'smooth',block:'center'})};
 function saveCover(){data.cover={...data.cover,title:el('coverTitleInput').value,subtitle:el('coverSubtitleInput').value,author:el('coverAuthorInput').value,backTitle:el('backTitleInput').value,backText:el('backTextInput').value};persist();renderBook();el('status').textContent='Portada y contraportada guardadas.'}
 ['coverTitleInput','coverSubtitleInput','coverAuthorInput','backTitleInput','backTextInput'].forEach((id,i)=>el(id).value=[data.cover.title,data.cover.subtitle,data.cover.author,data.cover.backTitle||'',data.cover.backText||''][i]);
@@ -794,5 +802,74 @@ body.reading-mode #readerModeToggle{position:fixed!important;top:14px!important;
  .book.closing.simple-closing.closing-to-back .open-book,
  .book.closing.simple-closing.closing-to-back .simple-closing-cover{animation-duration:1650ms!important}
 }
+</style>
+
+<style id="editor-usability-refresh-v1">
+.editor{width:min(100%,1180px);padding:clamp(14px,2.2vw,25px);border-radius:20px;background:#f8f7f2;box-shadow:0 22px 55px #071a2b35}
+.editor-head{padding:4px 2px 17px;border-bottom:1px solid #dce1df;margin-bottom:17px}
+.editor-head h3{font-size:clamp(22px,3vw,29px);letter-spacing:-.02em}
+.editor-head .help{max-width:670px;font-size:13px;margin:7px 0 0}
+.editor-layout{grid-template-columns:minmax(245px,310px) minmax(0,1fr);gap:14px;align-items:start}
+.page-library,.edit-panel{background:#f3f2ed;border:1px solid #dfe3df;border-radius:15px;padding:15px}
+.page-library{position:sticky;top:14px}
+.library-heading,.edit-panel-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.library-heading .panel-title,.edit-panel-heading .panel-title{font-size:15px;margin:0}
+.editor-note{font:11px 'DM Sans',sans-serif;color:#89959a;margin:5px 0 12px}
+.library-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#e3eaed;color:#48657a;font-size:17px}
+.page-search{width:100%;height:40px;padding:0 12px;margin:0 0 10px;border:1px solid #d1d9d9;border-radius:9px;background:#fffdf8;color:#40586a;font:12px 'DM Sans',sans-serif}
+.page-search:focus{outline:2px solid #b5c7d0;border-color:#7793a4}
+.page-list{max-height:490px;gap:7px}
+.page-card{grid-template-columns:48px minmax(0,1fr) auto;padding:8px;border-radius:10px;transition:background .18s,border-color .18s,transform .18s}
+.page-card:hover{transform:translateX(2px);border-color:#a9bac2}
+.page-card.selected{background:#e8eef0;border-color:#7894a4;box-shadow:inset 3px 0 #52758b}
+.thumb{height:58px;font-size:8px}
+.thumb-spotify{background:linear-gradient(145deg,#244e45,#183a34);color:#f0f4ec;font-size:22px}
+.empty-pages{padding:18px 10px;text-align:center;color:#87949a;font:12px 'DM Sans',sans-serif;line-height:1.5}
+.edit-panel-heading{padding:2px 1px 13px;margin-bottom:12px;border-bottom:1px solid #dce1df}
+.editor-eyebrow{display:block;font:9px 'DM Sans',sans-serif;letter-spacing:.16em;color:#82929a;margin-bottom:4px}
+.autosave-indicator{display:flex;align-items:center;gap:6px;color:#688273;font:10px 'DM Sans',sans-serif;white-space:nowrap}
+.autosave-indicator i{width:7px;height:7px;border-radius:50%;background:#6b9a7b;box-shadow:0 0 0 3px #6b9a7b1c}
+.field-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.field-label{font-weight:600;margin-top:13px}
+.edit-panel input[type=text],.edit-panel input[type=url],.edit-panel textarea,.edit-panel select{min-height:40px;border:1px solid #d1d9d8;border-radius:9px;background:#fffefa;transition:border-color .18s,box-shadow .18s}
+.edit-panel input[type=text],.edit-panel input[type=url],.edit-panel select{padding:9px 11px}
+.edit-panel input:focus,.edit-panel textarea:focus,.edit-panel select:focus{outline:0;border-color:#829eae;box-shadow:0 0 0 3px #8faab51f}
+.edit-panel textarea{border-radius:11px}
+.toolbar{gap:7px;padding:9px;border-radius:11px;background:#e9eef0}
+.toolbar button,.toolbar select,.toolbar input{min-height:35px;border-radius:8px}
+.panel-actions{gap:8px}
+.panel-actions button,.editor-head button,.cover-edit button{min-height:38px;padding:9px 14px;border-radius:10px}
+.panel-actions .primary,.editor-head .primary{background:#365b75;border-color:#365b75}
+.panel-actions .danger{margin-left:auto}
+.cover-edit{border:1px solid #d9dfdc;border-radius:12px;padding:0;margin-top:17px;overflow:hidden;background:#f8f7f2}
+.cover-edit summary{display:flex;align-items:center;gap:11px;padding:14px;cursor:pointer;list-style:none;color:#496579}
+.cover-edit summary::-webkit-details-marker{display:none}
+.cover-edit summary>span:first-child{width:34px;height:34px;border-radius:10px;background:#e6ecee;display:grid;place-items:center;font-size:17px}
+.cover-edit summary strong,.cover-edit summary small{display:block}
+.cover-edit summary strong{font:600 12px 'DM Sans',sans-serif}
+.cover-edit summary small{font:10px 'DM Sans',sans-serif;color:#85939a;margin-top:3px}
+.details-chevron{margin-left:auto;font-size:18px;transition:transform .2s}
+.cover-edit[open] .details-chevron{transform:rotate(180deg)}
+.cover-edit-body{padding:0 14px 14px}
+.status{padding:10px 12px;border-radius:9px;background:#e9efed;color:#617b6e;font-size:11px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:760px){
+ .editor{padding:12px;border-radius:15px}
+ .editor-head{align-items:flex-start}
+ .editor-head .primary{width:100%}
+ .editor-layout{grid-template-columns:minmax(0,1fr);gap:10px}
+ .page-library{position:static}
+ .page-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:290px}
+ .page-card{grid-template-columns:39px minmax(0,1fr);gap:6px;padding:6px}
+ .page-card .card-actions{display:none}
+ .thumb{height:52px}
+ .edit-panel{padding:12px}
+ .autosave-indicator{font-size:9px}
+ .toolbar{gap:5px}
+ .toolbar label{margin-left:2px}
+ .panel-actions button{flex:1 1 auto}
+ .panel-actions .danger{margin-left:0}
+}
+@media(max-width:390px){.page-list{grid-template-columns:1fr}.page-card{grid-template-columns:46px minmax(0,1fr)}}
 </style>
 </body></html>
