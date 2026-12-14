@@ -1119,4 +1119,39 @@ body:not(.reading-mode) #footer{margin:30px 0 0!important;color:#d4e0e7!importan
 }
 </style>
 
+
+<style id="book-only-fullscreen-v1">
+/* Pantalla completa limpia: el contenido visible es únicamente el libro. */
+.book-stage:fullscreen{
+ width:100vw!important;height:100dvh!important;max-width:none!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:#142f49!important;display:grid!important;place-items:center!important;
+ overflow:hidden!important;
+}
+.book-stage:fullscreen #fullscreenToggle,
+.book-stage:fullscreen .inline-editor-dock,
+.book-stage:fullscreen .floral-intro,
+.book-stage:fullscreen .floral-finale{display:none!important}
+.book-stage:fullscreen #book{
+ width:min(96vw,1180px)!important;height:min(92dvh,900px)!important;
+ max-height:none!important;min-height:0!important;margin:0 auto!important;
+}
+.book-stage:fullscreen #book.closed{
+ width:min(52vw,560px)!important;height:min(90dvh,820px)!important;
+}
+@media(max-width:760px){
+ body.reader-fullscreen #fullscreenToggle,
+ body.reader-fullscreen #exitReadingMode,
+ body.reader-fullscreen .floral-intro,
+ body.reader-fullscreen .floral-finale{display:none!important}
+ body.reader-fullscreen #book{
+  width:100vw!important;height:100dvh!important;max-height:none!important;
+  min-height:0!important;margin:0!important;
+ }
+ body.reader-fullscreen #book.closed{
+  width:min(88vw,480px)!important;height:min(88dvh,760px)!important;
+ }
+}
+</style>
+
 </body></html>
