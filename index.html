@@ -1415,4 +1415,41 @@ body.reading-mode #progress{margin:15px 0 6px!important}
 body.reading-mode #footer{margin:22px auto 0!important;font-size:15px!important}
 }
 </style>
+<style id="presentation-frame-visibility-v3">
+/* Presentación pública: encabezado arriba, libro al centro y dedicatoria debajo.
+   No depende del editor ni de la portada cerrada. */
+body:not(.editor-workspace):not(.reader-fullscreen){display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;min-height:100vh!important;overflow-x:hidden!important}
+body:not(.editor-workspace):not(.reader-fullscreen)>header,
+body:not(.editor-workspace):not(.reader-fullscreen)>header[hidden]{
+ display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;
+ inset:auto!important;float:none!important;flex:0 0 auto!important;order:0!important;align-self:center!important;
+ width:min(92vw,800px)!important;height:auto!important;max-height:none!important;overflow:visible!important;
+ margin:8px auto 22px!important;padding:8px 14px 0!important;z-index:50!important;text-align:center!important
+}
+body:not(.editor-workspace):not(.reader-fullscreen)>main.book-stage{
+ display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;
+ inset:auto!important;float:none!important;flex:0 0 auto!important;order:1!important;align-self:center!important;
+ width:min(96vw,1180px)!important;max-width:1180px!important;height:auto!important;overflow:visible!important;
+ margin:0 auto!important;padding:0!important;z-index:2!important
+}
+body:not(.editor-workspace):not(.reader-fullscreen)>.footer,
+body:not(.editor-workspace):not(.reader-fullscreen)>#footer{
+ display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;
+ inset:auto!important;float:none!important;flex:0 0 auto!important;order:3!important;align-self:center!important;
+ width:min(92vw,800px)!important;height:auto!important;max-height:none!important;overflow:visible!important;
+ margin:28px auto 30px!important;padding:0 12px!important;z-index:20!important;text-align:center!important;
+ color:#d4e0e7!important;font:italic 16px/1.65 'Playfair Display',serif!important
+}
+body:not(.editor-workspace):not(.reader-fullscreen) #progress{order:2!important;position:relative!important;z-index:10!important}
+body:not(.editor-workspace):not(.reader-fullscreen) #hint{order:2!important;position:relative!important;z-index:10!important}
+body.reading-mode:not(.editor-workspace):not(.reader-fullscreen)>header{display:block!important}
+body.reading-mode:not(.editor-workspace):not(.reader-fullscreen)>#footer{display:block!important}
+@media(max-width:760px){
+ body:not(.editor-workspace):not(.reader-fullscreen)>header{width:94vw!important;margin:14px auto 16px!important;padding:0 10px!important}
+ body:not(.editor-workspace):not(.reader-fullscreen)>header #mainTitle{font-size:clamp(27px,8vw,35px)!important;line-height:1.17!important}
+ body:not(.editor-workspace):not(.reader-fullscreen)>header .subtitle{font-size:15px!important;line-height:1.5!important}
+ body:not(.editor-workspace):not(.reader-fullscreen)>main.book-stage{width:96vw!important;margin:0 auto!important}
+ body:not(.editor-workspace):not(.reader-fullscreen)>#footer{margin:20px auto 26px!important;font-size:15px!important}
+}
+</style>
 </body></html>
