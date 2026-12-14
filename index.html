@@ -216,6 +216,18 @@ body.book-editing .book .tap-area{pointer-events:none;opacity:.12}
 .inline-cover-help{margin:10px 0 0;color:#718391;font:11px 'DM Sans',sans-serif}
 @media(max-width:760px){.inline-cover-fields{grid-template-columns:1fr}.inline-cover-panel{padding:11px}.inline-cover-tabs button{flex:1}}
 </style>
+
+<style id="explicit-save-version-history-v1">
+.inline-editor-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.inline-save-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-left:auto}
+.inline-save-actions button{min-height:36px;padding:8px 12px;border:1px solid #b9c7cd;border-radius:9px;background:#fffefa;color:#345269;font:600 11px 'DM Sans',sans-serif;cursor:pointer}
+.inline-save-actions button:disabled{opacity:.38;cursor:not-allowed}
+.inline-save-actions .inline-save-primary{background:#365b75;border-color:#365b75;color:#fff}
+#inlineSaveState{white-space:nowrap}
+#inlineSaveState.saved i{background:#5d9272}
+#inlineSaveState.unsaved i{background:#c18b45}
+@media(max-width:760px){.inline-editor-top{align-items:flex-start}.inline-save-actions{width:100%;margin-left:0}.inline-save-actions button{flex:1}.inline-save-actions .inline-save-primary{flex:1.5}}
+</style>
 </head>
 <body>
 
@@ -223,7 +235,7 @@ body.book-editing .book .tap-area{pointer-events:none;opacity:.12}
 <header><div class="eyebrow" id="eyebrow"></div><h1 id="mainTitle"></h1><p class="subtitle" id="subtitle"></p></header>
 <main class="book-stage">
 <section class="inline-editor-dock hidden" id="inlineEditorDock" aria-label="Herramientas de edición">
- <div class="inline-editor-top"><span class="inline-editor-label">✎ EDITANDO TU LIBRO</span><span class="autosave-indicator" id="inlineSaveState"><i></i> Guardado automático</span><button type="button" class="inline-finish" id="inlineFinish">Listo</button></div>
+ <div class="inline-editor-top"><span class="inline-editor-label">✎ EDITANDO TU LIBRO</span><span class="autosave-indicator" id="inlineSaveState"><i></i> Borrador protegido</span><div class="inline-save-actions"><button type="button" id="inlineUndoSave" disabled>↶ Deshacer</button><button type="button" id="inlineRedoSave" disabled>↷ Rehacer</button><button type="button" class="inline-save-primary" id="inlineSave">Guardar cambios</button><button type="button" class="inline-finish" id="inlineFinish">Listo</button></div></div>
  <div class="inline-toolbar-slot" id="inlineToolbarSlot"></div>
  <div class="inline-editor-actions">
   <button type="button" id="inlinePrev" title="Página anterior">←</button>
@@ -244,7 +256,7 @@ body.book-editing .book .tap-area{pointer-events:none;opacity:.12}
   <label>Mensaje final<textarea id="inlineBackText" rows="4"></textarea></label>
   <label>Frase pequeña<input type="text" id="inlineBackTitle" autocomplete="off"></label>
  </div>
- <p class="inline-cover-help">Los cambios se guardan automáticamente. Puedes cambiar entre portada y contraportada desde aquí.</p>
+ <p class="inline-cover-help">Los cambios se protegen mientras editas. Pulsa «Guardar cambios» para confirmar una versión; podrás deshacer o rehacer ese guardado.</p>
 </div>
  <p class="inline-editor-tip">Haz clic directamente en cualquier texto del libro para editarlo. Selecciona una frase para darle formato.</p>
 </section>
@@ -321,7 +333,7 @@ function renderList(){const q=(el('pageSearch')?.value||'').trim().toLocaleLower
 function selectPage(i){selected=Math.max(0,Math.min(data.pages.length-1,i));const p=data.pages[selected];el('selectedHeading').textContent='Página '+(selected+1)+' de '+data.pages.length;el('pageKicker').value=p.kicker||'';el('pageTitle').value=p.title||'';el('pageText').value=p.text||'';el('pageSignature').value=p.signature||'';el('pageType').value=p.type||'poem';el('spotifyUrl').value=p.spotifyUrl||'';refreshSpotifyField();renderList();if(editing){isOpen=true;showBack=false;spread=spreadForPage(selected);renderBook();refreshInlinePageSelect()}}
 function saveSelected(){const p=data.pages[selected];if(!p)return;p.kicker=el('pageKicker').value;p.title=el('pageTitle').value;p.text=el('pageText').value;p.signature=el('pageSignature').value;p.type=el('pageType').value;p.spotifyUrl=el('spotifyUrl').value;persist();renderList();renderBook();el('status').textContent='Página '+(selected+1)+' guardada.'}
 function refreshInlinePageSelect(){const q=el('inlinePageSelect');if(!q)return;q.innerHTML=data.pages.map((p,i)=>'<option value="'+i+'">Página '+(i+1)+' · '+safe(p.title||p.kicker||(p.type==='spotify'?'Playlist':'Sin título'))+'</option>').join('');q.value=String(selected)}
-function toggleEdit(on){editing=on;document.body.classList.toggle('book-editing',on);el('editor').classList.toggle('hidden',true);el('inlineEditorDock').classList.toggle('hidden',!on);el('toggleEditor').textContent=on?'✎ Editor abierto':'✎ Editar libro';if(on){selectPage(selected);el('inlineToolbarSlot').appendChild(el('toolbar'));refreshInlinePageSelect();isOpen=true;showBack=false;renderBook()}else{el('inlineCoverPanel').classList.add('hidden');document.querySelector('.edit-panel .toolbar')?.remove();document.querySelector('.edit-panel')?.appendChild(el('toolbar'));}renderHeader()}
+function toggleEdit(on){if(on&&!readBookSnapshot(SAVE_STATE_KEY))writeBookSnapshot(SAVE_STATE_KEY,cloneBook(data));editing=on;document.body.classList.toggle('book-editing',on);el('editor').classList.toggle('hidden',true);el('inlineEditorDock').classList.toggle('hidden',!on);el('toggleEditor').textContent=on?'✎ Editor abierto':'✎ Editar libro';if(on){selectPage(selected);el('inlineToolbarSlot').appendChild(el('toolbar'));refreshInlinePageSelect();isOpen=true;showBack=false;renderBook()}else{el('inlineCoverPanel').classList.add('hidden');document.querySelector('.edit-panel .toolbar')?.remove();document.querySelector('.edit-panel')?.appendChild(el('toolbar'));}renderHeader()}
 document.addEventListener('keydown',e=>{if(e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;const key=e.key;if(key!=='ArrowLeft'&&key!=='ArrowRight')return;const target=e.target;if(target&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)))return;if(editing||!el('pageNavigator').classList.contains('hidden'))return;e.preventDefault();if(flipping)return;if(!isOpen){if(showBack&&key==='ArrowLeft')openBookFromBack();else if(!showBack&&key==='ArrowRight')openBook();return}turn(key==='ArrowRight'?1:-1)});
 startFloralIntro();
 function renderNavigator(){const grid=el('navigatorGrid');grid.innerHTML='<button type="button" class="navigator-card navigator-cover" data-special="front"><span class="navigator-page-no">00</span><small class="navigator-section">PORTADA</small></button>'+data.pages.map((p,i)=>'<button type="button" class="navigator-card" data-jump="'+i+'"><span class="navigator-page-no">'+String(i+1).padStart(2,'0')+'</span><small class="navigator-section">'+safe(p.type==='spotify'?'PLAYLIST':(p.kicker||'SIN SECCIÓN'))+'</small></button>').join('')+'<button type="button" class="navigator-card navigator-cover" data-special="back"><span class="navigator-page-no">FIN</span><small class="navigator-section">CONTRAPORTADA</small></button>';grid.querySelectorAll('[data-special]').forEach(btn=>btn.onclick=()=>{isOpen=false;showBack=btn.dataset.special==='back';el('welcomeScreen')?.classList.add('dismissed');el('pageNavigator').classList.add('hidden');el('pageNavigator').setAttribute('aria-hidden','true');renderBook()});grid.querySelectorAll('[data-jump]').forEach(btn=>btn.onclick=()=>{const i=Number(btn.dataset.jump);spread=spreadForPage(i);isOpen=true;showBack=false;el('welcomeScreen')?.classList.add('dismissed');el('pageNavigator').classList.add('hidden');el('pageNavigator').setAttribute('aria-hidden','true');renderBook();el('hint').textContent='Página '+(i+1)+' seleccionada.'})}
@@ -360,6 +372,7 @@ function restoreSelection(){if(selectionRange){const s=window.getSelection();s.r
 function syncEditedDom(){const nodes=document.querySelectorAll('[data-page][contenteditable=true]');nodes.forEach(n=>{const p=data.pages[Number(n.dataset.page)];if(p)p[n.dataset.field]=n.innerHTML});persist()}
 el('toolbar').querySelectorAll('[data-cmd]').forEach(b=>b.onclick=()=>{restoreSelection();document.execCommand(b.dataset.cmd,false,null);syncEditedDom()});
 el('textAlignment').onchange=e=>{restoreSelection();document.execCommand(e.target.value,false,null);syncEditedDom();const sel=window.getSelection();if(sel&&sel.rangeCount)selectionRange=sel.getRangeAt(0).cloneRange()};
+el('inlineSave').onclick=saveConfirmedVersion;el('inlineUndoSave').onclick=undoConfirmedVersion;el('inlineRedoSave').onclick=redoConfirmedVersion;updateSaveButtons();
 el('inlineFinish').onclick=()=>toggleEdit(false);
 el('inlinePageSelect').onchange=e=>{saveInlineBookText();selectPage(Number(e.target.value));isOpen=true;showBack=false;spread=spreadForPage(selected);renderBook();refreshInlinePageSelect()};
 el('inlinePrev').onclick=()=>{saveInlineBookText();if(selected>0){selectPage(selected-1);spread=spreadForPage(selected);isOpen=true;renderBook();refreshInlinePageSelect()}};
@@ -379,6 +392,35 @@ el('inlineCover').onclick=()=>{const panel=el('inlineCoverPanel');if(!panel.clas
 el('inlineFrontCover').onclick=()=>openInlineCover('front');
 el('inlineBackCover').onclick=()=>openInlineCover('back');
 [['inlineCoverTitle','title'],['inlineCoverSubtitle','subtitle'],['inlineCoverAuthor','author'],['inlineBackText','backText'],['inlineBackTitle','backTitle']].forEach(([id,key])=>el(id).addEventListener('input',e=>{data.cover[key]=e.target.value;persist();el('inlineSaveState').innerHTML='<i></i> Guardado';const target=key==='title'?'coverTitle':key==='subtitle'?'coverSubtitle':key==='author'?'coverAuthor':key==='backText'?'backText':null;if(target&&el(target))el(target).textContent=e.target.value;}));
+const SAVE_STATE_KEY='mydearpass-book-v4-committed';
+const SAVE_PREVIOUS_KEY='mydearpass-book-v4-previous';
+const SAVE_REDO_KEY='mydearpass-book-v4-redo';
+function cloneBook(value){return JSON.parse(JSON.stringify(value))}
+function readBookSnapshot(key){try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):null}catch(e){return null}}
+function writeBookSnapshot(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}}
+function updateSaveButtons(){const hasPrevious=!!readBookSnapshot(SAVE_PREVIOUS_KEY),hasRedo=!!readBookSnapshot(SAVE_REDO_KEY);el('inlineUndoSave').disabled=!hasPrevious;el('inlineRedoSave').disabled=!hasRedo}
+function setSaveMessage(message,state='saved'){const badge=el('inlineSaveState');badge.classList.toggle('saved',state==='saved');badge.classList.toggle('unsaved',state==='unsaved');badge.innerHTML='<i></i> '+message}
+function saveConfirmedVersion(){
+ syncEditedDom();
+ const current=cloneBook(data);
+ const committed=readBookSnapshot(SAVE_STATE_KEY)||cloneBook(data);
+ if(!writeBookSnapshot(SAVE_PREVIOUS_KEY,committed)){setSaveMessage('No se pudo crear respaldo','unsaved');return}
+ if(!writeBookSnapshot(SAVE_STATE_KEY,current)){setSaveMessage('No se pudo guardar','unsaved');return}
+ localStorage.removeItem(SAVE_REDO_KEY);
+ persist();renderList();refreshInlinePageSelect();updateSaveButtons();
+ setSaveMessage('Cambios guardados correctamente');
+}
+function undoConfirmedVersion(){
+ const previous=readBookSnapshot(SAVE_PREVIOUS_KEY);if(!previous)return;
+ if(!confirm('¿Restaurar la versión anterior? Los cambios de la versión actual se podrán recuperar con «Rehacer».'))return;
+ writeBookSnapshot(SAVE_REDO_KEY,cloneBook(data));data={...defaults,...previous,cover:{...defaults.cover,...previous.cover},welcome:{...defaults.welcome,...previous.welcome}};
+ writeBookSnapshot(SAVE_STATE_KEY,cloneBook(data));localStorage.removeItem(SAVE_PREVIOUS_KEY);persist();selectPage(Math.min(selected,data.pages.length-1));renderHeader();renderBook();renderList();refreshInlinePageSelect();updateSaveButtons();setSaveMessage('Versión anterior restaurada');
+}
+function redoConfirmedVersion(){
+ const redo=readBookSnapshot(SAVE_REDO_KEY);if(!redo)return;
+ writeBookSnapshot(SAVE_PREVIOUS_KEY,cloneBook(data));data={...defaults,...redo,cover:{...defaults.cover,...redo.cover},welcome:{...defaults.welcome,...redo.welcome}};
+ writeBookSnapshot(SAVE_STATE_KEY,cloneBook(data));localStorage.removeItem(SAVE_REDO_KEY);persist();selectPage(Math.min(selected,data.pages.length-1));renderHeader();renderBook();renderList();refreshInlinePageSelect();updateSaveButtons();setSaveMessage('Cambios recuperados');
+}
 function saveInlineBookText(){syncEditedDom();renderList();persist()}
 
 function applyStyle(style){restoreSelection();const s=window.getSelection();if(!s||!s.rangeCount||s.isCollapsed){el('status').textContent='Selecciona primero un fragmento de texto directamente en el libro.';return}const r=s.getRangeAt(0),span=document.createElement('span');Object.assign(span.style,style);try{r.surroundContents(span)}catch(e){span.appendChild(r.extractContents());r.insertNode(span)}syncEditedDom();selectionRange=s.getRangeAt(0).cloneRange()}
