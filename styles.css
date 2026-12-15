@@ -585,17 +585,10 @@ body{width:100%;min-width:0;min-height:100vh;min-height:100svh;margin:0!importan
 .reading-ribbon{transform-origin:top center;animation:ribbonSway 3.8s ease-in-out infinite}@keyframes ribbonSway{0%,100%{transform:rotate(0deg)}50%{transform:rotate(1.8deg)}}
 .reader-tools{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap}.reader-tool:disabled{opacity:.42;cursor:not-allowed}
 @media(hover:hover) and (pointer:fine){.paper{transition:box-shadow .28s ease,filter .28s ease,transform .28s ease}.paper:hover{filter:brightness(1.012);box-shadow:0 13px 30px #071b2b24,inset 0 0 0 1px #d9cebf}.reader-tool,.edit-toggle,.closed-cover{transition:transform .24s ease,box-shadow .24s ease,background-color .24s ease}.reader-tool:hover,.edit-toggle:hover{transform:translateY(-2px);box-shadow:0 7px 17px #061a2b25}.closed-cover:hover{transform:translateY(-3px) rotateY(-1deg);box-shadow:12px 17px 32px #061a2b55}.tap-area span{transition:opacity .2s ease,transform .2s ease}.tap-area:hover span{opacity:1;transform:scale(1.12)}}
-body.reading-mode{overflow-x:hidden}
-body.reading-mode header,body.reading-mode #openPageNavigator,body.reading-mode #resumeBookmark,body.reading-mode .book-nav,body.reading-mode .hint,body.reading-mode .footer,body.reading-mode .edit-toggle,body.reading-mode .editor{display:none!important}
-body.reading-mode .book-stage{width:min(97vw,1320px)!important;max-width:1320px!important;margin:3vh auto!important}
-body.reading-mode .book{height:min(88vh,850px)!important;max-height:none!important;min-height:420px!important}
-body.reading-mode .book.closed{width:min(55vw,560px)!important;height:min(84vh,760px)!important}
-body.reading-mode #readerModeToggle{position:fixed!important;top:14px!important;right:14px!important;z-index:400!important;background:#173650!important;color:#f5f0e8!important;border-color:#a9bfd0!important;box-shadow:0 5px 18px #061a2b44!important}
 .floral-finale{position:absolute;inset:-3%;z-index:30;overflow:hidden;pointer-events:none;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#7895ad44 0%,#173b576e 60%,#102b4388 100%);animation:finaleGlow 1.65s ease both}
 .finale-petal{position:absolute;left:calc(5% + (var(--i) * 7.4%));top:-12%;font:clamp(20px,3vw,39px) Georgia,serif;color:#c4d9ef;text-shadow:0 2px 12px #dbeaff88;opacity:0;animation:petalReveal 1.55s cubic-bezier(.2,.7,.25,1) both;animation-delay:calc(var(--i)*.035s);transform:rotate(calc(var(--i)*31deg))}
 @keyframes petalReveal{0%{opacity:0;transform:translate3d(0,-30px,0) rotate(0deg) scale(.65)}22%{opacity:.92}75%{opacity:.8}100%{opacity:0;transform:translate3d(calc((var(--i) - 6)*5px),115%,0) rotate(210deg) scale(1.12)}}
 @keyframes finaleGlow{0%{opacity:0}25%{opacity:1}82%{opacity:1}100%{opacity:0}}
-@media(max-width:760px){body.reading-mode .book-stage{position:fixed!important;inset:0!important;width:100vw!important;height:100svh!important;margin:0!important;display:grid!important;place-items:center!important;padding:0!important;background:#142f49!important;z-index:200!important}body.reading-mode .book{width:100vw!important;height:100svh!important;max-height:none!important;min-height:0!important}body.reading-mode .book.closed{width:min(86vw,480px)!important;height:min(88svh,720px)!important}body.reading-mode #readerModeToggle{top:9px!important;right:9px!important;font-size:11px!important}}
 @media(prefers-reduced-motion:reduce){.reading-ribbon,.paper,.reader-tool,.edit-toggle,.closed-cover,.finale-petal,.floral-finale{animation:none!important;transition:none!important}}
 
 /* En escritorio, la cubierta nace sobre una sola mitad del libro y termina como tapa vertical completa. */
@@ -639,36 +632,3 @@ body.reading-mode #readerModeToggle{position:fixed!important;top:14px!important;
  .book.closing.simple-closing.closing-to-back .open-book,
  .book.closing.simple-closing.closing-to-back .simple-closing-cover{animation-duration:1650ms!important}
 }
-
-
-/* Keep the reading-mode exit control above the mobile fullscreen book layer. */
-body.reading-mode .reader-tools{
-  position:fixed!important;
-  top:10px!important;
-  right:10px!important;
-  z-index:1000!important;
-  display:flex!important;
-  margin:0!important;
-  width:auto!important;
-  pointer-events:none!important;
-}
-body.reading-mode .reader-tools #readerModeToggle{
-  display:inline-flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  min-height:42px!important;
-  padding:10px 14px!important;
-  position:relative!important;
-  top:auto!important;
-  right:auto!important;
-  z-index:1001!important;
-  pointer-events:auto!important;
-  opacity:1!important;
-  visibility:visible!important;
-  background:#173650!important;
-  color:#fff!important;
-  border:1px solid #d7e5ef!important;
-  box-shadow:0 4px 18px #061a2b88!important;
-}
-body.reading-mode .reader-tools #openPageNavigator,
-body.reading-mode .reader-tools #resumeBookmark{display:none!important}
