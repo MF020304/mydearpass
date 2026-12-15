@@ -70,4 +70,22 @@ el('fontFamily').onchange=e=>applyStyle({fontFamily:e.target.value});el('fontSiz
 el('downloadBackup').onclick=()=>{saveSelected();saveCover();const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='mydearpass-libro.json';a.click();URL.revokeObjectURL(u)};
 el('uploadBackup').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const v=JSON.parse(await f.text());if(!Array.isArray(v.pages)||!v.pages.length)throw Error();data={...defaults,...v,cover:{...defaults.cover,...v.cover},welcome:{...defaults.welcome,...v.welcome}};selected=0;persist();renderHeader();renderBook();selectPage(0);el('status').textContent='Copia importada correctamente.'}catch(err){el('status').textContent='No se pudo importar el archivo.'}e.target.value=''};
 let touchX=0;document.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].screenX},{passive:true});document.addEventListener('touchend',e=>{if(!isOpen)return;const dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>60)turn(dx<0?1:-1)},{passive:true});
+/* mydearpass-full-book-arrow-navigation: keyboard navigation across covers and pages */
+document.addEventListener('keydown',e=>{
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+  const target=e.target;
+  if(target&&(target.isContentEditable||target.closest('input,textarea,select,[contenteditable="true"],.editor')))return;
+  if(editing||flipping)return;
+  e.preventDefault();
+  if(!isOpen){
+    if(!showBack&&e.key==='ArrowRight'){
+      el('welcomeScreen')?.classList.add('dismissed');
+      openBook();
+    }else if(showBack&&e.key==='ArrowLeft'){
+      openBookFromBack();
+    }
+    return;
+  }
+  turn(e.key==='ArrowRight'?1:-1);
+});
 renderHeader();renderBook();renderList();selectPage(0);
