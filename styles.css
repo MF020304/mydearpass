@@ -909,3 +909,31 @@ body.reader-fullscreen #book .open-book.single-page .paper.right .paper-content{
     transform:translateY(-14px);
   }
 }
+
+
+/* Recomendación discreta, fuera del libro y sin interferir con su lectura. */
+.experience-tip{
+  width:min(92%,520px);
+  margin:10px auto 16px;
+  padding:0 12px;
+  box-sizing:border-box;
+  color:rgba(232,239,245,.76);
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:13px;
+  font-style:italic;
+  line-height:1.5;
+  letter-spacing:.025em;
+  text-align:center;
+  opacity:.9;
+}
+.experience-tip span{
+  display:inline-block;
+  margin-right:5px;
+  color:#c8d8e4;
+  font-style:normal;
+}
+body.reader-fullscreen .experience-tip,
+body.reading-mode .experience-tip{display:none!important}
+@media(max-width:760px){
+  .experience-tip{font-size:12px;margin:8px auto 14px;padding:0 18px}
+}
