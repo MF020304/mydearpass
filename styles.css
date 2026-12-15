@@ -778,9 +778,8 @@ body.reader-fullscreen #book .open-book.single-page .paper.right .paper-content{
   }
   .open-book.single-page .paper.right .paper-content img{
     display:block!important;
-    width:auto!important;
-    max-width:min(82%,340px)!important;
-    max-height:34vh!important;
+    max-width:100%!important;
+    max-height:none!important;
     height:auto!important;
     object-fit:contain!important;
     margin:14px auto!important;
@@ -824,9 +823,8 @@ body.reader-fullscreen #book .open-book.single-page .paper.right .paper-content{
     line-height:1.62!important;
   }
   body.reader-fullscreen #book .open-book.single-page .paper.right .paper-content img{
-    width:auto!important;
-    max-width:min(82%,340px)!important;
-    max-height:34vh!important;
+    max-width:100%!important;
+    max-height:none!important;
     height:auto!important;
     object-fit:contain!important;
     margin:14px auto!important;
