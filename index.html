@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#203f5c">
 <title>Un libro para ti ♡</title>
 
-  <link rel="stylesheet" href="styles.css?v=20261215-10">
+  <link rel="stylesheet" href="styles.css?v=20261215-11">
 </head>
 <body>
 
@@ -33,7 +33,8 @@
     <label for="fontSize">Tamaño</label><select id="fontSize"><option>12</option><option>14</option><option selected>16</option><option>18</option><option>20</option><option>24</option><option>28</option><option>32</option><option>40</option></select>
     <label for="fontColor">Color</label><input id="fontColor" type="color" value="#405a6e" title="Color de letra">
     <label for="shadow">Sombra</label><select id="shadow"><option value="none">Ninguna</option><option value="0 1px 2px #405a6e55">Suave</option><option value="1px 2px 4px #405a6e66">Media</option><option value="2px 3px 6px #405a6e88">Marcada</option></select>
-    <button type="button" data-cmd="justifyLeft" title="Izquierda">≡←</button><button type="button" data-cmd="justifyCenter" title="Centrar">≡</button><button type="button" data-cmd="justifyRight" title="Derecha">→≡</button><button type="button" data-cmd="removeFormat" title="Quitar formato">Tx</button>
+    <label for="toolbarTextAlign">Alinear</label><select id="toolbarTextAlign" title="Alineación del texto"><option value="left">Izquierda</option><option value="center" selected>Centrado</option><option value="right">Derecha</option><option value="justify">Justificado</option></select>
+    <button type="button" data-cmd="removeFormat" title="Quitar formato">Tx</button>
    </div>
    <label class="field-label" for="pageType">Tipo de página</label><select id="pageType"><option value="poem">Poema / texto</option><option value="spotify">Playlist de Spotify</option></select><label class="field-label" for="spotifyUrl">Enlace de Spotify (para página playlist)</label><input type="url" id="spotifyUrl" placeholder="https://open.spotify.com/playlist/...">
    <label class="field-label" for="pageKicker">Sección / etiqueta pequeña</label><input type="text" id="pageKicker" placeholder="Ej. UN RECUERDO">
@@ -57,6 +58,6 @@
  <div class="panel-actions"><button id="downloadBackup">Descargar copia de seguridad</button><label class="panel-actions" style="margin:0;align-items:center"> <input type="file" id="uploadBackup" accept="application/json" style="max-width:190px"> Importar copia</label></div>
 </section>
 
-  <script src="app.js?v=20261215-10" defer></script>
+  <script src="app.js?v=20261215-11" defer></script>
 </body></html>
 <!-- Republish restored main version: 2026-12-15 -->
