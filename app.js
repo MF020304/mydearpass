@@ -18,10 +18,9 @@ function flowingHTML(html){
  function flatten(parent){
   [...parent.childNodes].forEach(node=>{
    if(node.nodeType!==1)return;
-   if(node.tagName==='BR'){node.replaceWith(doc.createTextNode(' '));return}
    flatten(node);
    if(node.tagName==='DIV'||node.tagName==='P'){
-    node.before(doc.createTextNode(' '));node.after(doc.createTextNode(' '));
+    node.after(doc.createElement('br'));
     node.replaceWith(...node.childNodes);
    }
   });
@@ -29,7 +28,9 @@ function flowingHTML(html){
  flatten(doc.body);
  const walker=doc.createTreeWalker(doc.body,NodeFilter.SHOW_TEXT),nodes=[];
  while(walker.nextNode())nodes.push(walker.currentNode);
- nodes.forEach(n=>{n.nodeValue=n.nodeValue.replace(/[\s\u00a0]+/g,' ')});
+ nodes.forEach(n=>{n.nodeValue=n.nodeValue.replace(/[\\t\\f\\v ]+/g,' ').replace(/\\u00a0/g,' ')});
+ while(doc.body.firstChild?.nodeName==='BR')doc.body.firstChild.remove();
+ while(doc.body.lastChild?.nodeName==='BR')doc.body.lastChild.remove();
  return cleanHTML(doc.body.innerHTML).trim();
 }
 function cleanHTML(html){const doc=new DOMParser().parseFromString(String(html??''),'text/html');const allowed=new Set(['B','STRONG','I','EM','U','SPAN','BR','DIV','P','IMG']);function walk(node){[...node.childNodes].forEach(n=>{if(n.nodeType===1){if(!allowed.has(n.tagName)){n.replaceWith(...n.childNodes);return;}const isImage=n.tagName==='IMG';const keep=['font-family','font-size','color','text-shadow','text-align','font-weight','font-style','text-decoration','width','height','max-width','display','margin-left','margin-right','vertical-align'];[...n.style].forEach(k=>{if(!keep.includes(k))n.style.removeProperty(k)});[...n.attributes].forEach(a=>{if(a.name==='style')return;if(isImage&&a.name==='src'&&(a.value.startsWith('data:image/')||/^https:\/\//i.test(a.value)))return;if(isImage&&a.name==='alt')return;n.removeAttribute(a.name)});if(isImage){n.setAttribute('draggable','false');n.style.maxWidth='100%';n.style.height='auto'}else walk(n)}else if(n.nodeType!==3)n.remove()})}walk(doc.body);return doc.body.innerHTML}
