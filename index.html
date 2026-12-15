@@ -218,6 +218,9 @@ body.floral-revealed header,body.floral-revealed .book-stage{animation:bookRevea
  <div class="panel-actions"><button id="downloadBackup">Descargar copia de seguridad</button><label class="panel-actions" style="margin:0;align-items:center"> <input type="file" id="uploadBackup" accept="application/json" style="max-width:190px"> Importar copia</label></div>
 </section>
 <script>
+/* One-time cleanup requested: discard all locally saved book versions and reading position. */
+try{if(!localStorage.getItem('mydearpass-cleanup-2026-12-15')){localStorage.removeItem('mydearpass-book-v4');localStorage.removeItem('mydearpass-book-v3');localStorage.removeItem('mydearpass-reading-bookmark');localStorage.setItem('mydearpass-cleanup-2026-12-15','done')}}catch(e){}
+
 const defaults={welcome:{kicker:"UN DETALLE HECHO PARA TI",title:"Feliz cumpleaños Pass!",message:"Esta página fue hecha especialmente para ti <3, te deseo un muy bonito feliz cumpleaños desde la distancia y no olvides que te amo linda. Pass, Ich liebe dich"},eyebrow:"UN PEQUEÑO LIBRO PARA UN AMOR INMENSO",title:"Feliz cumpleaños, mi amor.",subtitle:"Hay personas que son poesía. Y después estás tú.",footer:"Escrito con amor. Solo para ti.",cover:{title:"Todo lo bonito\nme lleva a ti.",subtitle:"Un pequeño universo de poemas, recuerdos y palabras que guardo para ti.",author:"CON TODO MI CARIÑO  ♡",backTitle:"Para cuando termines de leer",backText:"Ojalá estas páginas te recuerden lo especial que eres y todo lo bonito que despiertas en mí."},pages:[
 {kicker:"I · PARA TI",title:"Mi lugar favorito",text:"No es un sitio en el mapa, ni una ciudad junto al mar. Mi lugar favorito es ese instante en que me abrazas y el mundo aprende a esperar.",signature:"♡"},
 {kicker:"II · LO QUE ADMIRO DE TI",title:"Tu manera de ser",text:"Me gustan tus detalles, tu forma de mirar el mundo y esa manera tan tuya de convertir un día cualquiera en un recuerdo bonito."},
