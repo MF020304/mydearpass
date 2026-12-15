@@ -26,9 +26,6 @@ function flowingHTML(html){
   });
  }
  flatten(doc.body);
- const walker=doc.createTreeWalker(doc.body,NodeFilter.SHOW_TEXT),nodes=[];
- while(walker.nextNode())nodes.push(walker.currentNode);
- nodes.forEach(n=>{n.nodeValue=n.nodeValue.replace(/[\t\f\v ]+/g,' ').replace(/\u00a0/g,' ')});
  while(doc.body.firstChild?.nodeName==='BR')doc.body.firstChild.remove();
  while(doc.body.lastChild?.nodeName==='BR')doc.body.lastChild.remove();
  return cleanHTML(doc.body.innerHTML).trim();
