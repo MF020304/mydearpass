@@ -198,7 +198,35 @@ el('pageText').addEventListener('input',()=>{selectedImage=null;syncRichEditor()
 el('imageWidth').oninput=e=>{if(selectedImage&&el('pageText').contains(selectedImage)){selectedImage.style.width=e.target.value+'%';selectedImage.style.maxWidth='100%';el('imageWidthValue').textContent=e.target.value+'%';syncRichEditor()}};
 el('removeImageButton').onclick=()=>{if(selectedImage&&el('pageText').contains(selectedImage)){selectedImage.remove();selectedImage=null;syncRichEditor();updateImageControls()}};
 el('toolbar').querySelectorAll('[data-cmd]').forEach(b=>b.onclick=()=>{restoreSelection();document.execCommand(b.dataset.cmd,false,null);syncEditedDom()});
-function applyStyle(style){restoreSelection();const s=window.getSelection();if(!s||!s.rangeCount||s.isCollapsed){el('status').textContent='Selecciona primero un fragmento de texto directamente en el libro.';return}const r=s.getRangeAt(0),span=document.createElement('span');Object.assign(span.style,style);try{r.surroundContents(span)}catch(e){span.appendChild(r.extractContents());r.insertNode(span)}syncEditedDom();selectionRange=s.getRangeAt(0).cloneRange()}
+function applyStyle(style){
+ restoreSelection();
+ const selection=window.getSelection();
+ if(!selection||!selection.rangeCount||selection.isCollapsed){
+  el('status').textContent='Selecciona primero el texto cuyo formato deseas cambiar.';
+  return;
+ }
+ const range=selection.getRangeAt(0);
+ const startNode=range.startContainer.nodeType===1?range.startContainer:range.startContainer.parentElement;
+ const editable=startNode?.closest?.('[contenteditable="true"]');
+ const pageIndex=editable?.dataset.page;
+ if(!editable||pageIndex===undefined){
+  el('status').textContent='Selecciona el texto dentro del editor o directamente en la página del libro.';
+  return;
+ }
+ const span=document.createElement('span');
+ Object.assign(span.style,style);
+ try{range.surroundContents(span)}
+ catch(e){span.appendChild(range.extractContents());range.insertNode(span)}
+ const page=data.pages[Number(pageIndex)];
+ if(page){
+  page[editable.dataset.field]=cleanHTML(editable.innerHTML);
+  persist();
+ }
+ selectionRange=null;
+ if(editable.id==='pageText')selectionRange=null;
+ renderBook();
+ el('status').textContent=style.fontSize?'Tamaño de letra aplicado.':'Formato aplicado.';
+}
 function setPageAlignment(value){const p=data.pages[selected];if(!p)return;p.textAlign=value;el('pageTextAlign').value=value;el('toolbarTextAlign').value=value;persist();renderBook();el('status').textContent='Alineación de la página actualizada.'}el('pageTextAlign').onchange=e=>setPageAlignment(e.target.value);el('toolbarTextAlign').onchange=e=>setPageAlignment(e.target.value);el('fontFamily').onchange=e=>applyStyle({fontFamily:e.target.value});el('fontSize').onchange=e=>applyStyle({fontSize:e.target.value+'px'});el('fontColor').onchange=e=>applyStyle({color:e.target.value});el('shadow').onchange=e=>applyStyle({textShadow:e.target.value});
 el('downloadBackup').onclick=()=>{saveSelected();saveCover();const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='mydearpass-libro.json';a.click();URL.revokeObjectURL(u)};
 el('uploadBackup').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const v=JSON.parse(await f.text());if(!Array.isArray(v.pages)||!v.pages.length)throw Error();data={...defaults,...v,cover:{...defaults.cover,...v.cover},welcome:{...defaults.welcome,...v.welcome}};selected=0;persist();renderHeader();renderBook();selectPage(0);el('status').textContent='Copia importada correctamente.'}catch(err){el('status').textContent='No se pudo importar el archivo.'}e.target.value=''};
