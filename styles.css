@@ -945,3 +945,14 @@ body.reading-mode .experience-tip{display:none!important}
   .paper.page-dragging,.paper.page-dragging .paper-content,
   body.page-dragging{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
 }
+
+
+/* Autoajuste moderado: solo reduce ligeramente la tipografía en páginas que realmente desbordan. */
+.paper .paper-content.fit-compact-1>p{font-size:15.5px!important;line-height:1.55!important}
+.paper .paper-content.fit-compact-1>h2{font-size:18.5px!important;line-height:1.2!important}
+.paper .paper-content.fit-compact-1>.kicker{margin-bottom:11px!important}
+.paper .paper-content.fit-compact-1>.signature{margin-top:14px!important}
+.paper .paper-content.fit-compact-2>p{font-size:15px!important;line-height:1.5!important}
+.paper .paper-content.fit-compact-2>h2{font-size:18px!important;line-height:1.18!important}
+.paper .paper-content.fit-compact-2>.kicker{margin-bottom:9px!important}
+.paper .paper-content.fit-compact-2>.signature{margin-top:12px!important}
