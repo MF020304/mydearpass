@@ -653,3 +653,18 @@ body{width:100%;min-width:0;min-height:100vh;min-height:100svh;margin:0!importan
 /* Tamaños tipográficos uniformes en todas las páginas del libro. */
 .paper .paper-content>p{font-size:16px!important;line-height:1.62!important}
 .paper .paper-content>h2{font-size:19px!important;line-height:1.22!important}
+
+/* Ocultar las barras de desplazamiento visibles dentro de las páginas, conservando el desplazamiento. */
+.paper-content,
+.paper,
+body.reader-fullscreen #book .open-book.single-page .paper.right{
+  scrollbar-width:none!important;
+  -ms-overflow-style:none!important;
+}
+.paper-content::-webkit-scrollbar,
+.paper::-webkit-scrollbar,
+body.reader-fullscreen #book .open-book.single-page .paper.right::-webkit-scrollbar{
+  display:none!important;
+  width:0!important;
+  height:0!important;
+}
