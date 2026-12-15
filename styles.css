@@ -649,3 +649,7 @@ body{width:100%;min-width:0;min-height:100vh;min-height:100svh;margin:0!importan
 .paper .paper-content p img{max-width:100%}
 @media(max-width:760px){.rich-text-editor{height:52vh;min-height:320px;max-height:68vh;font-size:14px;line-height:1.7}.rich-editor-actions input[type=range]{width:90px}}
 
+
+/* Tamaños tipográficos uniformes en todas las páginas del libro. */
+.paper .paper-content>p{font-size:16px!important;line-height:1.62!important}
+.paper .paper-content>h2{font-size:19px!important;line-height:1.22!important}
