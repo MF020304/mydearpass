@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#203f5c">
 <title>Un libro para ti ♡</title>
 
-  <link rel="stylesheet" href="styles.css?v=20261215-05">
+  <link rel="stylesheet" href="styles.css?v=20261215-06">
 </head>
 <body>
 
@@ -41,23 +41,22 @@
    <label class="field-label" for="pageText">Texto / poema</label><textarea id="pageText" placeholder="Escribe aquí tu poema o dedicatoria..."></textarea>
    <label class="field-label" for="pageSignature">Firma (opcional)</label><input type="text" id="pageSignature" placeholder="Con cariño...">
    <div class="panel-actions"><button class="primary" id="savePage">Guardar cambios</button><button id="moveUp">↑ Subir</button><button id="moveDown">↓ Bajar</button><button class="danger" id="deletePage">Eliminar esta página</button><button id="showPage">Ver en el libro</button></div>
-</div>
    <div class="cover-edit"><h4 class="panel-title">Portada y contraportada</h4><label class="field-label" for="coverTitleInput">Título de portada</label><input type="text" id="coverTitleInput"><label class="field-label" for="coverSubtitleInput">Subtítulo</label><input type="text" id="coverSubtitleInput"><label class="field-label" for="coverAuthorInput">Texto inferior / autor</label><input type="text" id="coverAuthorInput"><label class="field-label" for="backTitleInput">Contraportada · frase pequeña</label><input type="text" id="backTitleInput"><label class="field-label" for="backTextInput">Mensaje de contraportada</label><textarea id="backTextInput" placeholder="Escribe aquí el mensaje final..."></textarea><div class="panel-actions"><button id="saveCover">Guardar portada y contraportada</button><button id="closeBookPreview">Ver libro cerrado</button></div></div>
    <div class="status" id="status">Los cambios se guardan automáticamente en este navegador. Descarga una copia de seguridad para conservarlos.</div>
+   <div class="cover-edit general-text-edit">
+    <h4 class="panel-title">Encabezado y mensaje de la página</h4>
+    <p class="help">Edita los textos que aparecen encima y debajo del libro. Los cambios se reflejan en la vista previa.</p>
+    <label class="field-label" for="eyebrowInput">Frase pequeña superior</label><input type="text" id="eyebrowInput" placeholder="UN PEQUEÑO LIBRO PARA UN AMOR INMENSO">
+    <label class="field-label" for="mainTitleInput">Título principal</label><input type="text" id="mainTitleInput" placeholder="Feliz cumpleaños, mi amor.">
+    <label class="field-label" for="subtitleInput">Subtítulo</label><input type="text" id="subtitleInput" placeholder="Hay personas que son poesía. Y después estás tú.">
+    <label class="field-label" for="footerInput">Mensaje inferior</label><input type="text" id="footerInput" placeholder="Escrito con amor. Solo para ti.">
+    <div class="panel-actions"><button class="primary" id="saveHeaderSettings">Guardar encabezado y mensaje</button></div>
+   </div>
   </div>
- </div>
- <div class="cover-edit general-text-edit">
-  <h4 class="panel-title">Encabezado y mensaje de la página</h4>
-  <p class="help">Edita los textos que aparecen encima y debajo del libro. Los cambios se reflejan en la vista previa.</p>
-  <label class="field-label" for="eyebrowInput">Frase pequeña superior</label><input type="text" id="eyebrowInput" placeholder="UN PEQUEÑO LIBRO PARA UN AMOR INMENSO">
-  <label class="field-label" for="mainTitleInput">Título principal</label><input type="text" id="mainTitleInput" placeholder="Feliz cumpleaños, mi amor.">
-  <label class="field-label" for="subtitleInput">Subtítulo</label><input type="text" id="subtitleInput" placeholder="Hay personas que son poesía. Y después estás tú.">
-  <label class="field-label" for="footerInput">Mensaje inferior</label><input type="text" id="footerInput" placeholder="Escrito con amor. Solo para ti.">
-  <div class="panel-actions"><button class="primary" id="saveHeaderSettings">Guardar encabezado y mensaje</button></div>
  </div>
  <div class="panel-actions"><button id="downloadBackup">Descargar copia de seguridad</button><label class="panel-actions" style="margin:0;align-items:center"> <input type="file" id="uploadBackup" accept="application/json" style="max-width:190px"> Importar copia</label></div>
 </section>
 
-  <script src="app.js?v=20261215-05" defer></script>
+  <script src="app.js?v=20261215-06" defer></script>
 </body></html>
 <!-- Republish restored main version: 2026-12-15 -->
