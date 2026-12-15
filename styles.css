@@ -998,3 +998,14 @@ body.reading-mode .experience-tip{display:none!important}
     font-weight:600!important;
   }
 }
+
+
+/* Tinta uniforme del libro: mismo azul profundo en todas las páginas y dispositivos. */
+.paper .paper-content .kicker,
+.paper .paper-content h2,
+.paper .paper-content>p,
+.paper .paper-content>p *,
+.paper .paper-content .signature{
+  color:#34495b!important;
+  -webkit-text-fill-color:#34495b!important;
+}
