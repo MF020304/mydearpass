@@ -977,3 +977,24 @@ body.reading-mode .experience-tip{display:none!important}
   overflow-wrap:normal!important;
   hyphens:none!important;
 }
+
+/* Mayor contraste tipográfico en móviles: tinta más oscura sobre el papel crema. */
+@media(max-width:760px){
+  .paper .paper-content>p{
+    color:#34495b!important;
+    font-weight:600!important;
+    -webkit-text-fill-color:#34495b;
+  }
+  .paper .paper-content>h2{
+    color:#2f4659!important;
+    font-weight:600!important;
+  }
+  .paper .paper-content>.kicker{
+    color:#657985!important;
+    font-weight:600!important;
+  }
+  .paper .paper-content>.signature{
+    color:#4b6274!important;
+    font-weight:600!important;
+  }
+}
