@@ -266,7 +266,7 @@ body.reading-mode #readerModeToggle{display:none!important}
 </style></head>
 <body>
 
-<button type="button" class="edit-toggle" id="toggleEditor" onclick="toggleEdit(!editing)">✎ Editar libro</button>
+<button type="button" class="edit-toggle" id="toggleEditor" onclick="toggleEdit(!editing)">YA ES MI CUMPLE!!</button>
 <header><div class="eyebrow" id="eyebrow"></div><h1 id="mainTitle"></h1><p class="subtitle" id="subtitle"></p></header>
 <main class="book-stage">
 <section class="inline-editor-dock hidden" id="inlineEditorDock" aria-label="Herramientas de edición">
@@ -395,7 +395,7 @@ function toggleEdit(on){
     try{syncEditedDom();saveCover()}catch(err){console.warn('No se pudieron sincronizar todos los campos:',err)}
     document.body.classList.remove('book-editing','editor-workspace');
     editor.classList.add('hidden');
-    button.textContent='✎ Editar libro';
+    button.textContent='YA ES MI CUMPLE!!';
     try{renderBook();renderHeader()}catch(err){console.warn('No se pudo actualizar la vista final:',err)}
   }
 }
