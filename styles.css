@@ -958,21 +958,37 @@ body.reading-mode .experience-tip{display:none!important}
 .paper .paper-content.fit-compact-2>.signature{margin-top:12px!important}
 
 
-/* Justificación natural tipo procesador de texto: conservar palabras completas y espaciar entre palabras. */
+/* Justificación editorial: líneas equilibradas, palabras completas y espacios naturales. */
 .paper .paper-content>p[style*="text-align:justify"],
 .paper .paper-content>p[style*="text-align: justify"]{
   text-align:justify!important;
-  text-align-last:start!important;
+  text-align-last:left!important;
   text-justify:inter-word!important;
-  overflow-wrap:break-word!important;
+  white-space:normal!important;
+  overflow-wrap:normal!important;
   word-break:normal!important;
-  hyphens:none!important;
+  hyphens:manual!important;
   letter-spacing:normal!important;
   word-spacing:normal!important;
-  white-space:pre-wrap!important;
+  text-wrap:pretty;
 }
 .paper .paper-content>p[style*="text-align:justify"] *,
 .paper .paper-content>p[style*="text-align: justify"] *{
   word-break:normal!important;
-  hyphens:none!important;
+  overflow-wrap:normal!important;
+  hyphens:manual!important;
+}
+/* En móvil, evitar que la regla general de ajuste parta palabras prematuramente. */
+@media(max-width:760px){
+  .open-book.single-page .paper.right .paper-content>p[style*="text-align:justify"],
+  .open-book.single-page .paper.right .paper-content>p[style*="text-align: justify"],
+  body.reader-fullscreen #book .open-book.single-page .paper.right .paper-content>p[style*="text-align:justify"],
+  body.reader-fullscreen #book .open-book.single-page .paper.right .paper-content>p[style*="text-align: justify"]{
+    text-align:justify!important;
+    text-align-last:left!important;
+    white-space:normal!important;
+    overflow-wrap:normal!important;
+    word-break:normal!important;
+    hyphens:manual!important;
+  }
 }
