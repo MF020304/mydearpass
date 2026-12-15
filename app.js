@@ -78,12 +78,22 @@ function fitPageContent(content){
  if(!page)return;
  const levels=['','fit-compact-1','fit-compact-2','fit-compact-3','fit-compact-4','fit-compact-5'];
  content.classList.remove(...levels.slice(1));
+ const mobile=window.matchMedia('(max-width:760px)').matches;
+ const textLength=(content.innerText||content.textContent||'').trim().length;
+ const longText=textLength>(mobile?700:420);
+ page.classList.toggle('dense-page',longText);
  for(let level=0;level<levels.length;level++){
   content.classList.remove(...levels.slice(1));
   if(level)content.classList.add(levels[level]);
   const room=content.clientHeight;
   const needed=content.scrollHeight;
-  if(!room||needed<=room+6)break;
+  const overflowing=!!room&&needed>room+6;
+  if(overflowing&&!page.classList.contains('dense-page')){
+   page.classList.add('dense-page');
+   continue;
+  }
+  if(!overflowing)break;
+  if(level===levels.length-1)page.classList.add('dense-page');
  }
 }
 function fitVisiblePages(){
