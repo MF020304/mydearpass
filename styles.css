@@ -639,3 +639,36 @@ body.reading-mode #readerModeToggle{position:fixed!important;top:14px!important;
  .book.closing.simple-closing.closing-to-back .open-book,
  .book.closing.simple-closing.closing-to-back .simple-closing-cover{animation-duration:1650ms!important}
 }
+
+
+/* Keep the reading-mode exit control above the mobile fullscreen book layer. */
+body.reading-mode .reader-tools{
+  position:fixed!important;
+  top:10px!important;
+  right:10px!important;
+  z-index:1000!important;
+  display:flex!important;
+  margin:0!important;
+  width:auto!important;
+  pointer-events:none!important;
+}
+body.reading-mode .reader-tools #readerModeToggle{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:42px!important;
+  padding:10px 14px!important;
+  position:relative!important;
+  top:auto!important;
+  right:auto!important;
+  z-index:1001!important;
+  pointer-events:auto!important;
+  opacity:1!important;
+  visibility:visible!important;
+  background:#173650!important;
+  color:#fff!important;
+  border:1px solid #d7e5ef!important;
+  box-shadow:0 4px 18px #061a2b88!important;
+}
+body.reading-mode .reader-tools #openPageNavigator,
+body.reading-mode .reader-tools #resumeBookmark{display:none!important}
