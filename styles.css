@@ -735,3 +735,100 @@ body.reader-fullscreen #book .open-book.single-page .paper.right .paper-content{
     padding:8px 3px 28px!important;
   }
 }
+
+
+/* Ajuste de composición móvil: más superficie útil y desplazamiento de la hoja completa. */
+@media(max-width:760px){
+  .open-book.single-page .paper.right{
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain;
+    padding:clamp(20px,5vh,42px) clamp(14px,4.5vw,22px) 48px!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+  }
+  .open-book.single-page .paper.right .paper-content{
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    min-height:100%!important;
+    height:auto!important;
+    max-height:none!important;
+    margin:0 auto!important;
+    padding:0 0 22px!important;
+    overflow:visible!important;
+    justify-content:flex-start!important;
+    align-items:center!important;
+  }
+  .open-book.single-page .paper.right .paper-content>*{
+    flex:0 0 auto!important;
+  }
+  .open-book.single-page .paper.right .paper-content>.kicker{
+    margin:0 0 12px!important;
+  }
+  .open-book.single-page .paper.right .paper-content>h2{
+    margin:0 0 12px!important;
+  }
+  .open-book.single-page .paper.right .paper-content>p{
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+    line-height:1.62!important;
+    overflow-wrap:anywhere!important;
+  }
+  .open-book.single-page .paper.right .paper-content img{
+    display:block!important;
+    width:auto!important;
+    max-width:min(82%,340px)!important;
+    max-height:34vh!important;
+    height:auto!important;
+    object-fit:contain!important;
+    margin:14px auto!important;
+  }
+  .open-book.single-page .paper.right .paper-content>.signature{
+    margin-top:14px!important;
+  }
+  .open-book.single-page .paper.right .paper-number{
+    z-index:5;
+  }
+}
+
+/* El modo de pantalla completa usa exactamente el mismo flujo de página completa. */
+@media(max-width:760px){
+  body.reader-fullscreen #book .open-book.single-page .paper.right{
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    padding:clamp(48px,8vh,62px) clamp(15px,4.5vw,23px) 54px!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+  }
+  body.reader-fullscreen #book .open-book.single-page .paper.right .paper-content{
+    width:100%!important;
+    max-width:none!important;
+    min-height:100%!important;
+    height:auto!important;
+    max-height:none!important;
+    margin:0 auto!important;
+    padding:0 0 26px!important;
+    overflow:visible!important;
+    justify-content:flex-start!important;
+    align-items:center!important;
+  }
+  body.reader-fullscreen #book .open-book.single-page .paper.right .paper-content>*{
+    flex:0 0 auto!important;
+  }
+  body.reader-fullscreen #book .open-book.single-page .paper.right .paper-content>p{
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+    line-height:1.62!important;
+  }
+  body.reader-fullscreen #book .open-book.single-page .paper.right .paper-content img{
+    width:auto!important;
+    max-width:min(82%,340px)!important;
+    max-height:34vh!important;
+    height:auto!important;
+    object-fit:contain!important;
+    margin:14px auto!important;
+  }
+}
