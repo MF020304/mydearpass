@@ -579,17 +579,12 @@ body{width:100%;min-width:0;min-height:100vh;min-height:100svh;margin:0!importan
  .book.closing.simple-closing{animation-duration:.01ms!important}
 }
 
-.reading-ribbon{position:absolute;z-index:8;top:-1px;right:clamp(18px,3vw,38px);width:34px;height:82px;padding-top:13px;text-align:center;color:#f2e8d5;background:linear-gradient(180deg,#527b9d,#244b6c);box-shadow:0 3px 8px #142f4940;border-radius:0 0 3px 3px;font:13px Georgia,serif;pointer-events:none}
-.reading-ribbon:after{content:"";position:absolute;bottom:-1px;left:0;width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-bottom:12px solid #f7f1e7}
-.reading-ribbon span{display:block;margin-top:8px;writing-mode:vertical-rl;font:7px 'DM Sans',sans-serif;letter-spacing:.1em}
-.reading-ribbon{transform-origin:top center;animation:ribbonSway 3.8s ease-in-out infinite}@keyframes ribbonSway{0%,100%{transform:rotate(0deg)}50%{transform:rotate(1.8deg)}}
 .reader-tools{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap}.reader-tool:disabled{opacity:.42;cursor:not-allowed}
 @media(hover:hover) and (pointer:fine){.paper{transition:box-shadow .28s ease,filter .28s ease,transform .28s ease}.paper:hover{filter:brightness(1.012);box-shadow:0 13px 30px #071b2b24,inset 0 0 0 1px #d9cebf}.reader-tool,.edit-toggle,.closed-cover{transition:transform .24s ease,box-shadow .24s ease,background-color .24s ease}.reader-tool:hover,.edit-toggle:hover{transform:translateY(-2px);box-shadow:0 7px 17px #061a2b25}.closed-cover:hover{transform:translateY(-3px) rotateY(-1deg);box-shadow:12px 17px 32px #061a2b55}.tap-area span{transition:opacity .2s ease,transform .2s ease}.tap-area:hover span{opacity:1;transform:scale(1.12)}}
 .floral-finale{position:absolute;inset:-3%;z-index:30;overflow:hidden;pointer-events:none;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#7895ad44 0%,#173b576e 60%,#102b4388 100%);animation:finaleGlow 1.65s ease both}
 .finale-petal{position:absolute;left:calc(5% + (var(--i) * 7.4%));top:-12%;font:clamp(20px,3vw,39px) Georgia,serif;color:#c4d9ef;text-shadow:0 2px 12px #dbeaff88;opacity:0;animation:petalReveal 1.55s cubic-bezier(.2,.7,.25,1) both;animation-delay:calc(var(--i)*.035s);transform:rotate(calc(var(--i)*31deg))}
 @keyframes petalReveal{0%{opacity:0;transform:translate3d(0,-30px,0) rotate(0deg) scale(.65)}22%{opacity:.92}75%{opacity:.8}100%{opacity:0;transform:translate3d(calc((var(--i) - 6)*5px),115%,0) rotate(210deg) scale(1.12)}}
 @keyframes finaleGlow{0%{opacity:0}25%{opacity:1}82%{opacity:1}100%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.reading-ribbon,.paper,.reader-tool,.edit-toggle,.closed-cover,.finale-petal,.floral-finale{animation:none!important;transition:none!important}}
 
 /* En escritorio, la cubierta nace sobre una sola mitad del libro y termina como tapa vertical completa. */
 @media(min-width:761px){
