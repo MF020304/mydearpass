@@ -13,9 +13,28 @@ function updateBookmarkControl(){const b=el('resumeBookmark');if(!b)return;b.dis
 function saveReadingBookmark(){savedBookmark=Math.max(0,Math.min(spread,data.pages.length-1));try{localStorage.setItem('mydearpass-reading-bookmark',JSON.stringify(savedBookmark))}catch(e){}updateBookmarkControl()}
 const el=id=>document.getElementById(id);
 function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function flowingHTML(html){
+ const doc=new DOMParser().parseFromString(cleanHTML(html),'text/html');
+ function flatten(parent){
+  [...parent.childNodes].forEach(node=>{
+   if(node.nodeType!==1)return;
+   if(node.tagName==='BR'){node.replaceWith(doc.createTextNode(' '));return}
+   flatten(node);
+   if(node.tagName==='DIV'||node.tagName==='P'){
+    node.before(doc.createTextNode(' '));node.after(doc.createTextNode(' '));
+    node.replaceWith(...node.childNodes);
+   }
+  });
+ }
+ flatten(doc.body);
+ const walker=doc.createTreeWalker(doc.body,NodeFilter.SHOW_TEXT),nodes=[];
+ while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(n=>{n.nodeValue=n.nodeValue.replace(/[\s\u00a0]+/g,' ')});
+ return cleanHTML(doc.body.innerHTML).trim();
+}
 function cleanHTML(html){const doc=new DOMParser().parseFromString(String(html??''),'text/html');const allowed=new Set(['B','STRONG','I','EM','U','SPAN','BR','DIV','P','IMG']);function walk(node){[...node.childNodes].forEach(n=>{if(n.nodeType===1){if(!allowed.has(n.tagName)){n.replaceWith(...n.childNodes);return;}const isImage=n.tagName==='IMG';const keep=['font-family','font-size','color','text-shadow','text-align','font-weight','font-style','text-decoration','width','height','max-width','display','margin-left','margin-right','vertical-align'];[...n.style].forEach(k=>{if(!keep.includes(k))n.style.removeProperty(k)});[...n.attributes].forEach(a=>{if(a.name==='style')return;if(isImage&&a.name==='src'&&(a.value.startsWith('data:image/')||/^https:\/\//i.test(a.value)))return;if(isImage&&a.name==='alt')return;n.removeAttribute(a.name)});if(isImage){n.setAttribute('draggable','false');n.style.maxWidth='100%';n.style.height='auto'}else walk(n)}else if(n.nodeType!==3)n.remove()})}walk(doc.body);return doc.body.innerHTML}
 function persist(){localStorage.setItem('mydearpass-book-v4',JSON.stringify(data))}
-function pageHtml(p,i){if(!p)return '<div class="paper-content"></div>';const editable=editing?'contenteditable="true" spellcheck="true"':'';const field=(name,tag,cls,txt)=>'<'+tag+' class="'+cls+'" '+editable+' data-page="'+i+'" data-field="'+name+'">'+cleanHTML(txt||'')+'</'+tag+'>';if(p.type==='spotify'){const raw=String(p.spotifyUrl||'').trim();const match=raw.match(/open\.spotify\.com\/(playlist|album|track|artist|episode)\/([A-Za-z0-9]+)/);const embed=match?'https://open.spotify.com/embed/'+match[1]+'/'+match[2]+'?utm_source=generator':'';const external=match?'https://open.spotify.com/'+match[1]+'/'+match[2]:'';return '<div class="spotify-full-page">'+(embed?'<iframe class="spotify-frame" src="'+embed+'" title="Playlist de Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>':'<div class="spotify-empty">Añade el enlace de tu playlist desde el editor.</div>')+'</div><div class="paper-number">'+String(i+1).padStart(2,'0')+'</div>'}return '<div class="paper-content">'+field('kicker','div','kicker',p.kicker)+field('title','h2','',p.title)+'<p '+editable+' data-page="'+i+'" data-field="text" style="width:100%;text-align:'+(p.textAlign||'center')+'">'+cleanHTML(p.text||'')+'</p>'+(p.signature!==undefined?field('signature','div','signature',p.signature):'')+'</div><div class="paper-number">'+String(i+1).padStart(2,'0')+'</div>'}
+function pageHtml(p,i){if(!p)return '<div class="paper-content"></div>';const editable=editing?'contenteditable="true" spellcheck="true"':'';const field=(name,tag,cls,txt)=>'<'+tag+' class="'+cls+'" '+editable+' data-page="'+i+'" data-field="'+name+'">'+cleanHTML(txt||'')+'</'+tag+'>';if(p.type==='spotify'){const raw=String(p.spotifyUrl||'').trim();const match=raw.match(/open\.spotify\.com\/(playlist|album|track|artist|episode)\/([A-Za-z0-9]+)/);const embed=match?'https://open.spotify.com/embed/'+match[1]+'/'+match[2]+'?utm_source=generator':'';const external=match?'https://open.spotify.com/'+match[1]+'/'+match[2]:'';return '<div class="spotify-full-page">'+(embed?'<iframe class="spotify-frame" src="'+embed+'" title="Playlist de Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>':'<div class="spotify-empty">Añade el enlace de tu playlist desde el editor.</div>')+'</div><div class="paper-number">'+String(i+1).padStart(2,'0')+'</div>'}return '<div class="paper-content">'+field('kicker','div','kicker',p.kicker)+field('title','h2','',p.title)+'<p '+editable+' data-page="'+i+'" data-field="text" style="width:100%;text-align:'+(p.textAlign||'center')+'">'+(p.textAlign==='justify'?flowingHTML(p.text||''):cleanHTML(p.text||''))+'</p>'+(p.signature!==undefined?field('signature','div','signature',p.signature):'')+'</div><div class="paper-number">'+String(i+1).padStart(2,'0')+'</div>'}
 function editorHTML(value){const raw=String(value??'');if(/<(?:div|p|span|b|strong|i|em|u|br|img)\b/i.test(raw))return cleanHTML(raw);const box=document.createElement('div');box.textContent=raw;return box.innerHTML.replace(/\r?\n/g,'<br>')}
 let selectedImage=null;
 function syncRichEditor(){const editor=el('pageText');const p=data.pages[Number(editor.dataset.page)];if(p){p.text=cleanHTML(editor.innerHTML);persist()}}
