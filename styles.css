@@ -1045,3 +1045,13 @@ body.reading-mode .experience-tip{display:none!important}
     padding:0 1px 18px!important;
   }
 }
+
+
+/* En móviles, toda la tipografía de las páginas usa una única tinta, incluso el texto pegado con formato externo. */
+@media(max-width:760px){
+  #book .paper .paper-content,
+  #book .paper .paper-content *:not(img){
+    color:#34495b!important;
+    -webkit-text-fill-color:#34495b!important;
+  }
+}
