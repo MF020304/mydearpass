@@ -167,8 +167,6 @@ body.floral-revealed header,body.floral-revealed .book-stage{animation:bookRevea
 @keyframes bookReveal{0%{opacity:0;transform:translateY(16px) scale(.985);filter:blur(5px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
 @media(prefers-reduced-motion:reduce){.flower-flight,.floral-glow{animation-duration:.01ms!important}.floral-intro{transition:none!important}}
 
-/* ===== Consolidated style section ===== */
-
 /* Cubiertas también disponibles en el índice */
 .navigator-cover{background:linear-gradient(145deg,#e9e5dc,#fffdf8 55%,#e4e0d7);border-color:#b8aa92}.navigator-cover strong{color:#24435d}.navigator-cover .navigator-page-no{letter-spacing:.08em}
 /* Cierre con giro del bloque de páginas y aparición de la tapa rígida */
@@ -181,8 +179,6 @@ body.floral-revealed header,body.floral-revealed .book-stage{animation:bookRevea
 @keyframes physicalCoverDetail{0%,72%{opacity:0}100%{opacity:1}}
 @keyframes physicalBookClose{0%{transform:translateY(0) scale(1)}55%{transform:translateY(4px) scale(.99)}100%{transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.book.closing,.book.closing .open-book,.book.closing:after,.book.closing:before{animation-duration:.01ms!important}}
-
-/* ===== Consolidated style section ===== */
 
 /* Desktop: give 3D page turns and cover rotation room to render */
 @media (min-width:761px){
@@ -250,8 +246,6 @@ body.floral-revealed header,body.floral-revealed .book-stage{animation:bookRevea
   100%{transform:translateY(0) scale(1)}
 }
 
-/* ===== Consolidated style section ===== */
-
 /* A page turn should finish before the page content is replaced. */
 @media (min-width:761px){
  .book.turning-next .flip-sheet,
@@ -299,8 +293,6 @@ body.floral-revealed header,body.floral-revealed .book-stage{animation:bookRevea
 @media(prefers-reduced-motion:reduce){
  .book.turning-next .flip-sheet,.book.turning-prev .flip-sheet{animation-duration:.01ms!important}
 }
-
-/* ===== Consolidated style section ===== */
 
 /* Cierre físico: las hojas se asientan y la tapa gira desde el lomo. */
 .book.closing{
@@ -388,8 +380,6 @@ body.floral-revealed header,body.floral-revealed .book-stage{animation:bookRevea
  .book.closing,.book.closing .open-book,.book.closing::after,.book.closing::before{animation-duration:.01ms!important}
 }
 
-/* ===== Consolidated style section ===== */
-
 /* Cierre realista: una sola hoja gira; la página opuesta permanece inmóvil. */
 .book.closing{animation:none!important;transform:none!important;overflow:visible!important}
 .book.closing .open-book{animation:none!important;transform:none!important;filter:none!important}
@@ -445,16 +435,12 @@ body.floral-revealed header,body.floral-revealed .book-stage{animation:bookRevea
  .book.closing .paper,.book.closing::after{animation-duration:.01ms!important}
 }
 
-/* ===== Consolidated style section ===== */
-
 .navigator-grid{grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:12px}
 .navigator-card{min-height:112px!important;padding:16px 10px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;text-align:center!important}
 .navigator-page-no{font:400 27px/1 'Playfair Display',serif!important;letter-spacing:.04em;color:#29465d!important}
 .navigator-section{font:10px 'DM Sans',sans-serif!important;letter-spacing:.16em;text-transform:uppercase;color:#81909a!important;line-height:1.4}
 .navigator-cover{background:linear-gradient(145deg,#e9e5dc,#fffdf8 55%,#e4e0d7)!important}
 @media(max-width:600px){.navigator-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.navigator-card{min-height:100px!important}}
-
-/* ===== Consolidated style section ===== */
 
 /* Apertura: la cubierta gira desde el lomo; las páginas quedan estables debajo. */
 .book.opening-from-front,.book.opening-from-back{perspective:1800px;transform-style:preserve-3d}\n.book.opening-from-front,.book.opening-from-back{animation:none!important;transform:none!important}
@@ -475,8 +461,6 @@ body.floral-revealed header,body.floral-revealed .book-stage{animation:bookRevea
 @media(max-width:760px){.opening-cover-leaf{top:0;bottom:0;left:0!important;right:0!important;width:100%!important;border-radius:5px;padding:clamp(25px,8vw,42px)}.opening-cover-leaf.front-leaf{transform-origin:left center}.opening-cover-leaf.back-leaf{transform-origin:right center}}
 @media(prefers-reduced-motion:reduce){.opening-cover-leaf{animation-duration:.01ms!important}}
 
-/* ===== Consolidated style section ===== */
-
 /* La tapa rígida vuelve desde su posición abierta y se posa sobre el bloque de páginas. */
 .book.closing::after{content:none!important}
 .closing-cover-leaf{position:absolute;top:10px;bottom:10px;width:calc(50% - 12px);z-index:19;display:flex;align-items:center;justify-content:center;overflow:hidden;transform-style:preserve-3d;backface-visibility:visible;pointer-events:none;color:#f7f0e5;text-align:center;padding:clamp(22px,4vw,54px);background:linear-gradient(100deg,#102b43 0%,#173b57 9%,#244a67 24%,#1d405d 72%,#173650 100%);box-shadow:inset 5px 0 9px #dce5e833,inset -7px 0 12px #071c2d77,0 9px 22px #071a2b55}
@@ -495,8 +479,6 @@ body.floral-revealed header,body.floral-revealed .book-stage{animation:bookRevea
 @media(max-width:760px){.closing-cover-leaf{top:0;bottom:0;left:0!important;right:0!important;width:100%!important;border-radius:5px;padding:clamp(25px,8vw,42px)}.closing-cover-leaf.front-leaf{transform-origin:left center}.closing-cover-leaf.back-leaf{transform-origin:right center}}
 @media(prefers-reduced-motion:reduce){.closing-cover-leaf{animation-duration:.01ms!important}}
 
-/* ===== Consolidated style section ===== */
-
 /* Mantiene el fondo azul también en el lienzo HTML y durante el rebote del viewport móvil. */
 html{min-height:100%;width:100%;background-color:#142f49!important;overflow-x:hidden}
 body{width:100%;min-width:0;min-height:100vh;min-height:100svh;margin:0!important;background-color:#142f49!important;background-image:radial-gradient(ellipse at 48% 40%,#49677f 0,#294a66 48%,#142f49 100%)!important;background-attachment:fixed!important;overflow-x:hidden!important}
@@ -505,8 +487,6 @@ body{width:100%;min-width:0;min-height:100vh;min-height:100svh;margin:0!importan
  body{min-height:100svh;background-size:cover!important;background-position:center center!important}
  .welcome-screen{inset:0!important;width:100vw!important;min-height:100svh!important;border-radius:0!important}
 }
-
-/* ===== Consolidated style section ===== */
 
 /* Unifica el cierre: la cubierta gira y el libro reduce su tamaño sin saltos. */
 .book.closing{position:relative!important;left:50%!important;right:auto!important;width:100%!important;margin-left:0!important;transform:translateX(-50%)!important;transform-origin:center center!important;animation:closingBookFootprint 1.78s cubic-bezier(.4,.05,.2,1) both!important;overflow:visible!important;perspective:1800px!important}
@@ -529,8 +509,6 @@ body{width:100%;min-width:0;min-height:100vh;min-height:100svh;margin:0!importan
 @keyframes closingMobileFrontV6{0%{transform:perspective(1400px) rotateY(-9deg) translateZ(2px);opacity:.82}45%{transform:perspective(1400px) rotateY(-5deg) translateZ(6px);opacity:1}100%{transform:perspective(1400px) rotateY(0deg) translateZ(3px);opacity:1}}
 @keyframes closingMobileBackV6{0%{transform:perspective(1400px) rotateY(9deg) translateZ(2px);opacity:.82}45%{transform:perspective(1400px) rotateY(5deg) translateZ(6px);opacity:1}100%{transform:perspective(1400px) rotateY(0deg) translateZ(3px);opacity:1}}
 @media(prefers-reduced-motion:reduce){.book.closing,.closing-cover-leaf{animation-duration:.01ms!important}}
-
-/* ===== Consolidated style section ===== */
 
 /* Cierre sencillo y limpio: las páginas desaparecen suavemente y la cubierta aparece sin giros 3D. */
 .book.closing.simple-closing{left:auto!important;right:auto!important;transform:none!important;animation:simpleBookShrink 850ms ease-in-out both!important;overflow:visible!important}
@@ -558,8 +536,6 @@ body{width:100%;min-width:0;min-height:100vh;min-height:100svh;margin:0!importan
  @keyframes simpleBookShrinkMobile{0%,65%{width:100%;transform:scale(1)}100%{width:88vw;transform:scale(1)}}
 }
 @media(prefers-reduced-motion:reduce){.book.closing.simple-closing,.book.closing.simple-closing .open-book,.book.closing.simple-closing .simple-closing-cover,.book.closing.simple-closing .closing-cover-copy{animation-duration:.01ms!important}}
-
-/* ===== Consolidated style section ===== */
 
 /* Movimiento unificado: giros suaves, profundidad discreta y cierre centrado. */
 .book-stage{perspective:1900px}
@@ -603,8 +579,6 @@ body{width:100%;min-width:0;min-height:100vh;min-height:100svh;margin:0!importan
  .book.closing.simple-closing{animation-duration:.01ms!important}
 }
 
-/* ===== Consolidated style section ===== */
-
 .reading-ribbon{position:absolute;z-index:8;top:-1px;right:clamp(18px,3vw,38px);width:34px;height:82px;padding-top:13px;text-align:center;color:#f2e8d5;background:linear-gradient(180deg,#527b9d,#244b6c);box-shadow:0 3px 8px #142f4940;border-radius:0 0 3px 3px;font:13px Georgia,serif;pointer-events:none}
 .reading-ribbon:after{content:"";position:absolute;bottom:-1px;left:0;width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-bottom:12px solid #f7f1e7}
 .reading-ribbon span{display:block;margin-top:8px;writing-mode:vertical-rl;font:7px 'DM Sans',sans-serif;letter-spacing:.1em}
@@ -623,8 +597,6 @@ body.reading-mode #readerModeToggle{position:fixed!important;top:14px!important;
 @keyframes finaleGlow{0%{opacity:0}25%{opacity:1}82%{opacity:1}100%{opacity:0}}
 @media(max-width:760px){body.reading-mode .book-stage{position:fixed!important;inset:0!important;width:100vw!important;height:100svh!important;margin:0!important;display:grid!important;place-items:center!important;padding:0!important;background:#142f49!important;z-index:200!important}body.reading-mode .book{width:100vw!important;height:100svh!important;max-height:none!important;min-height:0!important}body.reading-mode .book.closed{width:min(86vw,480px)!important;height:min(88svh,720px)!important}body.reading-mode #readerModeToggle{top:9px!important;right:9px!important;font-size:11px!important}}
 @media(prefers-reduced-motion:reduce){.reading-ribbon,.paper,.reader-tool,.edit-toggle,.closed-cover,.finale-petal,.floral-finale{animation:none!important;transition:none!important}}
-
-/* ===== Consolidated style section ===== */
 
 /* En escritorio, la cubierta nace sobre una sola mitad del libro y termina como tapa vertical completa. */
 @media(min-width:761px){
