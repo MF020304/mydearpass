@@ -632,3 +632,9 @@ body{width:100%;min-width:0;min-height:100vh;min-height:100svh;margin:0!importan
  .book.closing.simple-closing.closing-to-back .open-book,
  .book.closing.simple-closing.closing-to-back .simple-closing-cover{animation-duration:1650ms!important}
 }
+
+/* Editor para los textos exteriores: encabezado superior y mensaje inferior. */
+.general-text-edit{background:#f0eee8;border:1px solid #d5d9d7;border-radius:12px;padding:15px;margin-top:16px}
+.general-text-edit .help{margin:0 0 8px;color:#718596;font:11px/1.5 'DM Sans',sans-serif}
+.general-text-edit input[type=text]{display:block;width:100%;box-sizing:border-box;border:1px solid #cbd3d4;border-radius:7px;padding:9px 10px;background:#fffdf8;color:#40586a;font:13px 'DM Sans',sans-serif}
+.general-text-edit input:focus{outline:2px solid #a9bfcb}
