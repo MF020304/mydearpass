@@ -267,6 +267,7 @@ body.reading-mode #readerModeToggle{display:none!important}
 <body>
 
 <button type="button" class="edit-toggle" id="toggleEditor" onclick="toggleEdit(!editing)">✎ Editar libro</button>
+<div id="presentationShell" aria-label="Presentación del libro">
 <header><div class="eyebrow" id="eyebrow"></div><h1 id="mainTitle"></h1><p class="subtitle" id="subtitle"></p></header>
 <main class="book-stage">
 <section class="inline-editor-dock hidden" id="inlineEditorDock" aria-label="Herramientas de edición">
@@ -304,6 +305,7 @@ body.reading-mode #readerModeToggle{display:none!important}
 </div>
 </main>
 <button type="button" id="exitReadingMode" aria-label="Salir del modo lectura">✕ Salir de lectura</button><div class="reader-tools"><button type="button" id="openPageNavigator" class="reader-tool">▦ Ir a una página</button><button type="button" id="resumeBookmark" class="reader-tool" disabled>↪ Retomar lectura</button><button type="button" id="readerModeToggle" class="reader-tool">◫ Modo lectura</button></div><div class="book-nav" id="progress">Portada</div><div class="page-navigator hidden" id="pageNavigator" aria-hidden="true"><div class="navigator-panel"><div class="navigator-head"><div><span class="navigator-kicker">ÍNDICE VISUAL</span><h3>Explorar el libro</h3><p>Elige una página para verla en el libro.</p></div><button type="button" id="closePageNavigator" class="navigator-close">×</button></div><div class="navigator-grid" id="navigatorGrid"></div></div></div><p class="hint" id="hint">Haz clic en la portada para abrir el libro.</p><div class="footer" id="footer"></div>
+</div>
 <section class="editor hidden" id="editor">
  <div class="editor-head"><div><h3>Tu mesa de edición ♡</h3><p class="help">Organiza las páginas en la columna izquierda. Selecciona una para ver su contenido y editarlo aquí; también puedes editar directamente sobre el libro.</p></div><button class="primary" id="finishEditing">Terminar edición</button></div>
  <div class="editor-layout">
@@ -1555,6 +1557,72 @@ body:not(.editor-workspace):not(.reader-fullscreen) #exitReadingMode{position:fi
  body:not(.editor-workspace):not(.reader-fullscreen)>main.book-stage{width:96vw!important;margin:0 auto!important}
  body:not(.editor-workspace):not(.reader-fullscreen)>.reader-tools{gap:7px!important;margin:12px auto 4px!important}
  body:not(.editor-workspace):not(.reader-fullscreen)>#footer{width:94vw!important;margin:19px auto 26px!important;font-size:15px!important}
+}
+</style>
+<style id="presentation-shell-structural-fix-v6">
+/* Un solo contenedor gobierna el encabezado, el libro y la dedicatoria.
+   Evita que estilos globales o el orden de los controles oculten esos bloques. */
+body:not(.editor-workspace):not(.reader-fullscreen){
+ display:block!important;width:100%!important;min-height:100vh!important;
+ margin:0!important;padding:0 0 30px!important;overflow-x:hidden!important;overflow-y:auto!important
+}
+body:not(.editor-workspace):not(.reader-fullscreen) #presentationShell{
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
+ position:relative!important;width:100%!important;min-height:100vh!important;height:auto!important;
+ margin:0 auto!important;padding:0 0 26px!important;gap:0!important;overflow:visible!important;
+ visibility:visible!important;opacity:1!important;isolation:isolate!important
+}
+body:not(.editor-workspace):not(.reader-fullscreen) #presentationShell>header{
+ display:block!important;position:relative!important;inset:auto!important;float:none!important;
+ flex:0 0 auto!important;order:0!important;align-self:center!important;
+ width:min(92vw,850px)!important;max-width:850px!important;height:auto!important;max-height:none!important;
+ overflow:visible!important;visibility:visible!important;opacity:1!important;
+ margin:18px auto 22px!important;padding:0 14px!important;text-align:center!important;z-index:5!important
+}
+body:not(.editor-workspace):not(.reader-fullscreen) #presentationShell>header .eyebrow,
+body:not(.editor-workspace):not(.reader-fullscreen) #presentationShell>header #mainTitle,
+body:not(.editor-workspace):not(.reader-fullscreen) #presentationShell>header .subtitle{
+ display:block!important;visibility:visible!important;opacity:1!important
+}
+body:not(.editor-workspace):not(.reader-fullscreen) #presentationShell>header .eyebrow{margin:0 auto 8px!important}
+body:not(.editor-workspace):not(.reader-fullscreen) #presentationShell>header #mainTitle{margin:0 auto 8px!important}
+body:not(.editor-workspace):not(.reader-fullscreen) #presentationShell>header .subtitle{margin:0 auto!important}
+body:not(.editor-workspace):not(.reader-fullscreen) #presentationShell>main.book-stage{
+ display:block!important;position:relative!important;inset:auto!important;float:none!important;
+ flex:0 0 auto!important;order:1!important;align-self:center!important;
+ width:min(96vw,1180px)!important;max-width:1180px!important;height:auto!important;min-height:0!important;
+ margin:0 auto!important;padding:0!important;overflow:visible!important;visibility:visible!important;opacity:1!important;z-index:2!important
+}
+body:not(.editor-workspace):not(.reader-fullscreen) #presentationShell>.reader-tools{
+ display:flex!important;position:relative!important;inset:auto!important;float:none!important;
+ flex:0 0 auto!important;order:2!important;align-self:center!important;justify-content:center!important;
+ flex-wrap:wrap!important;width:min(96vw,800px)!important;margin:14px auto 5px!important;z-index:10!important
+}
+body:not(.editor-workspace):not(.reader-fullscreen) #presentationShell>.book-nav{
+ display:block!important;position:relative!important;inset:auto!important;order:3!important;
+ flex:0 0 auto!important;align-self:center!important;margin:5px auto!important;text-align:center!important
+}
+body:not(.editor-workspace):not(.reader-fullscreen) #presentationShell>.page-navigator{position:fixed!important;z-index:1000!important}
+body:not(.editor-workspace):not(.reader-fullscreen) #presentationShell>.hint{
+ display:block!important;position:relative!important;inset:auto!important;order:4!important;flex:0 0 auto!important;
+ align-self:center!important;width:min(92vw,800px)!important;margin:3px auto 0!important;text-align:center!important;
+ visibility:visible!important;opacity:1!important
+}
+body:not(.editor-workspace):not(.reader-fullscreen) #presentationShell>.footer{
+ display:block!important;position:relative!important;inset:auto!important;float:none!important;
+ order:5!important;flex:0 0 auto!important;align-self:center!important;width:min(92vw,800px)!important;
+ height:auto!important;max-height:none!important;overflow:visible!important;visibility:visible!important;opacity:1!important;
+ margin:22px auto 0!important;padding:0 14px!important;text-align:center!important;
+ color:#e0e8ed!important;font:italic 16px/1.65 'Playfair Display',serif!important;z-index:5!important
+}
+body:not(.editor-workspace):not(.reader-fullscreen) .edit-toggle{position:fixed!important;z-index:1200!important}
+@media(max-width:760px){
+ body:not(.editor-workspace):not(.reader-fullscreen) #presentationShell>header{width:94vw!important;margin:16px auto 15px!important;padding:0 9px!important}
+ body:not(.editor-workspace):not(.reader-fullscreen) #presentationShell>header #mainTitle{font-size:clamp(27px,8vw,35px)!important;line-height:1.17!important}
+ body:not(.editor-workspace):not(.reader-fullscreen) #presentationShell>header .subtitle{font-size:15px!important}
+ body:not(.editor-workspace):not(.reader-fullscreen) #presentationShell>main.book-stage{width:96vw!important;margin:0 auto!important}
+ body:not(.editor-workspace):not(.reader-fullscreen) #presentationShell>.reader-tools{gap:7px!important;margin:12px auto 4px!important}
+ body:not(.editor-workspace):not(.reader-fullscreen) #presentationShell>.footer{width:94vw!important;margin:19px auto 0!important;font-size:15px!important}
 }
 </style>
 </body></html>
