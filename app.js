@@ -7,7 +7,7 @@ const defaults={welcome:{kicker:"UN DETALLE HECHO PARA TI",title:"Feliz cumplea�
 {kicker:"III · UN POEMA",title:"Si pudiera elegir",text:"Si pudiera elegir un paisaje,\nsería el brillo de tus ojos.\nSi pudiera elegir un refugio,\nsería quedarme entre tus brazos.\n\nY si pudiera elegir otra vez,\nvolvería a encontrarte.",signature:"Con todo mi cariño ♡"}]};
 let data;try{const current=localStorage.getItem('mydearpass-book-v4');const previous=localStorage.getItem('mydearpass-book-v3');if(current){data=JSON.parse(current)}else if(previous){const oldData=JSON.parse(previous);const oldCover=(oldData.pages||[]).find(p=>p.type==='cover');data={...defaults,...oldData,cover:oldCover?{title:oldCover.title||defaults.cover.title,subtitle:oldCover.text||defaults.cover.subtitle,author:oldCover.signature||defaults.cover.author}:defaults.cover,pages:(oldData.pages||[]).filter(p=>p.type!=='cover')};localStorage.setItem('mydearpass-book-v4',JSON.stringify(data))}else{data=defaults}}catch(e){data=defaults}
 if(!Array.isArray(data.pages)||!data.pages.length)data=JSON.parse(JSON.stringify(defaults));if(!data.cover)data.cover=JSON.parse(JSON.stringify(defaults.cover));data.cover={...defaults.cover,...data.cover};data.welcome={...defaults.welcome,...(data.welcome||{})};
-let isOpen=false,showBack=false,spread=0,editing=false,selected=0,flipping=false,savedRange=null;
+let isOpen=false,showBack=false,spread=0,editing=false,selected=0,flipping=false,savedRange=null,pageDrag=null,suppressPageClick=false;
 let savedBookmark=null;try{const mark=localStorage.getItem('mydearpass-reading-bookmark');if(mark!==null){const parsed=JSON.parse(mark);if(Number.isInteger(parsed)&&parsed>=0)savedBookmark=parsed}}catch(e){}
 function updateBookmarkControl(){const b=el('resumeBookmark');if(!b)return;b.disabled=savedBookmark===null||!data.pages.length;b.textContent=savedBookmark===null?'↪ Retomar lectura':'↪ Retomar · pág. '+(savedBookmark+1)}
 function saveReadingBookmark(){savedBookmark=Math.max(0,Math.min(spread,data.pages.length-1));try{localStorage.setItem('mydearpass-reading-bookmark',JSON.stringify(savedBookmark))}catch(e){}updateBookmarkControl()}
@@ -23,11 +23,43 @@ function updateImageControls(){const img=selectedImage&&el('pageText').contains(
 function insertImageFile(file){if(!file||!file.type.startsWith('image/'))return;const reader=new FileReader();reader.onload=()=>{const img=document.createElement('img');img.src=reader.result;img.alt='Imagen insertada en el poema';img.style.width='60%';img.style.maxWidth='100%';img.style.height='auto';img.style.display='block';img.style.marginLeft='auto';img.style.marginRight='auto';const editor=el('pageText');editor.focus();const sel=window.getSelection();let range;if(sel&&sel.rangeCount&&editor.contains(sel.anchorNode))range=sel.getRangeAt(0);else{range=document.createRange();range.selectNodeContents(editor);range.collapse(false)}range.deleteContents();range.insertNode(img);range.setStartAfter(img);range.collapse(true);sel.removeAllRanges();sel.addRange(range);selectionRange=range.cloneRange();selectedImage=img;syncRichEditor();updateImageControls()};reader.readAsDataURL(file)}
 function isMobileBook(){return window.matchMedia('(max-width: 760px)').matches}
 function spreadForPage(i){return i<=0?0:(isMobileBook()?i:Math.ceil(i/2)*2)}
+function bindPageDrag(page){
+page.onpointerdown=e=>{
+if(e.pointerType!=='mouse'||e.button!==0||editing||flipping||e.target.closest('.tap-area,button,a,input,textarea,select,[contenteditable=true]'))return;
+const content=page.querySelector('.paper-content');
+const scroller=content&&content.scrollHeight>content.clientHeight+2?content:page;
+pageDrag={page,scroller,id:e.pointerId,startX:e.clientX,startY:e.clientY,lastY:e.clientY,active:false,cancelled:false};
+try{page.setPointerCapture(e.pointerId)}catch(_){}
+};
+page.onpointermove=e=>{
+if(!pageDrag||pageDrag.page!==page||pageDrag.id!==e.pointerId)return;
+const dx=e.clientX-pageDrag.startX,dy=e.clientY-pageDrag.startY;
+if(!pageDrag.active&&!pageDrag.cancelled&&Math.hypot(dx,dy)>5){
+if(Math.abs(dx)>Math.abs(dy)*1.15){pageDrag.cancelled=true;suppressPageClick=true;return}
+pageDrag.active=true;page.classList.add('page-dragging');document.body.classList.add('page-dragging');
+}
+if(pageDrag.active){
+e.preventDefault();
+pageDrag.scroller.scrollTop-=e.clientY-pageDrag.lastY;
+pageDrag.lastY=e.clientY;
+}
+};
+const finish=e=>{
+if(!pageDrag||pageDrag.page!==page||pageDrag.id!==e.pointerId)return;
+const moved=pageDrag.active||pageDrag.cancelled;
+page.classList.remove('page-dragging');document.body.classList.remove('page-dragging');
+if(moved){suppressPageClick=true;setTimeout(()=>{suppressPageClick=false},0)}
+pageDrag=null;
+try{if(page.hasPointerCapture(e.pointerId))page.releasePointerCapture(e.pointerId)}catch(_){}
+};
+page.onpointerup=finish;
+page.onpointercancel=finish;
+}
 function renderBook(){const book=el('book');book.className='book '+(isOpen?'open':'closed');if(!isOpen){book.innerHTML='<div class="closed-cover" id="closedCover" role="button" tabindex="0" aria-label="'+(showBack?'Contraportada del libro':'Abrir el libro')+'">'+(showBack?'<div class="cover-copy"><div class="cover-back-label">CONTRAPORTADA</div><div class="cover-back-copy" id="backText">'+safe(data.cover.backText||'')+'</div><div class="cover-author">'+safe(data.cover.backTitle||'')+'</div></div>':'<div class="cover-copy"><div class="cover-mark">✧</div><h2 class="cover-title" id="coverTitle">'+safe(data.cover.title)+'</h2><div class="cover-subtitle" id="coverSubtitle">'+safe(data.cover.subtitle)+'</div><div class="cover-author" id="coverAuthor">'+safe(data.cover.author)+'</div></div>')+'</div>';el('progress').textContent=showBack?'Contraportada':'Portada';el('hint').textContent=showBack?'Has llegado al final. Toca la cubierta para volver a abrir el libro.':'Haz clic en la portada para abrir el libro.';el('closedCover').onclick=()=>{if(showBack)openBookFromBack();else openBook()};el('closedCover').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(showBack)openBookFromBack();else openBook()}};return}
 const mobile=isMobileBook();const left=mobile?-1:spread-1,right=spread;book.innerHTML='<div class="open-book '+(mobile?'single-page':'')+'">'+'<section class="paper left" id="leftPage">'+(left>=0&&data.pages[left]?pageHtml(data.pages[left],left):'<div class="paper-content"></div>')+'</section><section class="paper right" id="rightPage">'+(right<data.pages.length?pageHtml(data.pages[right],right):'<div class="paper-content"></div>')+'</section><div class="flip-sheet"></div><div class="tap-area prev" id="tapPrev" aria-label="Página anterior"><span>‹</span></div><div class="tap-area next" id="tapNext" aria-label="Página siguiente"><span>›</span></div></div>';
 if(editing){book.querySelectorAll('[data-page]').forEach(node=>node.contentEditable='true')}
 el('tapPrev').onclick=e=>{e.stopPropagation();turn(-1)};el('tapNext').onclick=e=>{e.stopPropagation();turn(1)};
-el('leftPage').onclick=e=>{if(!e.target.closest('[contenteditable=true]'))turn(-1)};el('rightPage').onclick=e=>{if(!e.target.closest('[contenteditable=true]'))turn(1)};
+bindPageDrag(el('leftPage'));bindPageDrag(el('rightPage'));el('leftPage').onclick=e=>{if(suppressPageClick){e.preventDefault();e.stopPropagation();suppressPageClick=false;return}if(!e.target.closest('[contenteditable=true]'))turn(-1)};el('rightPage').onclick=e=>{if(suppressPageClick){e.preventDefault();e.stopPropagation();suppressPageClick=false;return}if(!e.target.closest('[contenteditable=true]'))turn(1)};
 el('progress').textContent=mobile?('Página '+Math.min(spread+1,data.pages.length)+' / '+data.pages.length):(spread===0?'1–1':spread+'–'+Math.min(spread+1,data.pages.length))+' / '+data.pages.length;
 el('hint').textContent='Haz clic en cualquier zona lateral para pasar la página o desliza en el móvil.';
 }
