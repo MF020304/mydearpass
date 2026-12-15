@@ -157,20 +157,19 @@ function restoreSelection(){if(selectionRange){const s=window.getSelection();s.r
 function syncEditedDom(){const nodes=document.querySelectorAll('[data-page][contenteditable=true]');nodes.forEach(n=>{const p=data.pages[Number(n.dataset.page)];if(p)p[n.dataset.field]=n.innerHTML});persist()}
 el('insertImageButton').onclick=()=>el('pageImageInput').click();
 el('pageImageInput').onchange=e=>{const f=e.target.files[0];if(f)insertImageFile(f);e.target.value=''};
-function normalizePastedHTML(html){
- const doc=new DOMParser().parseFromString(String(html||''),'text/html');
- const allowed=new Set(['B','STRONG','I','EM','U','BR','P','DIV','SPAN']);
- function clean(parent){
-  [...parent.childNodes].forEach(node=>{
-   if(node.nodeType===1){
-    if(!allowed.has(node.tagName)){clean(node);node.replaceWith(...node.childNodes);return}
-    [...node.attributes].forEach(attr=>node.removeAttribute(attr.name));
-    clean(node);
-   }else if(node.nodeType!==3)node.remove();
-  });
+function getPlainClipboardText(html,plain){
+ if(typeof plain==='string'&&plain.length)return plain;
+ if(!html)return '';
+ const doc=new DOMParser().parseFromString(String(html),'text/html');
+ function read(node){
+  if(node.nodeType===3)return node.nodeValue||'';
+  if(node.nodeType!==1)return '';
+  if(node.tagName==='BR')return '\n';
+  const block=/^(P|DIV|LI|H[1-6]|TR)$/.test(node.tagName);
+  const value=[...node.childNodes].map(read).join('');
+  return block?value+'\n':value;
  }
- clean(doc.body);
- return doc.body.innerHTML;
+ return [...doc.body.childNodes].map(read).join('').replace(/\n+$/,'');
 }
 function insertPastedText(html){
  const editor=el('pageText');
@@ -195,12 +194,10 @@ el('pageText').addEventListener('paste',e=>{
  const plain=clipboard?.getData('text/plain')||'';
  if(!html&&!plain)return;
  e.preventDefault();
- let normalized=html?normalizePastedHTML(html):'';
- if(!normalized){
-  const box=document.createElement('div');
-  box.textContent=plain;
-  normalized=box.innerHTML.replace(/\r\n?/g,'\n').replace(/\n/g,'<br>');
- }
+ const text=getPlainClipboardText(html,plain).replace(/\r\n?/g,'\n');
+ const box=document.createElement('div');
+ box.textContent=text;
+ const normalized=box.innerHTML.replace(/\n/g,'<br>');
  insertPastedText(normalized);
 });
 el('pageText').addEventListener('click',e=>{selectedImage=e.target.tagName==='IMG'?e.target:null;updateImageControls()});
