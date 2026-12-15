@@ -668,3 +668,70 @@ body.reader-fullscreen #book .open-book.single-page .paper.right::-webkit-scroll
   width:0!important;
   height:0!important;
 }
+
+
+/* Layout de página: usar toda la hoja y evitar que el inicio del contenido quede cortado. */
+.paper{
+  align-items:stretch!important;
+  overflow:hidden!important;
+}
+.paper .paper-content{
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  justify-content:flex-start!important;
+  align-items:center!important;
+  padding:10px 4px 28px!important;
+  margin:0 auto!important;
+  scrollbar-width:none!important;
+  -ms-overflow-style:none!important;
+  overscroll-behavior:contain;
+}
+.paper .paper-content::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+.paper .paper-content>*{flex-shrink:0}
+.paper .paper-content>.kicker{margin-top:0!important;margin-bottom:14px!important}
+.paper .paper-content>h2{
+  margin-top:0!important;
+  margin-bottom:14px!important;
+  flex:0 0 auto!important;
+  max-width:100%!important;
+}
+.paper .paper-content>p{
+  flex:0 0 auto!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:0!important;
+  overflow-wrap:anywhere;
+}
+.paper .paper-content>.signature{margin-top:18px!important}
+.paper .paper-content img{max-width:100%!important;height:auto!important;object-fit:contain}
+.paper .paper-number{z-index:5}
+
+/* En pantalla completa solo se desplaza el contenido interior, no toda la hoja. */
+body.reader-fullscreen #book .open-book.single-page .paper.right{
+  overflow:hidden!important;
+}
+body.reader-fullscreen #book .open-book.single-page .paper.right .paper-content{
+  height:100%!important;
+  max-height:none!important;
+  overflow-y:auto!important;
+  padding-top:12px!important;
+  padding-bottom:34px!important;
+}
+
+/* En móviles el contenido conserva el mismo comportamiento y aprovecha el alto disponible. */
+@media(max-width:760px){
+  .open-book.single-page .paper.right{
+    overflow:hidden!important;
+  }
+  .open-book.single-page .paper.right .paper-content{
+    height:100%!important;
+    max-height:none!important;
+    overflow-y:auto!important;
+    justify-content:flex-start!important;
+    padding:8px 3px 28px!important;
+  }
+}
