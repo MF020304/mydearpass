@@ -633,3 +633,19 @@ body{width:100%;min-width:0;min-height:100vh;min-height:100svh;margin:0!importan
 .general-text-edit .help{margin:0 0 8px;color:#718596;font:11px/1.5 'DM Sans',sans-serif}
 .general-text-edit input[type=text]{display:block;width:100%;box-sizing:border-box;border:1px solid #cbd3d4;border-radius:7px;padding:9px 10px;background:#fffdf8;color:#40586a;font:13px 'DM Sans',sans-serif}
 .general-text-edit input:focus{outline:2px solid #a9bfcb}
+/* Área de escritura enriquecida con soporte para imágenes insertadas o pegadas. */
+.rich-editor-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px;background:#e8edf0;border:1px solid #c8d2d7;border-radius:8px;margin:0 0 7px}
+.rich-editor-actions button,.rich-editor-actions input{font:11px 'DM Sans',sans-serif;color:#40586a}
+.rich-editor-actions button{border:1px solid #c1ccd2;border-radius:6px;background:#fffdf8;padding:7px 10px;cursor:pointer}
+.rich-editor-actions button:disabled{opacity:.45;cursor:not-allowed}
+.rich-editor-actions label,.rich-editor-actions span{font:11px 'DM Sans',sans-serif;color:#627b8d}
+.rich-editor-actions input[type=range]{width:110px;accent-color:#45677f}
+.rich-text-editor{width:100%;box-sizing:border-box;min-height:min(58vh,560px);height:58vh;max-height:72vh;overflow:auto;border:1px solid #cbd3d4;border-radius:7px;padding:14px 15px;background:#fffdf8;color:#40586a;font:14px/1.7 'DM Sans',sans-serif;white-space:normal;overflow-wrap:anywhere}
+.rich-text-editor:focus{outline:2px solid #a9bfcb}
+.rich-text-editor:empty:before{content:attr(data-placeholder);color:#9aa6ad;pointer-events:none}
+.rich-text-editor img{display:block;max-width:100%;height:auto;object-fit:contain;cursor:pointer;margin:12px auto;outline:1px solid transparent}
+.rich-text-editor img:focus,.rich-text-editor img:hover{outline:1px dashed #7894a7}
+.paper .paper-content img{max-width:100%;height:auto;object-fit:contain;display:block;margin:14px auto}
+.paper .paper-content p img{max-width:100%}
+@media(max-width:760px){.rich-text-editor{height:52vh;min-height:320px;max-height:68vh;font-size:14px;line-height:1.7}.rich-editor-actions input[type=range]{width:90px}}
+
