@@ -937,3 +937,11 @@ body.reading-mode .experience-tip{display:none!important}
 @media(max-width:760px){
   .experience-tip{font-size:12px;margin:8px auto 14px;padding:0 18px}
 }
+
+
+/* Arrastre vertical con clic sostenido: solo escritorio, sin interferir con las zonas de cambio de página. */
+@media (hover:hover) and (pointer:fine){
+  .paper .paper-content,.paper{cursor:grab}
+  .paper.page-dragging,.paper.page-dragging .paper-content,
+  body.page-dragging{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
+}
