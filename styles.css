@@ -890,3 +890,22 @@ body.reader-fullscreen #book .open-book.single-page .paper.right .paper-content{
     margin:14px 0!important;
   }
 }
+
+
+/* Subir ligeramente el bloque de contenido para equilibrar el espacio superior de la hoja. */
+@media(max-width:760px){
+  .open-book.single-page .paper.right{
+    padding-top:10px!important;
+  }
+  .open-book.single-page .paper.right .paper-content{
+    padding-top:0!important;
+    transform:translateY(-9px);
+  }
+  body.reader-fullscreen #book .open-book.single-page .paper.right{
+    padding-top:24px!important;
+  }
+  body.reader-fullscreen #book .open-book.single-page .paper.right .paper-content{
+    padding-top:0!important;
+    transform:translateY(-14px);
+  }
+}
