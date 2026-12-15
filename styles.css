@@ -956,6 +956,18 @@ body.reading-mode .experience-tip{display:none!important}
 .paper .paper-content.fit-compact-2>h2{font-size:18px!important;line-height:1.18!important}
 .paper .paper-content.fit-compact-2>.kicker{margin-bottom:9px!important}
 .paper .paper-content.fit-compact-2>.signature{margin-top:12px!important}
+.paper .paper-content.fit-compact-3>p{font-size:14.5px!important;line-height:1.46!important}
+.paper .paper-content.fit-compact-3>h2{font-size:17.5px!important;line-height:1.16!important}
+.paper .paper-content.fit-compact-3>.kicker{margin-bottom:8px!important}
+.paper .paper-content.fit-compact-3>.signature{margin-top:10px!important}
+.paper .paper-content.fit-compact-4>p{font-size:14px!important;line-height:1.42!important}
+.paper .paper-content.fit-compact-4>h2{font-size:17px!important;line-height:1.14!important}
+.paper .paper-content.fit-compact-4>.kicker{margin-bottom:7px!important}
+.paper .paper-content.fit-compact-4>.signature{margin-top:9px!important}
+.paper .paper-content.fit-compact-5>p{font-size:13.5px!important;line-height:1.38!important}
+.paper .paper-content.fit-compact-5>h2{font-size:16.5px!important;line-height:1.12!important}
+.paper .paper-content.fit-compact-5>.kicker{margin-bottom:6px!important}
+.paper .paper-content.fit-compact-5>.signature{margin-top:8px!important}
 
 
 /* Justificado natural: composición automática, sin saltos manuales ni espaciado artificial. */
