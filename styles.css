@@ -1021,3 +1021,27 @@ body.reading-mode .experience-tip{display:none!important}
   color:#34495b!important;
   -webkit-text-fill-color:#34495b!important;
 }
+
+
+/* Márgenes adaptables: las páginas extensas aprovechan más superficie sin alterar las páginas breves. */
+@media(min-width:761px){
+  .paper.dense-page{
+    padding:clamp(13px,2vw,25px) clamp(11px,2vw,24px) 40px!important;
+  }
+  .paper.dense-page .paper-content{
+    padding:5px 2px 20px!important;
+  }
+  .paper.dense-page .paper-content>.kicker{margin-bottom:9px!important}
+  .paper.dense-page .paper-content>h2{margin-bottom:10px!important}
+  .paper.dense-page .paper-content>.signature{margin-top:12px!important}
+}
+@media(max-width:760px){
+  .open-book.single-page .paper.right.dense-page,
+  body.reader-fullscreen #book .open-book.single-page .paper.right.dense-page{
+    padding:8px 8px 34px!important;
+  }
+  .open-book.single-page .paper.right.dense-page .paper-content,
+  body.reader-fullscreen #book .open-book.single-page .paper.right.dense-page .paper-content{
+    padding:0 1px 18px!important;
+  }
+}
