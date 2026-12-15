@@ -832,3 +832,63 @@ body.reader-fullscreen #book .open-book.single-page .paper.right .paper-content{
     margin:14px auto!important;
   }
 }
+
+
+/* Ajuste funcional final para móvil: el texto usa casi todo el ancho y las imágenes nunca se recortan por altura. */
+@media(max-width:760px){
+  .open-book.single-page .paper.right,
+  body.reader-fullscreen #book .open-book.single-page .paper.right{
+    padding:clamp(16px,3.5vh,28px) 12px 42px!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    overscroll-behavior-y:contain;
+  }
+  .open-book.single-page .paper.right .paper-content,
+  body.reader-fullscreen #book .open-book.single-page .paper.right .paper-content{
+    width:100%!important;
+    max-width:none!important;
+    min-height:100%!important;
+    height:auto!important;
+    max-height:none!important;
+    padding:0 2px 24px!important;
+    margin:0!important;
+    overflow:visible!important;
+    justify-content:flex-start!important;
+    align-items:stretch!important;
+    gap:0!important;
+  }
+  .open-book.single-page .paper.right .paper-content>.kicker,
+  body.reader-fullscreen #book .open-book.single-page .paper.right .paper-content>.kicker{
+    margin:0 0 8px!important;
+  }
+  .open-book.single-page .paper.right .paper-content>h2,
+  body.reader-fullscreen #book .open-book.single-page .paper.right .paper-content>h2{
+    margin:0 0 10px!important;
+    text-align:center!important;
+  }
+  .open-book.single-page .paper.right .paper-content>p,
+  body.reader-fullscreen #book .open-book.single-page .paper.right .paper-content>p{
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+    line-height:1.62!important;
+    overflow-wrap:anywhere!important;
+    hyphens:auto;
+  }
+  .open-book.single-page .paper.right .paper-content img,
+  body.reader-fullscreen #book .open-book.single-page .paper.right .paper-content img{
+    display:block!important;
+    max-width:100%!important;
+    max-height:none!important;
+    height:auto!important;
+    object-fit:contain!important;
+    margin:14px auto!important;
+    flex:0 0 auto!important;
+  }
+  .open-book.single-page .paper.right .paper-content>.signature,
+  body.reader-fullscreen #book .open-book.single-page .paper.right .paper-content>.signature{
+    margin:14px 0!important;
+  }
+}
