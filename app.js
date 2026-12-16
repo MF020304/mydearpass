@@ -38,7 +38,7 @@ let selectedImage=null;
 function syncRichEditor(){const editor=el('pageText');const p=data.pages[Number(editor.dataset.page)];if(p){p.text=cleanHTML(editor.innerHTML);persist()}}
 function updateImageControls(){const img=selectedImage&&el('pageText').contains(selectedImage)?selectedImage:null;el('imageWidth').disabled=!img;el('removeImageButton').disabled=!img;if(img){const width=parseFloat(img.style.width)||60;el('imageWidth').value=String(Math.max(15,Math.min(100,width)));el('imageWidthValue').textContent=Math.round(width)+'%'}else el('imageWidthValue').textContent='—'}
 function insertImageFile(file){if(!file||!file.type.startsWith('image/'))return;const reader=new FileReader();reader.onload=()=>{const img=document.createElement('img');img.src=reader.result;img.alt='Imagen insertada en el poema';img.style.width='60%';img.style.maxWidth='100%';img.style.height='auto';img.style.display='block';img.style.marginLeft='auto';img.style.marginRight='auto';const editor=el('pageText');editor.focus();const sel=window.getSelection();let range;if(sel&&sel.rangeCount&&editor.contains(sel.anchorNode))range=sel.getRangeAt(0);else{range=document.createRange();range.selectNodeContents(editor);range.collapse(false)}range.deleteContents();range.insertNode(img);range.setStartAfter(img);range.collapse(true);sel.removeAllRanges();sel.addRange(range);selectionRange=range.cloneRange();selectedImage=img;syncRichEditor();updateImageControls()};reader.readAsDataURL(file)}
-function isMobileBook(){return window.matchMedia('(max-width: 760px)').matches}
+function isMobileBook(){return window.matchMedia('(max-width: 760px), (pointer:coarse) and (max-height:600px)').matches}
 function spreadForPage(i){return i<=0?0:(isMobileBook()?i:Math.ceil(i/2)*2)}
 function bindPageDrag(page){
  page.onpointerdown=e=>{
@@ -81,7 +81,7 @@ function fitPageContent(content){
  if(!page)return;
  const levels=['','fit-compact-1','fit-compact-2','fit-compact-3','fit-compact-4','fit-compact-5'];
  content.classList.remove(...levels.slice(1));
- const mobile=window.matchMedia('(max-width:760px)').matches;
+ const mobile=isMobileBook();
  const textLength=(content.innerText||content.textContent||'').trim().length;
  const longText=textLength>(mobile?700:420);
  page.classList.toggle('dense-page',longText);
@@ -241,7 +241,23 @@ function applyStyle(style){
 function setPageAlignment(value){const p=data.pages[selected];if(!p)return;p.textAlign=value;el('pageTextAlign').value=value;el('toolbarTextAlign').value=value;persist();renderBook();el('status').textContent='Alineación de la página actualizada.'}el('pageTextAlign').onchange=e=>setPageAlignment(e.target.value);el('toolbarTextAlign').onchange=e=>setPageAlignment(e.target.value);el('fontFamily').onchange=e=>applyStyle({fontFamily:e.target.value});el('fontSize').onchange=e=>applyStyle({fontSize:e.target.value+'px'});el('fontColor').onchange=e=>applyStyle({color:e.target.value});el('shadow').onchange=e=>applyStyle({textShadow:e.target.value});
 el('downloadBackup').onclick=()=>{saveSelected();saveCover();const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='mydearpass-libro.json';a.click();URL.revokeObjectURL(u)};
 el('uploadBackup').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const v=JSON.parse(await f.text());if(!Array.isArray(v.pages)||!v.pages.length)throw Error();data={...defaults,...v,cover:{...defaults.cover,...v.cover},welcome:{...defaults.welcome,...v.welcome}};selected=0;persist();renderHeader();renderBook();selectPage(0);el('status').textContent='Copia importada correctamente.'}catch(err){el('status').textContent='No se pudo importar el archivo.'}e.target.value=''};
-let touchX=0;document.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].screenX},{passive:true});document.addEventListener('touchend',e=>{if(!isOpen)return;const dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>60)turn(dx<0?1:-1)},{passive:true});
+let touchStart=null;
+document.addEventListener('touchstart',e=>{
+ const t=e.changedTouches[0];
+ touchStart={x:t.clientX,y:t.clientY,target:e.target};
+},{passive:true});
+document.addEventListener('touchend',e=>{
+ if(!touchStart||!isOpen||editing||flipping){touchStart=null;return}
+ const t=e.changedTouches[0],dx=t.clientX-touchStart.x,dy=t.clientY-touchStart.y;
+ const interactive=touchStart.target?.closest?.('button,a,input,textarea,select,[contenteditable=true],iframe');
+ touchStart=null;
+ if(interactive)return;
+ if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.2){
+  suppressPageClick=true;
+  setTimeout(()=>{suppressPageClick=false},350);
+  turn(dx<0?1:-1);
+ }
+},{passive:true});
 /* Full-book keyboard navigation: covers and interior pages */
 document.addEventListener('keydown',e=>{
   if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
