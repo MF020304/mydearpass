@@ -162,10 +162,10 @@ el('showPage').onclick=()=>{saveSelected();isOpen=true;spread=spreadForPage(sele
 function saveCover(){data.cover={...data.cover,title:el('coverTitleInput').value,subtitle:el('coverSubtitleInput').value,author:el('coverAuthorInput').value,backTitle:el('backTitleInput').value,backText:el('backTextInput').value};persist();renderBook();el('status').textContent='Portada y contraportada guardadas.'}
 ['coverTitleInput','coverSubtitleInput','coverAuthorInput','backTitleInput','backTextInput'].forEach((id,i)=>el(id).value=[data.cover.title,data.cover.subtitle,data.cover.author,data.cover.backTitle||'',data.cover.backText||''][i]);
 el('saveCover').onclick=saveCover;el('closeBookPreview').onclick=()=>{saveSelected();saveCover();closeBook()};
-let selectionRange=null;document.addEventListener('selectionchange',()=>{const s=window.getSelection();if(editing&&s&&s.rangeCount){const n=s.anchorNode?.parentElement||s.anchorNode;if(n&&n.closest?.('[contenteditable=true]'))selectionRange=s.getRangeAt(0).cloneRange()}});
+let selectionRange=null;function rememberEditorSelection(){const s=window.getSelection();if(!editing||!s||!s.rangeCount||s.isCollapsed)return;const range=s.getRangeAt(0);const node=range.commonAncestorContainer;const host=node.nodeType===1?node:node.parentElement;if(host?.closest?.('[contenteditable=true]'))selectionRange=range.cloneRange()}document.addEventListener('selectionchange',rememberEditorSelection);el('toolbar').addEventListener('pointerdown',rememberEditorSelection,true);el('toolbar').addEventListener('mousedown',rememberEditorSelection,true);
 document.addEventListener('input',e=>{if(!editing||!e.target.isContentEditable)return;const n=e.target;if(n.dataset.page!==undefined){const p=data.pages[Number(n.dataset.page)];if(p)p[n.dataset.field]=n.innerHTML}else if(n.id==='coverTitle')data.cover.title=n.innerHTML;persist()});
 el('toolbar').addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
-function restoreSelection(){if(selectionRange){const s=window.getSelection();s.removeAllRanges();s.addRange(selectionRange)}}
+function restoreSelection(){if(!selectionRange)return false;const s=window.getSelection();try{s.removeAllRanges();s.addRange(selectionRange);return true}catch(e){selectionRange=null;return false}}
 function syncEditedDom(){const nodes=document.querySelectorAll('[data-page][contenteditable=true]');nodes.forEach(n=>{const p=data.pages[Number(n.dataset.page)];if(p)p[n.dataset.field]=n.innerHTML});persist()}
 el('insertImageButton').onclick=()=>el('pageImageInput').click();
 el('pageImageInput').onchange=e=>{const f=e.target.files[0];if(f)insertImageFile(f);e.target.value=''};
@@ -242,7 +242,6 @@ function applyStyle(style){
   persist();
  }
  selectionRange=null;
- if(editable.id==='pageText')selectionRange=null;
  renderBook();
  el('status').textContent=style.fontSize?'Tamaño de letra aplicado.':'Formato aplicado.';
 }
