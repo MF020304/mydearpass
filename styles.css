@@ -1075,3 +1075,9 @@ body.reading-mode .experience-tip{display:none!important}
   .open-book .tap-area.prev{left:0!important;right:auto!important}
   .open-book .tap-area.next{right:0!important;left:auto!important}
 }
+/* Un único color para todo el texto de las hojas, incluido el texto nuevo escrito en edición. */
+#book .paper .paper-content,
+#book .paper .paper-content *:not(img){
+  color:#34495b!important;
+  -webkit-text-fill-color:#34495b!important;
+}
