@@ -1055,3 +1055,22 @@ body.reading-mode .experience-tip{display:none!important}
     -webkit-text-fill-color:#34495b!important;
   }
 }
+
+
+/* Arrastre vertical desde cualquier zona de la hoja; solo las esquinas inferiores cambian de página. */
+@media (hover:hover) and (pointer:fine){
+  .open-book .paper{cursor:grab}
+  .open-book .paper.page-dragging,
+  .open-book .paper.page-dragging .paper-content,
+  body.page-dragging{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
+  .open-book .tap-area{
+    top:auto!important;
+    bottom:0!important;
+    width:15%!important;
+    height:22%!important;
+    z-index:9!important;
+    touch-action:none;
+  }
+  .open-book .tap-area.prev{left:0!important;right:auto!important}
+  .open-book .tap-area.next{right:0!important;left:auto!important}
+}
