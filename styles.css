@@ -1081,3 +1081,8 @@ body.reading-mode .experience-tip{display:none!important}
   color:#34495b!important;
   -webkit-text-fill-color:#34495b!important;
 }
+/* Mantener la tipografía elegante del libro incluso al escribir dentro de una hoja. */
+#book .paper .paper-content,
+#book .paper .paper-content *:not(img){
+  font-family:'Cormorant Garamond',Georgia,serif!important;
+}
