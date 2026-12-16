@@ -1064,6 +1064,7 @@ body.reading-mode .experience-tip{display:none!important}
   .open-book .paper.page-dragging .paper-content,
   body.page-dragging{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
   .open-book .tap-area{
+    cursor:default!important;
     top:auto!important;
     bottom:0!important;
     width:15%!important;
