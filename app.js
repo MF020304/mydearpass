@@ -52,6 +52,7 @@ function movePageDrag(e){
  if(!pageDrag||pageDrag.id!==e.pointerId)return;
  const dx=e.clientX-pageDrag.startX,dy=e.clientY-pageDrag.startY;
  if(!pageDrag.active&&!pageDrag.cancelled&&Math.hypot(dx,dy)>5){
+  pageDrag.moved=true;
   if(Math.abs(dx)>Math.abs(dy)*1.15){pageDrag.cancelled=true;return}
   pageDrag.active=true;
   pageDrag.page.classList.add('page-dragging');
@@ -66,6 +67,7 @@ function movePageDrag(e){
 function finishPageDrag(e){
  if(!pageDrag||pageDrag.id!==e.pointerId)return;
  const page=pageDrag.page;
+ if(pageDrag.moved){suppressPageClick=true;setTimeout(()=>{suppressPageClick=false},0)}
  page.classList.remove('page-dragging');
  document.body.classList.remove('page-dragging');
  pageDrag=null;
