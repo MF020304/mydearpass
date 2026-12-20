@@ -292,3 +292,27 @@ document.addEventListener('keydown',e=>{
   turn(e.key==='ArrowRight'?1:-1);
 }, true);
 renderHeader();loadHeaderSettings();renderBook();renderList();selectPage(0);
+
+// Cargar el libro maestro desde Supabase Storage para que todos los dispositivos
+// lean el mismo contenido. El bucket es público y esta versión es solo lectura.
+const CLOUD_BOOK_URL='https://falqlykjlqqdnbxfuiko.supabase.co/storage/v1/object/public/mydearpass-book/mydearpass-libro.json';
+async function loadCloudBook(){
+ try{
+  const response=await fetch(CLOUD_BOOK_URL+'?v=20261220-1',{cache:'no-store'});
+  if(!response.ok)throw new Error('No se pudo cargar el libro ('+response.status+').');
+  const cloudData=await response.json();
+  if(!cloudData||!Array.isArray(cloudData.pages)||!cloudData.pages.length)throw new Error('El archivo remoto no tiene una estructura de libro válida.');
+  data={...defaults,...cloudData,cover:{...defaults.cover,...(cloudData.cover||{})},welcome:{...defaults.welcome,...(cloudData.welcome||{})}};
+  selected=0;
+  renderHeader();
+  loadHeaderSettings();
+  renderBook();
+  renderList();
+  selectPage(0);
+  document.documentElement.classList.add('cloud-book-loaded');
+ }catch(error){
+  console.error('My Dear Pass: no se pudo cargar la versión en la nube.',error);
+  document.documentElement.classList.add('cloud-book-load-error');
+ }
+}
+loadCloudBook();
