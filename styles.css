@@ -1611,3 +1611,93 @@ header .subtitle{color:#d5dfe7!important}
     max-height:calc(100dvh - 100px)!important;
   }
 }
+
+
+/* Diseño unificado de lectura móvil para iOS y Android: misma proporción y centrado */
+@media (max-width:760px), (pointer:coarse) and (max-height:600px){
+  body.reader-fullscreen{
+    min-height:100vh!important;
+    min-height:100dvh!important;
+    overflow:hidden!important;
+    padding:0!important;
+    margin:0!important;
+  }
+  body.reader-fullscreen .book-stage.mobile-fullscreen{
+    position:fixed!important;
+    inset:0!important;
+    width:100vw!important;
+    height:100vh!important;
+    height:100dvh!important;
+    min-height:100vh!important;
+    min-height:100dvh!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)!important;
+    display:grid!important;
+    place-items:center!important;
+    box-sizing:border-box!important;
+    overflow:hidden!important;
+    background:#142f49!important;
+  }
+  body.reader-fullscreen .book-stage.mobile-fullscreen #book.closed{
+    position:relative!important;
+    inset:auto!important;
+    display:grid!important;
+    place-items:center!important;
+    width:100vw!important;
+    height:100%!important;
+    min-height:0!important;
+    max-height:none!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:visible!important;
+    background:transparent!important;
+    transform:none!important;
+  }
+  body.reader-fullscreen .book-stage.mobile-fullscreen #book.closed .closed-cover{
+    position:relative!important;
+    inset:auto!important;
+    display:flex!important;
+    flex:none!important;
+    width:min(82vw,390px,calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 72px)*.72))!important;
+    height:auto!important;
+    aspect-ratio:.72 / 1!important;
+    max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 72px)!important;
+    margin:0!important;
+    box-sizing:border-box!important;
+    padding:clamp(26px,6vw,40px) clamp(20px,5.5vw,30px)!important;
+    overflow:hidden!important;
+    transform:none!important;
+  }
+  body.reader-fullscreen .book-stage.mobile-fullscreen #book.closed .cover-copy{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    max-width:100%!important;
+    margin:0!important;
+    padding:0 0 0 12px!important;
+    box-sizing:border-box!important;
+    text-align:center!important;
+  }
+  body.reader-fullscreen .book-stage.mobile-fullscreen #book.closed .cover-back-copy{
+    width:100%!important;
+    max-width:100%!important;
+    max-height:100%!important;
+    overflow-y:auto!important;
+    font-size:clamp(15px,4.1vw,19px)!important;
+    line-height:1.6!important;
+    text-align:center!important;
+    overflow-wrap:anywhere!important;
+    white-space:pre-wrap!important;
+  }
+}
+@media (max-width:760px) and (orientation:landscape), (pointer:coarse) and (max-height:600px) and (orientation:landscape){
+  body.reader-fullscreen .book-stage.mobile-fullscreen #book.closed .closed-cover{
+    width:min(58vw,300px,calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 48px)*.72))!important;
+    max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 48px)!important;
+  }
+}
