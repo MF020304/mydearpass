@@ -1546,3 +1546,68 @@ header .subtitle{color:#d5dfe7!important}
     max-height:calc(100dvh - 74px)!important;
   }
 }
+
+
+/* Corrección definitiva: en fullscreen móvil la contraportada conserva la altura completa del libro. */
+@media (max-width:760px){
+  body.reader-fullscreen #book.closed{
+    position:fixed!important;
+    inset:0!important;
+    display:grid!important;
+    place-items:center!important;
+    width:100vw!important;
+    height:100dvh!important;
+    min-height:100dvh!important;
+    max-height:100dvh!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:hidden!important;
+    background:transparent!important;
+  }
+  body.reader-fullscreen #book.closed .closed-cover{
+    position:relative!important;
+    inset:auto!important;
+    display:flex!important;
+    flex:none!important;
+    width:min(82vw,390px)!important;
+    height:min(calc(82vw / .72),calc(100dvh - 150px),540px)!important;
+    aspect-ratio:.72 / 1!important;
+    max-height:calc(100dvh - 150px)!important;
+    box-sizing:border-box!important;
+    margin:0!important;
+    padding:clamp(30px,7vw,42px) clamp(22px,6vw,32px)!important;
+    overflow:hidden!important;
+    transform:none!important;
+  }
+  body.reader-fullscreen #book.closed .cover-copy{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    box-sizing:border-box!important;
+    margin:0!important;
+    padding:0 0 0 12px!important;
+    text-align:center!important;
+  }
+  body.reader-fullscreen #book.closed .cover-back-copy{
+    flex:0 1 auto!important;
+    width:100%!important;
+    max-height:100%!important;
+    overflow-y:auto!important;
+    font-size:clamp(15px,4.1vw,19px)!important;
+    line-height:1.6!important;
+    text-align:center!important;
+    overflow-wrap:anywhere!important;
+    white-space:pre-wrap!important;
+  }
+}
+@media (max-width:760px) and (orientation:landscape){
+  body.reader-fullscreen #book.closed .closed-cover{
+    width:min(58vw,300px)!important;
+    height:min(calc(58vw / .72),calc(100dvh - 100px),360px)!important;
+    max-height:calc(100dvh - 100px)!important;
+  }
+}
