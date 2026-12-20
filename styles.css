@@ -1153,3 +1153,56 @@ body.reading-mode .experience-tip{display:none!important}
     padding:28px 20px 48px!important;
   }
 }
+
+
+/* Paleta azul noche: tonos más profundos y sobrios, conservando el papel cálido. */
+:root{
+  --blue:#17324b;
+  --blue-deep:#091b2d;
+  --ink:#263e52;
+}
+body,
+html,
+body.reader-fullscreen,
+.book-stage:fullscreen{
+  background-color:#091b2d!important;
+}
+body,
+body:not(.reader-fullscreen){
+  background-image:radial-gradient(ellipse at 48% 38%,#263f56 0%,#142d44 48%,#081a2c 100%)!important;
+}
+.floral-intro{
+  background:radial-gradient(ellipse at 50% 48%,#1d3852 0%,#102940 48%,#061526 100%)!important;
+}
+.book,
+.open-book{
+  background-color:#102a40!important;
+  box-shadow:0 2px 0 #071827,0 5px 0 #17324a,0 15px 25px #020b14a8!important;
+}
+.closed-cover,
+.book.closing:after,
+.opening-cover-leaf,
+.closing-cover-leaf{
+  background:linear-gradient(105deg,#071a2b 0%,#102a40 18%,#17344d 52%,#10283e 82%,#071a2b 100%)!important;
+}
+.welcome-screen{
+  background:radial-gradient(ellipse at 50% 38%,#1c3852 0%,#102940 45%,#061526 100%)!important;
+}
+.welcome-card{
+  background:linear-gradient(135deg,#1b3852 0%,#102940 52%,#091e32 100%)!important;
+  border-color:#9aabc055!important;
+}
+.reader-tool,
+.fullscreen-toggle,
+.cover-turn{
+  background:#102940!important;
+  border-color:#71869a88!important;
+}
+.reader-tool:hover,
+.cover-turn:hover{
+  background:#1b3b56!important;
+}
+header .eyebrow{color:#c0ccd6!important}
+header .subtitle{color:#d5dfe7!important}
+.book-nav,.hint,.footer{color:#d5dfe7!important}
+.experience-tip{color:#c6d2dc!important}
