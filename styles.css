@@ -1206,3 +1206,13 @@ header .eyebrow{color:#c0ccd6!important}
 header .subtitle{color:#d5dfe7!important}
 .book-nav,.hint,.footer{color:#d5dfe7!important}
 .experience-tip{color:#c6d2dc!important}
+
+
+/* La portada cerrada no debe inclinarse al pasar el cursor: evita que se vea la hoja interior. */
+@media (hover:hover) and (pointer:fine){
+  .book.closed:hover .closed-cover,
+  .book.closed .closed-cover:hover{
+    transform:none!important;
+    filter:brightness(1.025);
+  }
+}
