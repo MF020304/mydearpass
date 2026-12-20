@@ -295,7 +295,7 @@ renderHeader();loadHeaderSettings();renderBook();renderList();selectPage(0);
 
 // Cargar el libro maestro desde Supabase Storage para que todos los dispositivos
 // lean el mismo contenido. El bucket es público y esta versión es solo lectura.
-const CLOUD_BOOK_URL='https://falqlykjlqqdnbxfuiko.supabase.co/storage/v1/object/public/mydearpass-book/mydearpass-libro.json';
+const CLOUD_BOOK_URL='https://falqlykjlqqdnbxfiuko.supabase.co/storage/v1/object/public/mydearpass-book/mydearpass-libro.json';
 async function loadCloudBook(){
  try{
   const response=await fetch(CLOUD_BOOK_URL+'?v=20261220-1',{cache:'no-store'});
